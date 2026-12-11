@@ -178,7 +178,7 @@ var VetaEngine = (function () {
           var scored = cand.map(function (n) {
             var np = horiz ? n % W : (n / W) | 0, fw = np - prog;
             var w = fw > 0 ? 3 : fw === 0 ? (budget > remaining + 1 ? 2.2 : 0.2) : (budget > remaining + 3 ? 0.4 : 0);
-            if (o.straight && p.length > 1) { var prev = p[p.length - 2]; if (n - cur === cur - prev) w *= 1 + o.straight * 3; }
+            if (p.length > 1) { var prev = p[p.length - 2]; if (n - cur === cur - prev) w *= o.straight ? 1 + o.straight * 3 : 1 / (1 + (o.twist || 0) * 3); }
             return { n: n, w: w * (0.5 + r()) };
           }).filter(function (s) { return s.w > 0; });
           if (!scored.length) break;
@@ -208,11 +208,11 @@ var VetaEngine = (function () {
             if (!hn.length) break;
             var h = r.pick(hn); q.unshift(h); owner[h] = 99; continue;
           }
-          var best = null, bw = -1;
+          var best = null, bw = -Infinity;
           cn.forEach(function (n) {
             var w = (5 - Math.min(4, freeDeg(n))) + r() * 2.5;
             if (o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w += o.straight * 4;
-            if (!o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w -= 1.2;
+            if (!o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w -= 1.2 + (o.twist || 0) * 4;
             if (w > bw) { bw = w; best = n; }
           });
           q.push(best); owner[best] = 99;
@@ -306,33 +306,46 @@ var VetaEngine = (function () {
   }
 
   /* ---------- corba de dificultat ---------- */
+  /* 0.2: corba més dura. Les palanques que més pesen (jugant-hi) són, per ordre:
+     camins torts (una fila recta es veu sola), números que es barregen (camuflatge) i esquers. */
   function levelParams(level) {
     var w = Math.floor((level - 1) / 10) + 1, k = (level - 1) % 10 + 1;
-    var size = w <= 3 ? 5 : w <= 40 ? 6 : 7;
-    var tier = w <= 2 ? 1 : w <= 8 ? 2 : w <= 20 ? 3 : 4;
+    var tut = level <= 3;                                   // 3 nivells d'aprenentatge, i prou
+    var size = tut ? 5 : w <= 30 ? 6 : 7;
+    var tier = tut ? 1 : w <= 2 ? 2 : w <= 6 ? 3 : 4;
     var p = {
       level: level, world: w, inWorld: k, W: size, H: size, tier: tier,
-      minLen: w <= 10 ? 3 : 4, maxLen: Math.min(size + (w > 20 ? 2 : 0), w <= 10 ? 5 : 7),
-      starMin: size, starMax: size + Math.min(4, Math.floor(w / 8) + 1),
-      straight: w <= 5 ? 0.7 : w <= 20 ? 0.35 : 0,
-      diag: w >= 61,
-      decoyMax: w <= 10 ? 0 : w <= 30 ? 1 : w <= 60 ? 2 : 4,
-      decoyMin: w <= 30 ? 0 : w <= 60 ? 1 : 2,
-      lowTierShare: w <= 20 ? 0.5 : 0.3
+      minLen: tut ? 3 : w <= 6 ? 3 : 4, maxLen: tut ? 5 : w <= 6 ? 6 : 7,
+      starMin: size + (tut ? 0 : 1), starMax: size + (tut ? 0 : 2) + Math.min(3, Math.floor(w / 10)),
+      straight: tut ? 0.7 : 0,
+      twist: tut ? 0 : w <= 2 ? 0.4 : w <= 10 ? 0.7 : 1,
+      maxStraight: tut ? 1 : w <= 2 ? 0.35 : w <= 10 ? 0.2 : 0.12, // part de camins rectes permesa
+      camo: tut ? 0 : w <= 2 ? 0.5 : 1,
+      diag: w >= 51,
+      decoyMin: tut ? 0 : w <= 2 ? 1 : w <= 10 ? 1 : w <= 30 ? 2 : 3,
+      decoyMax: tut ? 0 : w <= 2 ? 2 : w <= 10 ? 3 : w <= 30 ? 4 : 6,
+      lowTierShare: w <= 10 ? 0.4 : 0.3
     };
-    if (k === 10) { p.starMax += 2; p.decoyMax += 1; } // nivell 10 del món: el final, una mica més dur
+    if (k === 10) { p.starMax += 2; p.decoyMin += 1; p.decoyMax += 1; } // final de món
     return p;
   }
   function dailyParams() {
-    return { W: 6, H: 6, tier: 4, minLen: 3, maxLen: 6, starMin: 6, starMax: 9, straight: 0.3, diag: false, decoyMax: 1, decoyMin: 0, lowTierShare: 0.4 };
+    return { W: 6, H: 6, tier: 4, minLen: 3, maxLen: 6, starMin: 7, starMax: 10, straight: 0, twist: 0.8, maxStraight: 0.2, camo: 1, diag: false, decoyMin: 2, decoyMax: 4, lowTierShare: 0.35 };
   }
 
   /* ---------- 2. omplir els camins i quedar-se amb un tauler de solució única ---------- */
   function generate(seed, o) {
     var r = rng(seed), N = o.W * o.H, maxLen = Math.max(o.starMax, o.maxLen) + 2;
+    var best = null;
     for (var attempt = 0; attempt < 300; attempt++) {
       var part = partition(o.W, o.H, r, o);
       if (!part) continue;
+      if (o.maxStraight < 1) {
+        var nStraight = part.paths.filter(function (pp) { var rows = {}, cols = {}; pp.forEach(function (c) { rows[(c / o.W) | 0] = 1; cols[c % o.W] = 1; }); return Object.keys(rows).length === 1 || Object.keys(cols).length === 1; }).length;
+        if (nStraight > Math.max(1, Math.round(o.maxStraight * part.paths.length))) continue;
+      }
+      // camuflatge: tots els números dins d'una mateixa franja, perquè les sèries es barregin
+      var band = o.camo ? Math.round((o.W * o.H) * (3.2 - 1.2 * o.camo)) : 1e9;
       var fams = FAM.filter(function (f) { return f.tier <= o.tier; });
       var top = fams.filter(function (f) { return f.tier === o.tier; });
       var low = fams.filter(function (f) { return f.tier < o.tier; });
@@ -345,6 +358,8 @@ var VetaEngine = (function () {
           if (famUsed[f.id] && t < 25) continue;
           var vals = f.gen(p.length, r); if (!vals) continue;
           if (vals.some(function (v) { return used[v]; })) continue;
+          if (t < 32 && vals[vals.length - 1] > band && vals[0] > band) continue;
+          if (t < 32 && Math.max.apply(null, vals) > band * 1.6) continue;
           if (r() < 0.5) vals = vals.slice().reverse();
           got = { fam: f.id, vals: vals };
         }
@@ -365,10 +380,14 @@ var VetaEngine = (function () {
         if (series.some(function (s) { return isSubseg(c.cells, s.cells); })) return false;
         return !cands.some(function (d) { return d !== c && d.cells.length > c.cells.length && isSubseg(c.cells, d.cells); });
       });
-      if (decoys.length > o.decoyMax || decoys.length < o.decoyMin) continue;
-      return { W: o.W, H: o.H, diag: !!o.diag, grid: grid, series: series, decoys: decoys.map(function (d) { return { cells: d.cells, fam: classify(d.cells.map(function (c) { return grid[c]; })) }; }), attempts: attempt + 1, cands: cands.length };
+      if (decoys.length > o.decoyMax) continue;
+      var out = { W: o.W, H: o.H, diag: !!o.diag, grid: grid, series: series, decoys: decoys.map(function (d) { return { cells: d.cells, fam: classify(d.cells.map(function (c) { return grid[c]; })) }; }), attempts: attempt + 1, cands: cands.length };
+      if (decoys.length >= (o.decoyMin || 0)) return out;
+      // els esquers no es poden forçar: ens quedem el tauler vàlid amb més esquers i, si cal, el donem per bo
+      if (!best || out.decoys.length > best.decoys.length) best = out;
+      if (best && attempt >= 60) return best;
     }
-    return null;
+    return best;
   }
 
   /* El jugador ha marcat un camí: què és? */

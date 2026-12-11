@@ -2,6 +2,15 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.2.0 · 11 de desembre de 2026
+Més difícil (en Toni: «ho trobo massa fàcil»).
+- **Camins torts:** límit de sèries rectes per tauler i camins que prefereixen girar; l'estrella serpenteja i és 1–2 caselles més llarga.
+- **Camuflatge:** tots els números surten d'una mateixa franja, perquè les sèries es barregin.
+- **Esquers des del món 1** (1–2) fins a 4–6 al final; el diari en té 2–4.
+- **Corba més curta:** només 3 nivells d'aprenentatge en 5×5; patrons de nivell 2 des del nivell 4, de nivell 3 des del món 3 i tots des del món 7; 7×7 des del món 31 i diagonals des del 51.
+- **Expert** ja no diu «vas bé» ni «és un esquer».
+- Correccions: «vas bé, continua» ja no trenca el combo (com diu el disseny); el número gegant d'una partida ja no reapareix en començar-ne una altra; el generador ja no falla si tots els passos possibles són desfavorables.
+
 ## 0.1.0 · 11 de desembre de 2026
 Primer prototip jugable.
 - **Motor** (`engine.js`): biblioteca de 22 patrons en 4 nivells; generador procedural (camí estrella d'una vora a l'altra + camins que omplen la resta); solucionador que enumera les sèries vàlides i comprova per cobertura exacta que la solució és única; comptador d'esquers; sostre de reconeixement per als patrons difícils.

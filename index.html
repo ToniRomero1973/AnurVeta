@@ -337,7 +337,7 @@ var VetaEngine = (function () {
           var scored = cand.map(function (n) {
             var np = horiz ? n % W : (n / W) | 0, fw = np - prog;
             var w = fw > 0 ? 3 : fw === 0 ? (budget > remaining + 1 ? 2.2 : 0.2) : (budget > remaining + 3 ? 0.4 : 0);
-            if (o.straight && p.length > 1) { var prev = p[p.length - 2]; if (n - cur === cur - prev) w *= 1 + o.straight * 3; }
+            if (p.length > 1) { var prev = p[p.length - 2]; if (n - cur === cur - prev) w *= o.straight ? 1 + o.straight * 3 : 1 / (1 + (o.twist || 0) * 3); }
             return { n: n, w: w * (0.5 + r()) };
           }).filter(function (s) { return s.w > 0; });
           if (!scored.length) break;
@@ -367,11 +367,11 @@ var VetaEngine = (function () {
             if (!hn.length) break;
             var h = r.pick(hn); q.unshift(h); owner[h] = 99; continue;
           }
-          var best = null, bw = -1;
+          var best = null, bw = -Infinity;
           cn.forEach(function (n) {
             var w = (5 - Math.min(4, freeDeg(n))) + r() * 2.5;
             if (o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w += o.straight * 4;
-            if (!o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w -= 1.2;
+            if (!o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w -= 1.2 + (o.twist || 0) * 4;
             if (w > bw) { bw = w; best = n; }
           });
           q.push(best); owner[best] = 99;
@@ -465,33 +465,46 @@ var VetaEngine = (function () {
   }
 
   /* ---------- corba de dificultat ---------- */
+  /* 0.2: corba més dura. Les palanques que més pesen (jugant-hi) són, per ordre:
+     camins torts (una fila recta es veu sola), números que es barregen (camuflatge) i esquers. */
   function levelParams(level) {
     var w = Math.floor((level - 1) / 10) + 1, k = (level - 1) % 10 + 1;
-    var size = w <= 3 ? 5 : w <= 40 ? 6 : 7;
-    var tier = w <= 2 ? 1 : w <= 8 ? 2 : w <= 20 ? 3 : 4;
+    var tut = level <= 3;                                   // 3 nivells d'aprenentatge, i prou
+    var size = tut ? 5 : w <= 30 ? 6 : 7;
+    var tier = tut ? 1 : w <= 2 ? 2 : w <= 6 ? 3 : 4;
     var p = {
       level: level, world: w, inWorld: k, W: size, H: size, tier: tier,
-      minLen: w <= 10 ? 3 : 4, maxLen: Math.min(size + (w > 20 ? 2 : 0), w <= 10 ? 5 : 7),
-      starMin: size, starMax: size + Math.min(4, Math.floor(w / 8) + 1),
-      straight: w <= 5 ? 0.7 : w <= 20 ? 0.35 : 0,
-      diag: w >= 61,
-      decoyMax: w <= 10 ? 0 : w <= 30 ? 1 : w <= 60 ? 2 : 4,
-      decoyMin: w <= 30 ? 0 : w <= 60 ? 1 : 2,
-      lowTierShare: w <= 20 ? 0.5 : 0.3
+      minLen: tut ? 3 : w <= 6 ? 3 : 4, maxLen: tut ? 5 : w <= 6 ? 6 : 7,
+      starMin: size + (tut ? 0 : 1), starMax: size + (tut ? 0 : 2) + Math.min(3, Math.floor(w / 10)),
+      straight: tut ? 0.7 : 0,
+      twist: tut ? 0 : w <= 2 ? 0.4 : w <= 10 ? 0.7 : 1,
+      maxStraight: tut ? 1 : w <= 2 ? 0.35 : w <= 10 ? 0.2 : 0.12, // part de camins rectes permesa
+      camo: tut ? 0 : w <= 2 ? 0.5 : 1,
+      diag: w >= 51,
+      decoyMin: tut ? 0 : w <= 2 ? 1 : w <= 10 ? 1 : w <= 30 ? 2 : 3,
+      decoyMax: tut ? 0 : w <= 2 ? 2 : w <= 10 ? 3 : w <= 30 ? 4 : 6,
+      lowTierShare: w <= 10 ? 0.4 : 0.3
     };
-    if (k === 10) { p.starMax += 2; p.decoyMax += 1; } // nivell 10 del món: el final, una mica més dur
+    if (k === 10) { p.starMax += 2; p.decoyMin += 1; p.decoyMax += 1; } // final de món
     return p;
   }
   function dailyParams() {
-    return { W: 6, H: 6, tier: 4, minLen: 3, maxLen: 6, starMin: 6, starMax: 9, straight: 0.3, diag: false, decoyMax: 1, decoyMin: 0, lowTierShare: 0.4 };
+    return { W: 6, H: 6, tier: 4, minLen: 3, maxLen: 6, starMin: 7, starMax: 10, straight: 0, twist: 0.8, maxStraight: 0.2, camo: 1, diag: false, decoyMin: 2, decoyMax: 4, lowTierShare: 0.35 };
   }
 
   /* ---------- 2. omplir els camins i quedar-se amb un tauler de solució única ---------- */
   function generate(seed, o) {
     var r = rng(seed), N = o.W * o.H, maxLen = Math.max(o.starMax, o.maxLen) + 2;
+    var best = null;
     for (var attempt = 0; attempt < 300; attempt++) {
       var part = partition(o.W, o.H, r, o);
       if (!part) continue;
+      if (o.maxStraight < 1) {
+        var nStraight = part.paths.filter(function (pp) { var rows = {}, cols = {}; pp.forEach(function (c) { rows[(c / o.W) | 0] = 1; cols[c % o.W] = 1; }); return Object.keys(rows).length === 1 || Object.keys(cols).length === 1; }).length;
+        if (nStraight > Math.max(1, Math.round(o.maxStraight * part.paths.length))) continue;
+      }
+      // camuflatge: tots els números dins d'una mateixa franja, perquè les sèries es barregin
+      var band = o.camo ? Math.round((o.W * o.H) * (3.2 - 1.2 * o.camo)) : 1e9;
       var fams = FAM.filter(function (f) { return f.tier <= o.tier; });
       var top = fams.filter(function (f) { return f.tier === o.tier; });
       var low = fams.filter(function (f) { return f.tier < o.tier; });
@@ -504,6 +517,8 @@ var VetaEngine = (function () {
           if (famUsed[f.id] && t < 25) continue;
           var vals = f.gen(p.length, r); if (!vals) continue;
           if (vals.some(function (v) { return used[v]; })) continue;
+          if (t < 32 && vals[vals.length - 1] > band && vals[0] > band) continue;
+          if (t < 32 && Math.max.apply(null, vals) > band * 1.6) continue;
           if (r() < 0.5) vals = vals.slice().reverse();
           got = { fam: f.id, vals: vals };
         }
@@ -524,10 +539,14 @@ var VetaEngine = (function () {
         if (series.some(function (s) { return isSubseg(c.cells, s.cells); })) return false;
         return !cands.some(function (d) { return d !== c && d.cells.length > c.cells.length && isSubseg(c.cells, d.cells); });
       });
-      if (decoys.length > o.decoyMax || decoys.length < o.decoyMin) continue;
-      return { W: o.W, H: o.H, diag: !!o.diag, grid: grid, series: series, decoys: decoys.map(function (d) { return { cells: d.cells, fam: classify(d.cells.map(function (c) { return grid[c]; })) }; }), attempts: attempt + 1, cands: cands.length };
+      if (decoys.length > o.decoyMax) continue;
+      var out = { W: o.W, H: o.H, diag: !!o.diag, grid: grid, series: series, decoys: decoys.map(function (d) { return { cells: d.cells, fam: classify(d.cells.map(function (c) { return grid[c]; })) }; }), attempts: attempt + 1, cands: cands.length };
+      if (decoys.length >= (o.decoyMin || 0)) return out;
+      // els esquers no es poden forçar: ens quedem el tauler vàlid amb més esquers i, si cal, el donem per bo
+      if (!best || out.decoys.length > best.decoys.length) best = out;
+      if (best && attempt >= 60) return best;
     }
-    return null;
+    return best;
   }
 
   /* El jugador ha marcat un camí: què és? */
@@ -553,7 +572,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.1.0';
+const VERSION='0.2.0';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -561,12 +580,12 @@ const $=id=>document.getElementById(id);
 const T={
 ca:{daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',modeL:'Mode',langL:'Idioma',hType:'Tipus',hStart:'Inici',restart:'Torna a començar',copy:'Copia el resultat',home:'Inici',close:'Tanca',
  easy:'Fàcil',normal:'Normal',expert:'Expert',
- helpEasy:'Et diem quines sèries hi ha.',helpNormal:'Et diem quantes sèries hi ha.',helpExpert:'No et diem res. Puntua el doble.',
+ helpEasy:'Et diem quines sèries hi ha.',helpNormal:'Et diem quantes sèries hi ha.',helpExpert:'No et diem res, ni si vas bé. Puntua el doble.',
  soundOn:'So: sí',soundOff:'So: no',
  dailySub:'{d} · #{n} · igual per a tothom',dailyDone:'Fet avui · {s}',streak:'ratxa',
  cont:'Nivell {n}',contS:'Món {w} · {m}',level:'Nivell {n}',world:'Món {w}',dailyW:'Tauler del dia #{n}',
  seriesN:'Sèries: {a} de {b}',foundN:'Trobades: {a}',
- hit:'Sèrie trobada!',more:'Vas bé: aquesta sèrie continua.',decoy:'És una sèrie ({f}), però no d’aquest tauler. És un esquer.',miss:'Això no és cap sèrie.',short:'Una sèrie té com a mínim 3 números.',again:'Aquesta ja la tens.',
+ hit:'Sèrie trobada!',more:'Vas bé: aquesta sèrie continua.',decoy:'És una sèrie ({f}), però no d’aquest tauler. És un esquer.',miss:'Això no és cap sèrie.',short:'Una sèrie té com a mínim 3 números.',again:'Aquesta ja la tens.',notHere:'No és cap sèrie d’aquest tauler.',
  tapType:'Toca una casella i et dic de quina sèrie és.',typeIs:'Aquesta casella és de: {f}',startIs:'Una sèrie comença a la casella que brilla.',noHint:'No queda res per desvelar.',
  win:'Tauler resolt',winDaily:'Tauler del dia resolt',next:'Següent nivell',again2:'Torna-hi',time:'{t} · {h} pistes · millor combo ×{c}',copied:'Copiat!',copyFail:'No s’ha pogut copiar: selecciona el text.',
  combo:'combo ×{c}',starS:'SÈRIE ESTRELLA',
@@ -576,12 +595,12 @@ ca:{daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',mod
  shareH:'VETA · Tauler del dia #{n}'},
 es:{daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega',modeL:'Modo',langL:'Idioma',hType:'Tipo',hStart:'Inicio',restart:'Empezar de nuevo',copy:'Copiar el resultado',home:'Inicio',close:'Cerrar',
  easy:'Fácil',normal:'Normal',expert:'Experto',
- helpEasy:'Te decimos qué series hay.',helpNormal:'Te decimos cuántas series hay.',helpExpert:'No te decimos nada. Puntúa el doble.',
+ helpEasy:'Te decimos qué series hay.',helpNormal:'Te decimos cuántas series hay.',helpExpert:'No te decimos nada, ni si vas bien. Puntúa el doble.',
  soundOn:'Sonido: sí',soundOff:'Sonido: no',
  dailySub:'{d} · #{n} · igual para todos',dailyDone:'Hecho hoy · {s}',streak:'racha',
  cont:'Nivel {n}',contS:'Mundo {w} · {m}',level:'Nivel {n}',world:'Mundo {w}',dailyW:'Tablero del día #{n}',
  seriesN:'Series: {a} de {b}',foundN:'Encontradas: {a}',
- hit:'¡Serie encontrada!',more:'Vas bien: esta serie continúa.',decoy:'Es una serie ({f}), pero no de este tablero. Es un cebo.',miss:'Esto no es ninguna serie.',short:'Una serie tiene como mínimo 3 números.',again:'Esta ya la tienes.',
+ hit:'¡Serie encontrada!',more:'Vas bien: esta serie continúa.',decoy:'Es una serie ({f}), pero no de este tablero. Es un cebo.',miss:'Esto no es ninguna serie.',short:'Una serie tiene como mínimo 3 números.',again:'Esta ya la tienes.',notHere:'No es ninguna serie de este tablero.',
  tapType:'Toca una casilla y te digo de qué serie es.',typeIs:'Esta casilla es de: {f}',startIs:'Una serie empieza en la casilla que brilla.',noHint:'No queda nada por desvelar.',
  win:'Tablero resuelto',winDaily:'Tablero del día resuelto',next:'Siguiente nivel',again2:'Otra vez',time:'{t} · {h} pistas · mejor combo ×{c}',copied:'¡Copiado!',copyFail:'No se ha podido copiar: selecciona el texto.',
  combo:'combo ×{c}',starS:'SERIE ESTRELLA',
@@ -591,12 +610,12 @@ es:{daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega
  shareH:'VETA · Tablero del día #{n}'},
 en:{daily:'Daily board',levels:'Levels',album:'Album',how:'How to play',modeL:'Mode',langL:'Language',hType:'Type',hStart:'Start',restart:'Start over',copy:'Copy result',home:'Home',close:'Close',
  easy:'Easy',normal:'Normal',expert:'Expert',
- helpEasy:'We tell you which series are hidden.',helpNormal:'We tell you how many series there are.',helpExpert:'We tell you nothing. Double points.',
+ helpEasy:'We tell you which series are hidden.',helpNormal:'We tell you how many series there are.',helpExpert:'We tell you nothing, not even if you’re close. Double points.',
  soundOn:'Sound: on',soundOff:'Sound: off',
  dailySub:'{d} · #{n} · same for everyone',dailyDone:'Done today · {s}',streak:'streak',
  cont:'Level {n}',contS:'World {w} · {m}',level:'Level {n}',world:'World {w}',dailyW:'Daily board #{n}',
  seriesN:'Series: {a} of {b}',foundN:'Found: {a}',
- hit:'Series found!',more:'Good: this series keeps going.',decoy:'That is a series ({f}), but not one of this board. It’s a decoy.',miss:'That isn’t a series.',short:'A series has at least 3 numbers.',again:'You already have that one.',
+ hit:'Series found!',more:'Good: this series keeps going.',decoy:'That is a series ({f}), but not one of this board. It’s a decoy.',miss:'That isn’t a series.',short:'A series has at least 3 numbers.',again:'You already have that one.',notHere:'That isn’t one of this board’s series.',
  tapType:'Tap a cell and I’ll tell you its series.',typeIs:'This cell belongs to: {f}',startIs:'A series starts at the glowing cell.',noHint:'Nothing left to reveal.',
  win:'Board solved',winDaily:'Daily board solved',next:'Next level',again2:'Play again',time:'{t} · {h} hints · best combo ×{c}',copied:'Copied!',copyFail:'Couldn’t copy: select the text.',
  combo:'combo ×{c}',starS:'STAR SERIES',
@@ -651,7 +670,7 @@ function startGame(kind,level,restore){
   if(restore&&restore.seed===seed){Object.assign(G,{found:restore.found,order:restore.order,score:restore.score,shown:restore.score,hints:restore.hints,combo:restore.combo,bestCombo:restore.bestCombo,t0:Date.now()-restore.el})}
   G.seed=seed;
   if(kind==='level'){S.level=level;save()}
-  buildBoard();show('game');refresh();toast('');
+  $('giant').innerHTML='';buildBoard();show('game');refresh();toast('');
 }
 function buildBoard(){
   const b=G.board;
@@ -746,10 +765,12 @@ boardEl.addEventListener('pointerup',endDrag);boardEl.addEventListener('pointerc
 function judge(cells){
   const r=E.judge(G.board,cells,G.found);
   if(r.kind==='hit')return hit(r.index);
-  G.combo=0;
-  const msg=r.kind==='decoy'?t('decoy',{f:famName(r.fam,cells.map(c=>G.board.grid[c]))}):t(r.kind);
-  toast(msg,r.kind==='more'?'good':'bad');
-  if(r.kind!=='more'){thud();buzz(30);cells.forEach(c=>{const el=cellsEl[c];el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')})}
+  if(!(r.kind==='more'&&G.mode!=='expert'))G.combo=0;
+  // Expert: no diem si és un tros bo o un esquer
+  const k=(G.mode==='expert'&&(r.kind==='more'||r.kind==='decoy'))?'notHere':r.kind;
+  const msg=k==='decoy'?t('decoy',{f:famName(r.fam,cells.map(c=>G.board.grid[c]))}):t(k);
+  toast(msg,k==='more'?'good':'bad');
+  if(k!=='more'){thud();buzz(30);cells.forEach(c=>{const el=cellsEl[c];el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')})}
 }
 function hit(i){
   const b=G.board,s=b.series[i],vals=s.cells.map(c=>b.grid[c]);
@@ -769,7 +790,8 @@ function hit(i){
   if(G.found.every(Boolean)){G.over=true;setTimeout(finish,1500)}
 }
 const cm=()=>Math.min(3,1+.5*(G.combo-1));
-function giant(l,n,c){const g=$('giant');g.innerHTML=`<div><div class="gl">${esc(l)}</div><div class="gn">${esc(n)}</div><div class="gc">${esc(c)}</div></div>`}
+let giantT=0;
+function giant(l,n,c){const g=$('giant');clearTimeout(giantT);giantT=setTimeout(()=>{g.innerHTML=''},1400);g.innerHTML=`<div><div class="gl">${esc(l)}</div><div class="gn">${esc(n)}</div><div class="gc">${esc(c)}</div></div>`}
 function burst(c,col){
   const w=$('wrap'),br=w.getBoundingClientRect(),r=cellsEl[c].getBoundingClientRect();
   for(let k=0;k<9;k++){const p=document.createElement('i');p.className='pt';p.style.background=col;p.style.left=(r.left-br.left+r.width/2-4)+'px';p.style.top=(r.top-br.top+r.height/2-4)+'px';const a=Math.random()*6.28,d=30+Math.random()*50;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');w.appendChild(p);setTimeout(()=>p.remove(),850)}
