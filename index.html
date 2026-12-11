@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veta prototip</title>
+<meta name="claude:search" content="A playable number-puzzle prototype: a grid of numbers is split into hidden series (counting by n, squares, primes, Fibonacci and more) and you drag across neighbouring cells to find each one until the board is full. Dark stone board with mineral-coloured veins, giant score numbers and a daily board. Similar genre to word-search and path-partition puzzles, but with number patterns. Available in Catalan, Spanish and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Schibsted+Grotesk:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Veta (nom provisional) · ANUR. Pedra fosca, veta turquesa; cada sèrie trobada és una veta d'un mineral. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6e2db,#121314);--ink:light-dark(#151515,#eeebe6);--mute:light-dark(#625d56,#9c978f);
+--well:light-dark(#d2cdc4,#1c1e20);--cell:light-dark(#f6f4f0,#25282b);--cell2:light-dark(#ece8e2,#2c3034);--line:light-dark(#bdb7ad,#3a3d40);
+--acc:light-dark(#127985,#4cc9d6);--acc2:light-dark(#0c5560,#9be6ee);--gold:#e8b23a;--bad:light-dark(#b2321b,#e8735a);
+--num:"Schibsted Grotesk",Roboto,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.scr{display:none;flex:1;flex-direction:column;gap:14px}.scr.on{display:flex}
+
+/* marca */
+.lock{display:flex;flex-direction:column;align-items:center;line-height:1;gap:6px;padding-top:6px}
+.lock b{font:900 40px/1 var(--num);letter-spacing:.14em;padding-left:.14em}
+.lock i{font:700 13px/1 Roboto,sans-serif;font-style:normal;letter-spacing:.42em;padding-left:.42em;color:var(--acc)}
+.lock.sm b{font-size:22px}.lock.sm i{font-size:10px}
+.seal{width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center;margin:4px auto 0}
+.seal svg{width:22px;height:22px}
+
+/* inici */
+.hero{position:relative;border-radius:22px;background:var(--well);padding:16px;display:grid;gap:12px}
+.mini{display:grid;gap:4px;aspect-ratio:1;max-width:280px;width:100%;margin:0 auto;position:relative}
+.mini span{display:grid;place-items:center;border-radius:7px;background:var(--cell);font:800 15px var(--num);color:var(--mute)}
+.mini span.v{color:#fff}
+.big{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 18px;border-radius:16px;background:var(--acc);color:light-dark(#fff,#062227);text-align:start}
+.big strong{display:block;font:800 20px/1.15 var(--num)}.big small{display:block;font-size:14px;opacity:.85}
+.big .n{font:900 34px/1 var(--num)}
+.big.alt{background:var(--cell);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 14px;border-radius:12px;background:var(--cell);font-weight:500}
+.seg{display:flex;background:var(--well);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:9px;font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--cell);box-shadow:0 1px 2px #0003;font-weight:700}
+.lab{font-size:13px;color:var(--mute);margin:2px 2px -6px}
+.foot{margin-top:auto;text-align:center;font-size:13px;color:var(--mute);padding-top:8px}
+
+/* partida */
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
+.ib{width:44px;height:44px;border-radius:12px;background:var(--cell);display:grid;place-items:center;font-size:20px}
+.ib svg{width:22px;height:22px}
+.hud{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.hud .where{font-size:14px;color:var(--mute)}.hud .where b{display:block;color:var(--ink);font:800 18px/1.2 var(--num)}
+.score{font:900 44px/1 var(--num);font-variant-numeric:tabular-nums;text-align:end}
+.stars{font-size:18px;letter-spacing:2px;color:var(--gold);text-align:end}.stars .off{color:var(--line)}
+.info{min-height:36px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{padding:5px 10px;border-radius:99px;background:var(--cell);font-size:14px;font-weight:500;line-height:1.3}
+.tag.done{text-decoration:line-through;opacity:.45}.tag.star{background:var(--gold);color:#2a1d00}
+.count{font:800 17px var(--num)}
+.wrap{position:relative;margin:0 auto;width:100%}
+.board{position:relative;display:grid;gap:5px;padding:7px;border-radius:20px;background:var(--well);touch-action:none;user-select:none;-webkit-user-select:none}
+.c{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--cell);font:800 var(--fs,22px)/1 var(--num);font-variant-numeric:tabular-nums;transition:background .25s,color .25s,transform .15s;z-index:1}
+.c.sel{background:var(--acc);color:light-dark(#fff,#062227);transform:scale(1.04)}
+.c.f{color:#fff}
+.c.hs::after{content:"";position:absolute;inset:-3px;border-radius:12px;border:3px solid var(--gold);animation:pulse 1.1s infinite}
+.c.ht::before{content:"";position:absolute;inset:3px;border-radius:8px;border:2px dashed var(--acc)}
+.c.lit{animation:lit .5s ease-out both}
+.c.shake{animation:shake .32s}
+svg.lines{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 14px);pointer-events:none;z-index:0}
+.toast{min-height:26px;text-align:center;font-weight:500;font-size:15px;color:var(--mute);transition:color .2s}
+.toast.good{color:var(--acc)}.toast.bad{color:var(--bad)}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tool{min-height:46px;padding:10px 16px;border-radius:14px;background:var(--cell);font-weight:500;display:flex;gap:8px;align-items:center}
+.tool[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#062227)}
+.tool small{color:var(--gold);font-weight:700}
+
+/* efectes Sigma */
+.giant{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
+.giant div{text-align:center;animation:giant 1.35s cubic-bezier(.2,1.4,.4,1) both}
+.giant .gl{font:800 20px/1.1 var(--num);letter-spacing:.04em;color:#fff;text-shadow:0 2px 10px #000a}
+.giant .gn{font:900 clamp(72px,24vw,132px)/1 var(--num);color:#fff;-webkit-text-stroke:2px #0006;text-shadow:0 6px 30px #000b}
+.giant .gc{font:800 18px var(--num);color:var(--gold);text-shadow:0 2px 8px #000a}
+.pt{position:absolute;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:4;animation:pt .8s ease-out forwards}
+.shk{animation:bshake .45s}
+
+/* finestres */
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:20;padding:16px}
+.modal.on{display:grid}
+.card{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px;padding:20px;display:grid;gap:12px}
+.card h2{margin:0;font:800 26px/1.1 var(--num)}
+.card p{margin:0}
+.end .sc{font:900 clamp(64px,20vw,96px)/1 var(--num);text-align:center}
+.end .st{font-size:38px;text-align:center;color:var(--gold);letter-spacing:6px}.end .st .off{color:var(--line)}
+.end .meta{text-align:center;color:var(--mute)}
+pre.share{margin:0;padding:12px;border-radius:12px;background:var(--well);font:15px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lv button{aspect-ratio:1;border-radius:12px;background:var(--cell);display:grid;place-items:center;align-content:center;font:800 18px var(--num);gap:2px}
+.lv button small{font:12px Roboto;color:var(--gold);letter-spacing:1px}
+.lv button.cur{outline:3px solid var(--acc)}
+.wn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wn b{font:800 20px var(--num)}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.alb div{padding:12px;border-radius:14px;background:var(--cell);font-size:14px;line-height:1.35}
+.alb div b{display:block;font:800 16px var(--num);margin-bottom:4px}
+.alb div.no{opacity:.4}
+ol.rules{margin:0;padding-left:20px;display:grid;gap:6px}
+
+@keyframes pulse{50%{opacity:.25}}
+@keyframes lit{0%{transform:scale(1)}40%{transform:scale(1.18);filter:brightness(1.6)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes bshake{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+@keyframes giant{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.08);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.05) translateY(-30px);opacity:0}}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.giant div{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="scr on" id="home">
+  <div class="lock"><b>VETA</b><i>ANUR</i></div>
+  <div class="hero">
+    <div class="mini" id="mini"></div>
+    <button class="big" id="bDaily"><span><strong data-t="daily">Tauler del dia</strong><small id="dailySub"></small></span><span class="n" id="streakN"></span></button>
+    <button class="big alt" id="bCont"><span><strong id="contT"></strong><small id="contS"></small></span><span class="n">›</span></button>
+  </div>
+  <div class="row"><button class="chip" id="bLevels" data-t="levels">Nivells</button><button class="chip" id="bAlbum" data-t="album">Àlbum</button><button class="chip" id="bHow" data-t="how">Com es juga</button><button class="chip" id="bSound"></button></div>
+  <div class="lab" data-t="modeL">Mode</div>
+  <div class="seg" id="segMode"><button data-v="easy"></button><button data-v="normal"></button><button data-v="expert"></button></div>
+  <p class="lab" id="modeHelp" style="margin:0"></p>
+  <div class="lab" data-t="langL">Idioma</div>
+  <div class="seg" id="segLang"><button data-v="ca">Català</button><button data-v="es">Castellano</button><button data-v="en">English</button></div>
+  <div class="foot"><div class="seal"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><span id="ver"></span></div>
+</section>
+
+<section class="scr" id="game">
+  <div class="top">
+    <button class="ib" id="bBack" aria-label="Inici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="lock sm"><b>VETA</b><i>ANUR</i></div>
+    <button class="ib" id="bHow2" aria-label="?">?</button>
+  </div>
+  <div class="hud"><div class="where"><span id="modeTag"></span><b id="whereT"></b></div><div><div class="score" id="score">0</div><div class="stars" id="stars"></div></div></div>
+  <div class="info" id="info"></div>
+  <div class="wrap" id="wrap"><div class="board" id="board"></div><div class="giant" id="giant"></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="tools"><button class="tool" id="hType"><span data-t="hType">Tipus</span><small>−★</small></button><button class="tool" id="hStart"><span data-t="hStart">Inici</span><small>−★</small></button><button class="tool" id="bRestart" data-t="restart">Torna a començar</button></div>
+</section>
+
+</div>
+
+<div class="modal" id="mEnd"><div class="card end"><h2 id="endT"></h2><div class="sc" id="endSc">0</div><div class="st" id="endSt"></div><div class="meta" id="endMeta"></div><pre class="share" id="share" hidden></pre><div class="row" style="justify-content:center"><button class="big" style="width:auto" id="endMain"></button><button class="chip" id="endCopy" hidden data-t="copy">Copia el resultat</button><button class="chip" id="endHome" data-t="home">Inici</button></div></div></div>
+<div class="modal" id="mLevels"><div class="card"><div class="wn"><button class="ib" id="wPrev">‹</button><b id="wT"></b><button class="ib" id="wNext">›</button></div><div class="lv" id="lvGrid"></div><p class="lab" id="wInfo" style="margin:0"></p><p class="lab" data-t="protoAll" style="margin:0"></p><button class="chip" data-close data-t="close">Tanca</button></div></div>
+<div class="modal" id="mAlbum"><div class="card"><h2 data-t="album">Àlbum</h2><p id="albCount" class="lab" style="margin:0"></p><div class="alb" id="albGrid"></div><button class="chip" data-close data-t="close">Tanca</button></div></div>
+<div class="modal" id="mHow"><div class="card"><h2 data-t="how">Com es juga</h2><ol class="rules" id="rules"></ol><button class="chip" data-close data-t="close">Tanca</button></div></div>
+
+<script>/*MOTOR*/
+/* Veta (nom provisional) · motor: biblioteca de patrons, generador i solucionador.
+   Sense interfície. El mateix codi s'enganxa dins de index.html i es prova amb node (test-engine.js). */
+var VetaEngine = (function () {
+  'use strict';
+  var MAXV = 999;
+
+  /* ---------- atzar amb llavor (mulberry32 + hash de text) ---------- */
+  function hash(s) {
+    var h = 1779033703 ^ s.length;
+    for (var i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^= h >>> 16) >>> 0;
+  }
+  function rng(seed) {
+    var a = typeof seed === 'number' ? seed >>> 0 : hash(String(seed));
+    var r = function () {
+      a = (a + 0x6D2B79F5) >>> 0; var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    r.int = function (lo, hi) { return lo + Math.floor(r() * (hi - lo + 1)); };
+    r.pick = function (arr) { return arr[Math.floor(r() * arr.length)]; };
+    r.shuffle = function (arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; };
+    return r;
+  }
+
+  /* ---------- llistes de la biblioteca ---------- */
+  function listUpTo(f) { var out = []; for (var n = 1; ; n++) { var v = f(n); if (v > MAXV) break; out.push(v); } return out; }
+  var L = {};
+  L.sq = listUpTo(function (n) { return n * n; });
+  L.cube = listUpTo(function (n) { return n * n * n; });
+  L.tri = listUpTo(function (n) { return n * (n + 1) / 2; });
+  L.pow2 = listUpTo(function (n) { return Math.pow(2, n - 1); });
+  L.fib = (function () { var a = 1, b = 2, o = [1]; while (b <= MAXV) { o.push(b); var c = a + b; a = b; b = c; } return o; })();
+  L.prime = (function () { var o = []; for (var n = 2; n <= MAXV; n++) { var p = true; for (var d = 2; d * d <= n; d++) if (n % d === 0) { p = false; break; } if (p) o.push(n); } return o; })();
+  L.pal = (function () { var o = []; for (var n = 11; n <= MAXV; n++) { var s = String(n); if (s === s.split('').reverse().join('')) o.push(n); } return o; })();
+  function dsum(n) { var s = 0; while (n) { s += n % 10; n = Math.floor(n / 10); } return s; }
+  L.ds = {}; for (var s = 1; s <= 27; s++) L.ds[s] = [];
+  for (var n = 1; n <= MAXV; n++) L.ds[dsum(n)].push(n);
+
+  var STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20, 25, 50, 100];
+
+  /* Famílies. tier = dificultat (1 fàcil … 4 difícil). gen(L, r) torna una llista creixent o null. */
+  function runOf(list, len, r, minStart) {
+    var lo = 0; while (lo < list.length && list[lo] < (minStart || 1)) lo++;
+    var max = list.length - len; if (max < lo) return null;
+    var i = lo + Math.floor((max - lo + 1) * Math.pow(r(), 2.2)); /* com més petit, més reconeixible */ return list.slice(i, i + len);
+  }
+  /* Sostre de reconeixement: els patrons difícils es queden en números petits, que es reconeixen a cop d'ull.
+     Si la sèrie és massa llarga per cabre sota el sostre, s'hi deixa entrar fins on calgui. */
+  function cap(list, max, len) { var k = 0; while (k < list.length && list[k] <= max) k++; return list.slice(0, Math.max(k, len)); }
+  function arith(d, len, r, parity) {
+    var maxStart = MAXV - d * (len - 1); if (maxStart < 1) return null;
+    var cap = Math.min(maxStart, d <= 2 ? 60 : d <= 12 ? 120 : 400);
+    var a = 1 + Math.floor(cap * Math.pow(r(), 1.4));
+    if (parity === 'even' && a % 2) a++;
+    if (parity === 'odd' && a % 2 === 0) a++;
+    if (d % 5 === 0 && d >= 5 && r() < 0.7) a = d * r.int(1, Math.max(1, Math.floor(cap / d)));
+    if (a > maxStart) return null;
+    var o = []; for (var i = 0; i < len; i++) o.push(a + i * d); return o;
+  }
+  var FAM = [
+    { id: 'c1', tier: 1, step: 1, gen: function (n, r) { return arith(1, n, r); } },
+    { id: 'even', tier: 1, step: 2, gen: function (n, r) { return arith(2, n, r, 'even'); } },
+    { id: 'odd', tier: 1, step: 2, gen: function (n, r) { return arith(2, n, r, 'odd'); } },
+    { id: 'c5', tier: 1, step: 5, gen: function (n, r) { return arith(5, n, r); } },
+    { id: 'c10', tier: 1, step: 10, gen: function (n, r) { return arith(10, n, r); } },
+    { id: 'c3', tier: 2, step: 3, gen: function (n, r) { return arith(3, n, r); } },
+    { id: 'c4', tier: 2, step: 4, gen: function (n, r) { return arith(4, n, r); } },
+    { id: 'c6', tier: 2, step: 6, gen: function (n, r) { return arith(6, n, r); } },
+    { id: 'c7', tier: 2, step: 7, gen: function (n, r) { return arith(7, n, r); } },
+    { id: 'c8', tier: 2, step: 8, gen: function (n, r) { return arith(8, n, r); } },
+    { id: 'c9', tier: 2, step: 9, gen: function (n, r) { return arith(9, n, r); } },
+    { id: 'c11', tier: 2, step: 11, gen: function (n, r) { return arith(11, n, r); } },
+    { id: 'c25', tier: 2, step: 25, gen: function (n, r) { return arith(25, n, r); } },
+    { id: 'sq', tier: 3, gen: function (n, r) { return runOf(cap(L.sq, 400, n), n, r); } },
+    { id: 'pow2', tier: 3, gen: function (n, r) { return runOf(L.pow2, n, r); } },
+    { id: 'fib', tier: 3, gen: function (n, r) { return runOf(L.fib, n, r); } },
+    { id: 'dbl', tier: 3, gen: function (n, r) { var a = r.pick([3, 5, 6, 7, 9, 10, 11, 12, 13, 15]); var o = []; for (var i = 0; i < n; i++) { if (a > MAXV) return null; o.push(a); a *= 2; } return o; } },
+    { id: 'prime', tier: 4, gen: function (n, r) { return runOf(cap(L.prime, 113, n), n, r); } },
+    { id: 'tri', tier: 4, gen: function (n, r) { return runOf(cap(L.tri, 136, n), n, r); } },
+    { id: 'pal', tier: 4, gen: function (n, r) { return runOf(cap(L.pal, 404, n), n, r); } },
+    { id: 'ds', tier: 4, gen: function (n, r) { var k = r.int(4, 14); return runOf(cap(L.ds[k], 250, n), n, r, 10); } },
+    { id: 'cube', tier: 4, gen: function (n, r) { return runOf(L.cube, n, r); } }
+  ];
+  var FAMBY = {}; FAM.forEach(function (f) { FAMBY[f.id] = f; });
+
+  /* ---------- validesa: és una tirada contigua d'alguna família? ---------- */
+  var IDX = {}; // posició de cada valor dins de cada llista
+  ['sq', 'cube', 'tri', 'pow2', 'fib', 'prime', 'pal'].forEach(function (k) { var m = {}; L[k].forEach(function (v, i) { m[v] = i; }); IDX[k] = m; });
+  var DSIDX = {}; for (var k2 in L.ds) L.ds[k2].forEach(function (v, i) { DSIDX[v] = i; });
+  var STEPSET = {}; STEPS.forEach(function (d) { STEPSET[d] = 1; });
+
+  function asc(seq) { return seq[0] < seq[seq.length - 1] ? seq : seq.slice().reverse(); }
+  function runIn(seq, m) {
+    var i0 = m[seq[0]]; if (i0 === undefined) return false;
+    for (var i = 1; i < seq.length; i++) if (m[seq[i]] !== i0 + i) return false;
+    return true;
+  }
+  /* Torna el id de família que reconeix la sèrie (llista creixent o decreixent) o null. */
+  function classify(seqIn) {
+    if (seqIn.length < 2) return 'any';
+    var seq = asc(seqIn);
+    for (var i = 1; i < seq.length; i++) if (seq[i] <= seq[i - 1]) return null;
+    var d = seq[1] - seq[0], ar = true;
+    for (i = 2; i < seq.length; i++) if (seq[i] - seq[i - 1] !== d) { ar = false; break; }
+    if (runIn(seq, IDX.pal)) return 'pal';
+    if (ar && STEPSET[d]) {
+      if (d === 2) return seq[0] % 2 ? 'odd' : 'even';
+      return 'c' + d;
+    }
+    if (runIn(seq, IDX.sq)) return 'sq';
+    if (runIn(seq, IDX.pow2)) return 'pow2';
+    if (runIn(seq, IDX.fib)) return 'fib';
+    if (runIn(seq, IDX.prime)) return 'prime';
+    if (runIn(seq, IDX.tri)) return 'tri';
+    if (runIn(seq, IDX.cube)) return 'cube';
+    var dbl = true; for (i = 1; i < seq.length; i++) if (seq[i] !== seq[i - 1] * 2) { dbl = false; break; }
+    if (dbl) return 'dbl';
+    var s0 = dsum(seq[0]), ok = true;
+    for (i = 1; i < seq.length; i++) if (dsum(seq[i]) !== s0 || DSIDX[seq[i]] !== DSIDX[seq[0]] + i) { ok = false; break; }
+    if (ok && seq.length >= 2) return 'ds';
+    return null;
+  }
+  function valid(seq) { return seq.length >= 3 && classify(seq) !== null; }
+
+  /* ---------- geometria ---------- */
+  function neighbours(W, H, diag) {
+    var nb = [];
+    for (var c = 0; c < W * H; c++) {
+      var x = c % W, y = (c / W) | 0, o = [];
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue; if (!diag && dx && dy) continue;
+        var nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        o.push(ny * W + nx);
+      }
+      nb.push(o);
+    }
+    return nb;
+  }
+  function adj(W, a, b, diag) {
+    var dx = Math.abs(a % W - b % W), dy = Math.abs(((a / W) | 0) - ((b / W) | 0));
+    return diag ? (dx <= 1 && dy <= 1 && (dx || dy)) : (dx + dy === 1);
+  }
+  /* Un pas diagonal a→b no pot creuar un altre pas diagonal (les dues caselles de l'altra diagonal). */
+  function crossKey(W, a, b) {
+    var ax = a % W, ay = (a / W) | 0, bx = b % W, by = (b / W) | 0;
+    if (ax === bx || ay === by) return null;
+    var c1 = ay * W + bx, c2 = by * W + ax; return c1 < c2 ? c1 + '-' + c2 : c2 + '-' + c1;
+  }
+  function stepKey(a, b) { return a < b ? a + '-' + b : b + '-' + a; }
+
+  /* ---------- 1. partir el tauler en camins ---------- */
+  function partition(W, H, r, o) {
+    var N = W * H, nb = neighbours(W, H, o.diag);
+    for (var attempt = 0; attempt < 400; attempt++) {
+      var owner = new Array(N).fill(-1), paths = [], steps = {};
+      var freeDeg = function (c) { var k = 0; nb[c].forEach(function (n) { if (owner[n] < 0) k++; }); return k; };
+      var canStep = function (a, b) { if (owner[b] >= 0) return false; var ck = crossKey(W, a, b); return !(ck && steps[ck]); };
+      var addPath = function (p) { var id = paths.length; paths.push(p); p.forEach(function (c) { owner[c] = id; }); for (var i = 1; i < p.length; i++) steps[stepKey(p[i - 1], p[i])] = 1; };
+
+      // camí estrella: d'una vora a l'oposada
+      var star = null;
+      for (var t = 0; t < 200 && !star; t++) {
+        var horiz = r() < 0.5, along = horiz ? W : H, across = horiz ? H : W;
+        var minL = o.starMin, maxL = o.starMax;
+        var p = [], used = {};
+        var start = horiz ? r.int(0, H - 1) * W : r.int(0, W - 1);
+        p.push(start); used[start] = 1;
+        var ok = false;
+        for (var guard = 0; guard < 60; guard++) {
+          var cur = p[p.length - 1];
+          var prog = horiz ? cur % W : (cur / W) | 0;
+          if (prog === along - 1 && p.length >= minL) { ok = true; break; }
+          var cand = nb[cur].filter(function (n) { return !used[n] && !(crossKey(W, cur, n) && used['x' + crossKey(W, cur, n)]); });
+          if (!cand.length) break;
+          var remaining = along - 1 - prog, budget = maxL - p.length;
+          var scored = cand.map(function (n) {
+            var np = horiz ? n % W : (n / W) | 0, fw = np - prog;
+            var w = fw > 0 ? 3 : fw === 0 ? (budget > remaining + 1 ? 2.2 : 0.2) : (budget > remaining + 3 ? 0.4 : 0);
+            if (o.straight && p.length > 1) { var prev = p[p.length - 2]; if (n - cur === cur - prev) w *= 1 + o.straight * 3; }
+            return { n: n, w: w * (0.5 + r()) };
+          }).filter(function (s) { return s.w > 0; });
+          if (!scored.length) break;
+          scored.sort(function (a, b) { return b.w - a.w; });
+          var nx = scored[0].n; var ck0 = crossKey(W, cur, nx); if (ck0) used['x' + stepKey(cur, nx)] = 1;
+          p.push(nx); used[nx] = 1;
+          if (p.length > maxL) break;
+        }
+        if (ok && p.length <= maxL) star = p;
+      }
+      if (!star) continue;
+      addPath(star);
+
+      var failed = false;
+      while (true) {
+        var free = []; for (var c = 0; c < N; c++) if (owner[c] < 0) free.push(c);
+        if (!free.length) break;
+        var minD = 99; free.forEach(function (c) { var d = freeDeg(c); if (d < minD) minD = d; });
+        var seeds = free.filter(function (c) { return freeDeg(c) === minD; });
+        var s0 = r.pick(seeds), target = r.int(o.minLen, o.maxLen);
+        var q = [s0]; owner[s0] = 99;
+        while (q.length < target) {
+          var tail = q[q.length - 1];
+          var cn = nb[tail].filter(function (n) { return canStep(tail, n); });
+          if (!cn.length) {
+            var head = q[0]; var hn = nb[head].filter(function (n) { return canStep(head, n); });
+            if (!hn.length) break;
+            var h = r.pick(hn); q.unshift(h); owner[h] = 99; continue;
+          }
+          var best = null, bw = -1;
+          cn.forEach(function (n) {
+            var w = (5 - Math.min(4, freeDeg(n))) + r() * 2.5;
+            if (o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w += o.straight * 4;
+            if (!o.straight && q.length > 1 && n - tail === tail - q[q.length - 2]) w -= 1.2;
+            if (w > bw) { bw = w; best = n; }
+          });
+          q.push(best); owner[best] = 99;
+        }
+        q.forEach(function (c) { owner[c] = -1; });
+        if (q.length < o.minLen) { failed = true; break; }
+        addPath(q);
+      }
+      if (failed) continue;
+      return { paths: paths, star: 0 };
+    }
+    return null;
+  }
+
+  /* ---------- 3. solucionador ---------- */
+  function enumerate(grid, W, H, diag, maxLen) {
+    var N = W * H, nb = neighbours(W, H, diag), found = {}, list = [];
+    for (var s = 0; s < N; s++) {
+      var path = [s], seq = [grid[s]], inP = {}; inP[s] = 1;
+      (function dfs() {
+        if (path.length >= 3) {
+          var a = path[0], b = path[path.length - 1];
+          var key = a < b ? path.join(',') : path.slice().reverse().join(',');
+          if (!found[key]) { found[key] = 1; list.push({ cells: a < b ? path.slice() : path.slice().reverse(), key: key }); }
+        }
+        if (path.length >= maxLen) return;
+        var cur = path[path.length - 1];
+        for (var i = 0; i < nb[cur].length; i++) {
+          var n = nb[cur][i]; if (inP[n]) continue;
+          if (diag) { var ck = crossKey(W, cur, n); if (ck) { var c1 = +ck.split('-')[0], c2 = +ck.split('-')[1]; var pi = path.indexOf(c1), pj = path.indexOf(c2); if (pi >= 0 && pj >= 0 && Math.abs(pi - pj) === 1) continue; } }
+          seq.push(grid[n]);
+          if (classify(seq) !== null) { path.push(n); inP[n] = 1; dfs(); path.pop(); delete inP[n]; }
+          seq.pop();
+        }
+      })();
+    }
+    return list;
+  }
+
+  function mergeable(grid, W, diag, P, Q) {
+    // P i Q són llistes de caselles. Si un extrem de cadascuna es toca i la unió és una sèrie vàlida, es poden fusionar.
+    var ends = [[P, P.slice().reverse()], [Q, Q.slice().reverse()]];
+    for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) {
+      var a = ends[0][i], b = ends[1][j];
+      if (!adj(W, a[a.length - 1], b[0], diag)) continue;
+      if (diag) { var ck = crossKey(W, a[a.length - 1], b[0]); if (ck) { /* el pas de fusió no pot creuar res: s'accepta igualment com a fusió possible */ } }
+      var seq = a.concat(b).map(function (c) { return grid[c]; });
+      if (classify(seq) !== null) return true;
+    }
+    return false;
+  }
+
+  /* Compta les maneres de cobrir el tauler amb sèries vàlides que no es poden fusionar (atura a 2). */
+  function countSolutions(grid, W, H, diag, cands, limit) {
+    var N = W * H, byCell = []; for (var c = 0; c < N; c++) byCell.push([]);
+    cands.forEach(function (p, i) { p.cells.forEach(function (c) { byCell[c].push(i); }); });
+    var covered = new Array(N).fill(false), placed = [], steps = {}, count = 0, sols = [];
+    limit = limit || 2;
+    function fits(p) {
+      for (var i = 0; i < p.cells.length; i++) if (covered[p.cells[i]]) return false;
+      if (diag) for (i = 1; i < p.cells.length; i++) { var ck = crossKey(W, p.cells[i - 1], p.cells[i]); if (ck && steps[ck]) return false; }
+      for (i = 0; i < placed.length; i++) if (mergeable(grid, W, diag, p.cells, cands[placed[i]].cells)) return false;
+      return true;
+    }
+    function rec() {
+      if (count >= limit) return;
+      var best = -1, bestList = null;
+      for (var c = 0; c < N; c++) {
+        if (covered[c]) continue;
+        var l = byCell[c].filter(function (i) { return fits(cands[i]); });
+        if (!l.length) return;
+        if (!bestList || l.length < bestList.length) { best = c; bestList = l; if (l.length === 1) break; }
+      }
+      if (best < 0) { count++; sols.push(placed.slice()); return; }
+      for (var k = 0; k < bestList.length && count < limit; k++) {
+        var p = cands[bestList[k]];
+        p.cells.forEach(function (x) { covered[x] = true; });
+        for (var i = 1; i < p.cells.length; i++) steps[stepKey(p.cells[i - 1], p.cells[i])] = 1;
+        placed.push(bestList[k]); rec(); placed.pop();
+        for (i = 1; i < p.cells.length; i++) delete steps[stepKey(p.cells[i - 1], p.cells[i])];
+        p.cells.forEach(function (x) { covered[x] = false; });
+      }
+    }
+    rec();
+    return { count: count, sols: sols };
+  }
+
+  function isSubseg(small, big) {
+    var s = ',' + small.join(',') + ',', r = ',' + small.slice().reverse().join(',') + ',', b = ',' + big.join(',') + ',';
+    return b.indexOf(s) >= 0 || b.indexOf(r) >= 0;
+  }
+
+  /* ---------- corba de dificultat ---------- */
+  function levelParams(level) {
+    var w = Math.floor((level - 1) / 10) + 1, k = (level - 1) % 10 + 1;
+    var size = w <= 3 ? 5 : w <= 40 ? 6 : 7;
+    var tier = w <= 2 ? 1 : w <= 8 ? 2 : w <= 20 ? 3 : 4;
+    var p = {
+      level: level, world: w, inWorld: k, W: size, H: size, tier: tier,
+      minLen: w <= 10 ? 3 : 4, maxLen: Math.min(size + (w > 20 ? 2 : 0), w <= 10 ? 5 : 7),
+      starMin: size, starMax: size + Math.min(4, Math.floor(w / 8) + 1),
+      straight: w <= 5 ? 0.7 : w <= 20 ? 0.35 : 0,
+      diag: w >= 61,
+      decoyMax: w <= 10 ? 0 : w <= 30 ? 1 : w <= 60 ? 2 : 4,
+      decoyMin: w <= 30 ? 0 : w <= 60 ? 1 : 2,
+      lowTierShare: w <= 20 ? 0.5 : 0.3
+    };
+    if (k === 10) { p.starMax += 2; p.decoyMax += 1; } // nivell 10 del món: el final, una mica més dur
+    return p;
+  }
+  function dailyParams() {
+    return { W: 6, H: 6, tier: 4, minLen: 3, maxLen: 6, starMin: 6, starMax: 9, straight: 0.3, diag: false, decoyMax: 1, decoyMin: 0, lowTierShare: 0.4 };
+  }
+
+  /* ---------- 2. omplir els camins i quedar-se amb un tauler de solució única ---------- */
+  function generate(seed, o) {
+    var r = rng(seed), N = o.W * o.H, maxLen = Math.max(o.starMax, o.maxLen) + 2;
+    for (var attempt = 0; attempt < 300; attempt++) {
+      var part = partition(o.W, o.H, r, o);
+      if (!part) continue;
+      var fams = FAM.filter(function (f) { return f.tier <= o.tier; });
+      var top = fams.filter(function (f) { return f.tier === o.tier; });
+      var low = fams.filter(function (f) { return f.tier < o.tier; });
+      var grid = new Array(N), series = [], used = {}, bad = false, famUsed = {};
+      for (var pi = 0; pi < part.paths.length && !bad; pi++) {
+        var p = part.paths[pi], got = null;
+        for (var t = 0; t < 40 && !got; t++) {
+          var pool = (pi === 0) ? fams : (low.length && r() < o.lowTierShare ? low : top.length ? (r() < 0.6 ? top : fams) : fams);
+          var f = r.pick(pool);
+          if (famUsed[f.id] && t < 25) continue;
+          var vals = f.gen(p.length, r); if (!vals) continue;
+          if (vals.some(function (v) { return used[v]; })) continue;
+          if (r() < 0.5) vals = vals.slice().reverse();
+          got = { fam: f.id, vals: vals };
+        }
+        if (!got) { bad = true; break; }
+        famUsed[got.fam] = 1;
+        got.vals.forEach(function (v, i) { grid[p[i]] = v; used[v] = 1; });
+        series.push({ cells: p.slice(), fam: got.fam, star: pi === 0, tier: FAMBY[got.fam].tier });
+      }
+      if (bad) continue;
+      // la solució ha de complir la regla: cap parell de sèries es pot fusionar
+      var merge = false;
+      for (var i = 0; i < series.length && !merge; i++) for (var j = i + 1; j < series.length; j++) if (mergeable(grid, o.W, o.diag, series[i].cells, series[j].cells)) { merge = true; break; }
+      if (merge) continue;
+      var cands = enumerate(grid, o.W, o.H, o.diag, maxLen);
+      var res = countSolutions(grid, o.W, o.H, o.diag, cands, 2);
+      if (res.count !== 1) continue;
+      var decoys = cands.filter(function (c) {
+        if (series.some(function (s) { return isSubseg(c.cells, s.cells); })) return false;
+        return !cands.some(function (d) { return d !== c && d.cells.length > c.cells.length && isSubseg(c.cells, d.cells); });
+      });
+      if (decoys.length > o.decoyMax || decoys.length < o.decoyMin) continue;
+      return { W: o.W, H: o.H, diag: !!o.diag, grid: grid, series: series, decoys: decoys.map(function (d) { return { cells: d.cells, fam: classify(d.cells.map(function (c) { return grid[c]; })) }; }), attempts: attempt + 1, cands: cands.length };
+    }
+    return null;
+  }
+
+  /* El jugador ha marcat un camí: què és? */
+  function judge(board, cells, foundSet) {
+    if (cells.length < 3) return { kind: 'short' };
+    for (var i = 0; i < board.series.length; i++) {
+      var s = board.series[i];
+      if (s.cells.length === cells.length && isSubseg(cells, s.cells)) return { kind: foundSet[i] ? 'again' : 'hit', index: i };
+    }
+    var seq = cells.map(function (c) { return board.grid[c]; });
+    var fam = classify(seq);
+    if (!fam) return { kind: 'miss' };
+    for (i = 0; i < board.series.length; i++) if (!foundSet[i] && isSubseg(cells, board.series[i].cells)) return { kind: 'more', fam: fam };
+    return { kind: 'decoy', fam: fam };
+  }
+
+  return { rng: rng, hash: hash, FAM: FAM, FAMBY: FAMBY, classify: classify, valid: valid, adj: adj, crossKey: crossKey,
+    partition: partition, enumerate: enumerate, countSolutions: countSolutions, generate: generate, judge: judge,
+    levelParams: levelParams, dailyParams: dailyParams, isSubseg: isSubseg };
+})();
+if (typeof module !== 'undefined') module.exports = VetaEngine;
+
+/*FI MOTOR*/</script>
+<script>
+{
+const VERSION='0.1.0';
+const E=VetaEngine;
+const $=id=>document.getElementById(id);
+
+/* ---------- textos ---------- */
+const T={
+ca:{daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',modeL:'Mode',langL:'Idioma',hType:'Tipus',hStart:'Inici',restart:'Torna a començar',copy:'Copia el resultat',home:'Inici',close:'Tanca',
+ easy:'Fàcil',normal:'Normal',expert:'Expert',
+ helpEasy:'Et diem quines sèries hi ha.',helpNormal:'Et diem quantes sèries hi ha.',helpExpert:'No et diem res. Puntua el doble.',
+ soundOn:'So: sí',soundOff:'So: no',
+ dailySub:'{d} · #{n} · igual per a tothom',dailyDone:'Fet avui · {s}',streak:'ratxa',
+ cont:'Nivell {n}',contS:'Món {w} · {m}',level:'Nivell {n}',world:'Món {w}',dailyW:'Tauler del dia #{n}',
+ seriesN:'Sèries: {a} de {b}',foundN:'Trobades: {a}',
+ hit:'Sèrie trobada!',more:'Vas bé: aquesta sèrie continua.',decoy:'És una sèrie ({f}), però no d’aquest tauler. És un esquer.',miss:'Això no és cap sèrie.',short:'Una sèrie té com a mínim 3 números.',again:'Aquesta ja la tens.',
+ tapType:'Toca una casella i et dic de quina sèrie és.',typeIs:'Aquesta casella és de: {f}',startIs:'Una sèrie comença a la casella que brilla.',noHint:'No queda res per desvelar.',
+ win:'Tauler resolt',winDaily:'Tauler del dia resolt',next:'Següent nivell',again2:'Torna-hi',time:'{t} · {h} pistes · millor combo ×{c}',copied:'Copiat!',copyFail:'No s’ha pogut copiar: selecciona el text.',
+ combo:'combo ×{c}',starS:'SÈRIE ESTRELLA',
+ protoAll:'Prototip: tots els nivells estan oberts per provar la corba.',wInfo:'Mida {s}×{s} · patrons fins al nivell {t} de 4{d}',diagI:' · amb diagonals',
+ albCount:'{a} de {b} patrons descoberts. Cada sèrie nova que trobes s’hi afegeix.',albLock:'Encara no l’has trobat.',newAlb:'Nou a l’àlbum: {f}',
+ rules:['El tauler està partit en sèries amagades. Cada casella és d’una sola sèrie.','Arrossega el dit per caselles veïnes (amunt, avall, als costats) per marcar una sèrie de 3 números o més. Es pot llegir en qualsevol sentit.','Les sèries són senceres: dues sèries que es toquen mai no en formen una de més llarga.','Una sèrie estrella creua el tauler d’una vora a l’altra i val el doble.','Pistes: «Tipus» et diu de quina sèrie és una casella i «Inici» et mostra on en comença una. Cada pista resta una estrella.','Encadena sèries sense errar per pujar el combo.'],
+ shareH:'VETA · Tauler del dia #{n}'},
+es:{daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega',modeL:'Modo',langL:'Idioma',hType:'Tipo',hStart:'Inicio',restart:'Empezar de nuevo',copy:'Copiar el resultado',home:'Inicio',close:'Cerrar',
+ easy:'Fácil',normal:'Normal',expert:'Experto',
+ helpEasy:'Te decimos qué series hay.',helpNormal:'Te decimos cuántas series hay.',helpExpert:'No te decimos nada. Puntúa el doble.',
+ soundOn:'Sonido: sí',soundOff:'Sonido: no',
+ dailySub:'{d} · #{n} · igual para todos',dailyDone:'Hecho hoy · {s}',streak:'racha',
+ cont:'Nivel {n}',contS:'Mundo {w} · {m}',level:'Nivel {n}',world:'Mundo {w}',dailyW:'Tablero del día #{n}',
+ seriesN:'Series: {a} de {b}',foundN:'Encontradas: {a}',
+ hit:'¡Serie encontrada!',more:'Vas bien: esta serie continúa.',decoy:'Es una serie ({f}), pero no de este tablero. Es un cebo.',miss:'Esto no es ninguna serie.',short:'Una serie tiene como mínimo 3 números.',again:'Esta ya la tienes.',
+ tapType:'Toca una casilla y te digo de qué serie es.',typeIs:'Esta casilla es de: {f}',startIs:'Una serie empieza en la casilla que brilla.',noHint:'No queda nada por desvelar.',
+ win:'Tablero resuelto',winDaily:'Tablero del día resuelto',next:'Siguiente nivel',again2:'Otra vez',time:'{t} · {h} pistas · mejor combo ×{c}',copied:'¡Copiado!',copyFail:'No se ha podido copiar: selecciona el texto.',
+ combo:'combo ×{c}',starS:'SERIE ESTRELLA',
+ protoAll:'Prototipo: todos los niveles están abiertos para probar la curva.',wInfo:'Tamaño {s}×{s} · patrones hasta el nivel {t} de 4{d}',diagI:' · con diagonales',
+ albCount:'{a} de {b} patrones descubiertos. Cada serie nueva que encuentras se añade aquí.',albLock:'Aún no lo has encontrado.',newAlb:'Nuevo en el álbum: {f}',
+ rules:['El tablero está partido en series escondidas. Cada casilla es de una sola serie.','Arrastra el dedo por casillas vecinas (arriba, abajo, a los lados) para marcar una serie de 3 números o más. Se puede leer en cualquier sentido.','Las series están enteras: dos series que se tocan nunca forman una más larga.','Una serie estrella cruza el tablero de un borde al otro y vale el doble.','Pistas: «Tipo» te dice de qué serie es una casilla e «Inicio» te muestra dónde empieza una. Cada pista resta una estrella.','Encadena series sin fallar para subir el combo.'],
+ shareH:'VETA · Tablero del día #{n}'},
+en:{daily:'Daily board',levels:'Levels',album:'Album',how:'How to play',modeL:'Mode',langL:'Language',hType:'Type',hStart:'Start',restart:'Start over',copy:'Copy result',home:'Home',close:'Close',
+ easy:'Easy',normal:'Normal',expert:'Expert',
+ helpEasy:'We tell you which series are hidden.',helpNormal:'We tell you how many series there are.',helpExpert:'We tell you nothing. Double points.',
+ soundOn:'Sound: on',soundOff:'Sound: off',
+ dailySub:'{d} · #{n} · same for everyone',dailyDone:'Done today · {s}',streak:'streak',
+ cont:'Level {n}',contS:'World {w} · {m}',level:'Level {n}',world:'World {w}',dailyW:'Daily board #{n}',
+ seriesN:'Series: {a} of {b}',foundN:'Found: {a}',
+ hit:'Series found!',more:'Good: this series keeps going.',decoy:'That is a series ({f}), but not one of this board. It’s a decoy.',miss:'That isn’t a series.',short:'A series has at least 3 numbers.',again:'You already have that one.',
+ tapType:'Tap a cell and I’ll tell you its series.',typeIs:'This cell belongs to: {f}',startIs:'A series starts at the glowing cell.',noHint:'Nothing left to reveal.',
+ win:'Board solved',winDaily:'Daily board solved',next:'Next level',again2:'Play again',time:'{t} · {h} hints · best combo ×{c}',copied:'Copied!',copyFail:'Couldn’t copy: select the text.',
+ combo:'combo ×{c}',starS:'STAR SERIES',
+ protoAll:'Prototype: every level is open so you can try the curve.',wInfo:'Size {s}×{s} · patterns up to tier {t} of 4{d}',diagI:' · with diagonals',
+ albCount:'{a} of {b} patterns discovered. Every new series you find is added here.',albLock:'Not found yet.',newAlb:'New in the album: {f}',
+ rules:['The board is split into hidden series. Every cell belongs to exactly one.','Drag across neighbouring cells (up, down, sideways) to mark a series of 3 numbers or more. It can read either way.','Series are whole: two series that touch never make a longer one.','A star series crosses the board edge to edge and scores double.','Hints: “Type” tells you which series a cell belongs to, “Start” shows where one begins. Each hint costs a star.','Chain series without mistakes to raise your combo.'],
+ shareH:'VETA · Daily board #{n}'}
+};
+const FN={
+ca:{c1:'D’1 en 1',even:'Parells',odd:'Senars',c:'De {n} en {n}',sq:'Quadrats',pow2:'Potències de 2',fib:'Fibonacci',dbl:'Dobles',prime:'Primers',tri:'Triangulars',pal:'Capicues',ds:'Xifres que sumen {n}',dsA:'Xifres que sumen igual',cube:'Cubs'},
+es:{c1:'De 1 en 1',even:'Pares',odd:'Impares',c:'De {n} en {n}',sq:'Cuadrados',pow2:'Potencias de 2',fib:'Fibonacci',dbl:'Dobles',prime:'Primos',tri:'Triangulares',pal:'Capicúas',ds:'Cifras que suman {n}',dsA:'Cifras que suman igual',cube:'Cubos'},
+en:{c1:'Count by 1s',even:'Evens',odd:'Odds',c:'Count by {n}s',sq:'Squares',pow2:'Powers of 2',fib:'Fibonacci',dbl:'Doubling',prime:'Primes',tri:'Triangular',pal:'Palindromes',ds:'Digits sum to {n}',dsA:'Same digit sum',cube:'Cubes'}};
+const CUR={
+ca:{c1:'Comptar és el primer patró que aprenem: abans de saber llegir ja comptem amb els dits.',even:'Un número és parell si acaba en 0, 2, 4, 6 o 8. El 0 també és parell.',odd:'Sumant senars seguits surten quadrats: 1+3+5+7 = 16.',c5:'Els múltiples de 5 sempre acaben en 0 o en 5: per això comptem de 5 en 5 amb els dits d’una mà.',c10:'Comptem en base 10 perquè tenim deu dits.',c3:'Un número és múltiple de 3 si les seves xifres sumen un múltiple de 3: 471 → 4+7+1 = 12.',c4:'Un número és múltiple de 4 si les dues últimes xifres ho són: 1.316 ho és perquè 16 ho és.',c6:'De 6 en 6 cada número és alhora parell i múltiple de 3.',c7:'De 7 en 7 tornes sempre al mateix dia de la setmana.',c8:'8 bits fan un byte: la memòria dels ordinadors compta de 8 en 8.',c9:'En els múltiples de 9 les xifres sumen 9 o un múltiple de 9: 9, 18, 27, 36…',c11:'11×11 = 121 i 111×111 = 12.321: els uns fan capicues.',c25:'Quatre quarts de 25 fan 100: és el salt dels quarts d’hora en minuts… gairebé.',sq:'Els quadrats es poden dibuixar: 16 punts fan un quadrat de 4 per 4.',pow2:'Doblega un full per la meitat 10 vegades i tindràs 1.024 capes.',fib:'Cada número és la suma dels dos d’abans. Els gira-sols i les pinyes en tenen les espirals.',dbl:'Doblar cada vegada creix molt de pressa: de 3 a més de 3.000 en només 10 passos.',prime:'Només es divideixen per 1 i per ells mateixos. El 2 és l’únic primer parell.',tri:'Són les bitlles col·locades en triangle: 1, 3, 6, 10. Les 15 boles del billar en fan un.',pal:'Una capicua es llegeix igual d’esquerra a dreta que de dreta a esquerra, com 121.',ds:'Si les xifres sumen el mateix, el salt entre números sovint és de 9.',cube:'27 cubets fan un cub de 3×3×3, com el de les trencaclosques de colors.'},
+es:{c1:'Contar es el primer patrón que aprendemos: antes de leer ya contamos con los dedos.',even:'Un número es par si acaba en 0, 2, 4, 6 u 8. El 0 también es par.',odd:'Sumando impares seguidos salen cuadrados: 1+3+5+7 = 16.',c5:'Los múltiplos de 5 siempre acaban en 0 o en 5: por eso contamos de 5 en 5 con los dedos de una mano.',c10:'Contamos en base 10 porque tenemos diez dedos.',c3:'Un número es múltiplo de 3 si sus cifras suman un múltiplo de 3: 471 → 4+7+1 = 12.',c4:'Un número es múltiplo de 4 si sus dos últimas cifras lo son: 1.316 lo es porque 16 lo es.',c6:'De 6 en 6 cada número es a la vez par y múltiplo de 3.',c7:'De 7 en 7 vuelves siempre al mismo día de la semana.',c8:'8 bits forman un byte: la memoria de los ordenadores cuenta de 8 en 8.',c9:'En los múltiplos de 9 las cifras suman 9 o un múltiplo de 9: 9, 18, 27, 36…',c11:'11×11 = 121 y 111×111 = 12.321: los unos hacen capicúas.',c25:'Cuatro veces 25 hacen 100, como cuatro monedas de 25 céntimos hacen un euro.',sq:'Los cuadrados se pueden dibujar: 16 puntos forman un cuadrado de 4 por 4.',pow2:'Dobla un folio por la mitad 10 veces y tendrás 1.024 capas.',fib:'Cada número es la suma de los dos anteriores. Los girasoles y las piñas tienen sus espirales.',dbl:'Doblar cada vez crece muy deprisa: de 3 a más de 3.000 en solo 10 pasos.',prime:'Solo se dividen por 1 y por sí mismos. El 2 es el único primo par.',tri:'Son los bolos colocados en triángulo: 1, 3, 6, 10. Las 15 bolas del billar forman uno.',pal:'Un capicúa se lee igual de izquierda a derecha que de derecha a izquierda, como 121.',ds:'Si las cifras suman lo mismo, el salto entre números suele ser de 9.',cube:'27 cubitos forman un cubo de 3×3×3, como el del rompecabezas de colores.'},
+en:{c1:'Counting is the first pattern we learn: we count on our fingers before we can read.',even:'A number is even if it ends in 0, 2, 4, 6 or 8. Zero is even too.',odd:'Add consecutive odd numbers and you get squares: 1+3+5+7 = 16.',c5:'Multiples of 5 always end in 0 or 5 — that’s why we count by fives on one hand.',c10:'We count in base 10 because we have ten fingers.',c3:'A number is a multiple of 3 if its digits add up to one: 471 → 4+7+1 = 12.',c4:'A number is a multiple of 4 if its last two digits are: 1,316 is, because 16 is.',c6:'Counting by 6s, every number is both even and a multiple of 3.',c7:'Count by 7s and you always land on the same weekday.',c8:'8 bits make a byte: computer memory counts in eights.',c9:'In multiples of 9 the digits add up to 9 or a multiple of 9: 9, 18, 27, 36…',c11:'11×11 = 121 and 111×111 = 12,321: ones make palindromes.',c25:'Four 25s make 100, like four quarters make a dollar.',sq:'Squares can be drawn: 16 dots make a 4 by 4 square.',pow2:'Fold a sheet of paper in half 10 times and you get 1,024 layers.',fib:'Each number is the sum of the two before it. Sunflowers and pine cones grow its spirals.',dbl:'Doubling grows fast: from 3 to over 3,000 in just 10 steps.',prime:'Divisible only by 1 and themselves. 2 is the only even prime.',tri:'Like bowling pins set in a triangle: 1, 3, 6, 10. The 15 pool balls make one.',pal:'A palindrome reads the same left to right and right to left, like 121.',ds:'When digits add up to the same total, the jump between numbers is often 9.',cube:'27 little cubes make a 3×3×3 cube, like the coloured puzzle.'}};
+
+/* ---------- estat desat ---------- */
+const KEY='anur.veta.v1';
+let S={lang:null,mode:'normal',sound:true,level:1,best:{},album:{},daily:{},streak:0,lastDay:null};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
+if(!S.lang){const l=(navigator.language||'ca').slice(0,2);S.lang=T[l]?l:(l==='es'?'es':l==='en'?'en':'ca')}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=(k,v)=>{let s=(T[S.lang][k]??T.ca[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const fmt=n=>Math.round(n).toLocaleString(S.lang==='en'?'en-GB':'es-ES');
+const dsum=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
+function famName(id,vals){const f=FN[S.lang];if(f[id])return id==='ds'&&vals?f.ds.replace('{n}',dsum(vals[0])):(id==='ds'?f.dsA:f[id]);const n=id.slice(1);return f.c.split('{n}').join(n)}
+const COLS=['#2a9fb0','#c25a78','#4a68c9','#3d9a66','#8a5cc4','#cf6a3c','#557f9f','#9c4a93','#2f8c8c','#b5543c','#6d7f2f','#5a5fb0'];const STARC='#dba32b';
+const TIERM={1:1,2:1.5,3:2,4:3},MODEM={easy:1,normal:1.5,expert:2};
+
+/* ---------- dates ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayNum=k=>{const [y,m,d]=k.split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(2026,11,1))/864e5)+1};
+const prevDay=k=>{const [y,m,d]=k.split('-').map(Number);const x=new Date(y,m-1,d-1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+
+/* ---------- so (sintetitzat aquí mateix: original i sense drets) ---------- */
+let AC=null;
+function ac(){if(!S.sound)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+const SCALE=[0,2,4,7,9];
+function note(k,when=0,dur=.18,vol=.16,type='triangle'){const a=ac();if(!a)return;const f=261.6*Math.pow(2,(SCALE[k%5]+12*Math.floor(k/5))/12);const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t0=a.currentTime+when;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.02)}
+function thud(){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,a.currentTime);o.frequency.exponentialRampToValueAtTime(55,a.currentTime+.2);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.27)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+/* ---------- partida ---------- */
+let G=null,drag=null;
+const boardEl=$('board');let linesEl=null,cellsEl=[];
+function startGame(kind,level,restore){
+  const seed=kind==='daily'?'day-'+today():'lvl-'+level;
+  const p=kind==='daily'?E.dailyParams():E.levelParams(level);
+  const b=E.generate(seed,p);
+  G={kind,level,board:b,p,mode:kind==='daily'?'normal':S.mode,found:b.series.map(()=>false),order:[],score:0,shown:0,hints:0,combo:0,bestCombo:1,t0:Date.now(),hintMode:false,typeCells:{},startCells:{},over:false,day:today()};
+  if(restore&&restore.seed===seed){Object.assign(G,{found:restore.found,order:restore.order,score:restore.score,shown:restore.score,hints:restore.hints,combo:restore.combo,bestCombo:restore.bestCombo,t0:Date.now()-restore.el})}
+  G.seed=seed;
+  if(kind==='level'){S.level=level;save()}
+  buildBoard();show('game');refresh();toast('');
+}
+function buildBoard(){
+  const b=G.board;
+  boardEl.style.gridTemplateColumns=`repeat(${b.W},minmax(0,1fr))`;
+  boardEl.innerHTML='<svg class="lines"></svg>'+b.grid.map((v,i)=>`<div class="c" data-i="${i}">${v}</div>`).join('');
+  linesEl=boardEl.firstChild;cellsEl=[...boardEl.querySelectorAll('.c')];
+  linesEl.setAttribute('viewBox',`0 0 ${b.W} ${b.H}`);
+  linesEl.setAttribute('preserveAspectRatio','none');
+  fit();
+}
+function fit(){
+  if(!G)return;const b=G.board,w=$('wrap');
+  const avail=Math.min(w.parentElement.clientWidth,window.innerHeight-330,560);
+  const bw=Math.max(260,avail);w.style.width=bw+'px';
+  const cs=(bw-14-5*(b.W-1))/b.W;
+  boardEl.style.setProperty('--fs',Math.max(13,Math.min(cs*.42,30))+'px');
+  // les línies han de coincidir amb el centre de les caselles: compensem el gap
+  drawLines();
+}
+const ro=new ResizeObserver(fit);ro.observe(document.body);
+function cellCenter(i){const b=G.board,c=cellsEl[i];const br=boardEl.getBoundingClientRect(),r=c.getBoundingClientRect();const lw=br.width-14,lh=br.height-14;return [((r.left+r.width/2)-br.left-7)/lw*b.W,((r.top+r.height/2)-br.top-7)/lh*b.H]}
+function poly(cells,col,w,op){if(cells.length<2)return'';return `<polyline points="${cells.map(c=>cellCenter(c).map(v=>v.toFixed(3)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}" vector-effect="none"/>`}
+function drawLines(){
+  if(!G)return;let s='';
+  G.board.series.forEach((se,i)=>{if(G.found[i])s+=poly(se.cells,se.star?STARC:COLS[i%COLS.length],.46,1)});
+  if(drag&&drag.length>1)s+=poly(drag,getComputedStyle(document.body).getPropertyValue('--acc').trim()||'#4cc9d6',.46,1);
+  linesEl.innerHTML=s;
+}
+function cellOwner(i){return G.board.series.findIndex(s=>s.cells.includes(i))}
+function refresh(){
+  const b=G.board;
+  cellsEl.forEach((el,i)=>{
+    const o=cellOwner(i),f=G.found[o];
+    el.classList.toggle('f',f);
+    el.style.background=f?(b.series[o].star?'linear-gradient(135deg,#f0c14b,#c98a1c)':COLS[o%COLS.length]):'';
+    el.classList.toggle('sel',!!(drag&&drag.includes(i)));
+    el.classList.toggle('hs',!!G.startCells[i]&&!f);
+    el.classList.toggle('ht',!!G.typeCells[i]&&!f);
+  });
+  drawLines();
+  $('modeTag').textContent=t(G.mode);
+  $('whereT').textContent=G.kind==='daily'?t('dailyW',{n:dayNum(G.day)}):t('level',{n:G.level})+' · '+t('world',{w:G.p.world});
+  $('score').textContent=fmt(G.shown);
+  const st=starsNow();$('stars').innerHTML='★'.repeat(st)+`<span class="off">${'★'.repeat(3-st)}</span>`;
+  const nf=G.found.filter(Boolean).length,info=$('info');
+  if(G.mode==='easy'){
+    const idx=b.series.map((s,i)=>i).sort((a,c)=>(b.series[c].star-b.series[a].star));
+    info.innerHTML=idx.map(i=>{const s=b.series[i];return `<span class="tag${s.star?' star':''}${G.found[i]?' done':''}">${s.star?'★ ':''}${esc(famName(s.fam,s.cells.map(c=>b.grid[c])))}</span>`}).join('');
+  }else if(G.mode==='normal')info.innerHTML=`<span class="count">${t('seriesN',{a:nf,b:b.series.length})}</span>`;
+  else info.innerHTML=`<span class="count">${t('foundN',{a:nf})}</span>`;
+  $('hType').setAttribute('aria-pressed',G.hintMode?'true':'false');
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const starsNow=()=>Math.max(1,3-G.hints);
+let toastT=0;
+function toast(msg,cls=''){const el=$('toast');el.textContent=msg;el.className='toast '+cls;clearTimeout(toastT);if(msg)toastT=setTimeout(()=>{el.textContent='';el.className='toast'},2600)}
+
+/* arrossegar */
+function cellAt(e,loose){
+  const b=G.board,r=boardEl.getBoundingClientRect();
+  const fx=(e.clientX-r.left-7)/(r.width-14)*b.W,fy=(e.clientY-r.top-7)/(r.height-14)*b.H;
+  const cx=Math.floor(fx),cy=Math.floor(fy);
+  if(cx<0||cy<0||cx>=b.W||cy>=b.H)return -1;
+  if(!loose){const dx=fx-cx-.5,dy=fy-cy-.5;if(dx*dx+dy*dy>.42*.42)return -1}
+  return cy*b.W+cx;
+}
+const isFound=i=>G.found[cellOwner(i)];
+boardEl.addEventListener('pointerdown',e=>{
+  if(!G||G.over)return;const i=cellAt(e,true);if(i<0)return;
+  ac();
+  if(G.hintMode){useTypeHint(i);return}
+  if(isFound(i))return;
+  drag=[i];try{boardEl.setPointerCapture(e.pointerId)}catch(_){}
+  note(0,0,.12,.1);refresh();e.preventDefault();
+});
+boardEl.addEventListener('pointermove',e=>{
+  if(!drag)return;const i=cellAt(e,false);const last=drag[drag.length-1];
+  if(i<0||i===last)return;
+  if(drag.length>1&&i===drag[drag.length-2]){drag.pop();refresh();return}
+  const W=G.board.W;
+  const add=c=>{if(drag.includes(c)||isFound(c)||!E.adj(W,drag[drag.length-1],c,G.board.diag))return false;drag.push(c);note(drag.length-1,0,.12,.1);return true};
+  if(E.adj(W,last,i,G.board.diag)){add(i)}
+  else{ // dit ràpid: omple les caselles saltades en línia recta
+    const lx=last%W,ly=(last/W)|0,ix=i%W,iy=(i/W)|0;
+    if(lx===ix||ly===iy){const sx=Math.sign(ix-lx),sy=Math.sign(iy-ly);let c=last;while(c!==i){c=c+sx+sy*W;if(!add(c))break}}
+  }
+  refresh();
+});
+const endDrag=()=>{if(!drag)return;const d=drag;drag=null;if(d.length>1)judge(d);refresh()};
+boardEl.addEventListener('pointerup',endDrag);boardEl.addEventListener('pointercancel',endDrag);
+
+function judge(cells){
+  const r=E.judge(G.board,cells,G.found);
+  if(r.kind==='hit')return hit(r.index);
+  G.combo=0;
+  const msg=r.kind==='decoy'?t('decoy',{f:famName(r.fam,cells.map(c=>G.board.grid[c]))}):t(r.kind);
+  toast(msg,r.kind==='more'?'good':'bad');
+  if(r.kind!=='more'){thud();buzz(30);cells.forEach(c=>{const el=cellsEl[c];el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')})}
+}
+function hit(i){
+  const b=G.board,s=b.series[i],vals=s.cells.map(c=>b.grid[c]);
+  G.found[i]=true;G.combo++;G.bestCombo=Math.max(G.bestCombo,cm());
+  const pts=Math.round(10*s.cells.length*TIERM[s.tier]*(s.star?2:1)*cm()*MODEM[G.mode]);
+  G.score+=pts;G.order.push({i,hint:!!(G.usedOn&&G.usedOn[i])});
+  // àlbum
+  let fresh=false;if(!S.album[s.fam]){S.album[s.fam]=1;fresh=true;save()}
+  refresh();
+  // efectes: il·luminació en cadena, notes que pugen, partícules, número gegant, compte en directe
+  s.cells.forEach((c,k)=>{const el=cellsEl[c];setTimeout(()=>{el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit');note(k+2,0,.22,.13);burst(c,s.star?STARC:COLS[i%COLS.length])},k*70)});
+  setTimeout(()=>{note(s.cells.length+4,0,.5,.12,'sine');note(s.cells.length+6,.06,.5,.08,'sine')},s.cells.length*70);
+  giant(famName(s.fam,vals)+(s.star?' · '+t('starS'):''),'+'+fmt(pts),G.combo>1?t('combo',{c:cm().toFixed(1).replace('.0','')}):'');
+  if(s.star){const w=$('wrap');w.classList.remove('shk');void w.offsetWidth;w.classList.add('shk');buzz([40,30,60])}else buzz(25);
+  countUp();
+  toast(fresh?t('newAlb',{f:famName(s.fam,vals)}):t('hit'),'good');
+  if(G.found.every(Boolean)){G.over=true;setTimeout(finish,1500)}
+}
+const cm=()=>Math.min(3,1+.5*(G.combo-1));
+function giant(l,n,c){const g=$('giant');g.innerHTML=`<div><div class="gl">${esc(l)}</div><div class="gn">${esc(n)}</div><div class="gc">${esc(c)}</div></div>`}
+function burst(c,col){
+  const w=$('wrap'),br=w.getBoundingClientRect(),r=cellsEl[c].getBoundingClientRect();
+  for(let k=0;k<9;k++){const p=document.createElement('i');p.className='pt';p.style.background=col;p.style.left=(r.left-br.left+r.width/2-4)+'px';p.style.top=(r.top-br.top+r.height/2-4)+'px';const a=Math.random()*6.28,d=30+Math.random()*50;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');w.appendChild(p);setTimeout(()=>p.remove(),850)}
+}
+let cuRaf=0;
+function countUp(){cancelAnimationFrame(cuRaf);const from=G.shown,to=G.score,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/700);G.shown=from+(to-from)*(1-Math.pow(1-k,3));$('score').textContent=fmt(G.shown);if(k<1)cuRaf=requestAnimationFrame(step);else G.shown=to};cuRaf=requestAnimationFrame(step)}
+
+/* pistes */
+$('hType').onclick=()=>{if(!G||G.over)return;G.hintMode=!G.hintMode;refresh();if(G.hintMode)toast(t('tapType'))};
+function useTypeHint(i){
+  G.hintMode=false;const o=cellOwner(i);
+  if(G.found[o]){refresh();toast(t('again'));return}
+  const s=G.board.series[o];
+  if(!G.typeCells[i]){G.hints++;G.usedOn=G.usedOn||{};G.usedOn[o]=1}
+  G.typeCells[i]=1;refresh();
+  toast(t('typeIs',{f:famName(s.fam,s.cells.map(c=>G.board.grid[c]))}),'good');
+}
+$('hStart').onclick=()=>{
+  if(!G||G.over)return;G.hintMode=false;
+  const open=G.board.series.map((s,i)=>i).filter(i=>!G.found[i]&&!G.board.series[i].cells.some(c=>G.startCells[c]));
+  if(!open.length){toast(t('noHint'));refresh();return}
+  const i=open[Math.floor(Math.random()*open.length)];G.startCells[G.board.series[i].cells[0]]=1;G.hints++;G.usedOn=G.usedOn||{};G.usedOn[i]=1;refresh();toast(t('startIs'),'good');
+};
+$('bRestart').onclick=()=>startGame(G.kind,G.level);
+
+/* final */
+const clock=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function finish(){
+  const el=Date.now()-G.t0,st=starsNow(),bonus=st*50*MODEM[G.mode];G.score+=bonus;
+  if(G.kind==='level'){const k=G.level;S.best[k]=Math.max(S.best[k]||0,st);S.level=Math.min(1000,Math.max(S.level,k+1))}
+  else{if(!S.daily[G.day]){S.streak=(S.lastDay===prevDay(G.day))?S.streak+1:1;S.lastDay=G.day}S.daily[G.day]={score:G.score,stars:st,time:el}}
+  save();
+  $('endT').textContent=G.kind==='daily'?t('winDaily'):t('level',{n:G.level})+' · '+t('win');
+  $('endSt').innerHTML='★'.repeat(st)+`<span class="off">${'★'.repeat(3-st)}</span>`;
+  $('endMeta').textContent=t('time',{t:clock(el),h:G.hints,c:G.bestCombo.toFixed(1).replace('.0','')});
+  const sh=$('share'),cp=$('endCopy');
+  const dl=G.kind==='daily';sh.hidden=!dl;cp.hidden=!dl;$('endMain').hidden=dl;cp.textContent=t('copy');cp.className=dl?'big':'chip';cp.style.width='auto';if(dl)sh.textContent=shareText(st,el);
+  $('endMain').innerHTML=`<strong>${esc(t('next'))}</strong>`;
+  openM('mEnd');
+  let v=0;const to=G.score,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1100);v=to*(1-Math.pow(1-k,3));$('endSc').textContent=fmt(v);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  [0,1,2,3,4,5,6].forEach(k=>note(k*2,k*.08,.35,.1,'sine'));
+}
+function shareText(st,el){
+  const em={1:'🟦',2:'🟩',3:'🟪',4:'🟧'};
+  const row=G.order.map(o=>{const s=G.board.series[o.i];return o.hint?'💡':s.star?'🌟':em[s.tier]}).join('');
+  return `${t('shareH',{n:dayNum(G.day)})}\n${'⭐'.repeat(st)}${'☆'.repeat(3-st)}  ${fmt(G.score)} · ${clock(el)}\n${row}`;
+}
+$('endMain').onclick=()=>{closeM('mEnd');startGame('level',Math.min(1000,G.level+1))};
+$('endHome').onclick=()=>{closeM('mEnd');home()};
+$('endCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('share').textContent);$('endCopy').textContent=t('copied')}catch(e){$('endCopy').textContent=t('copyFail')}};
+
+/* ---------- pantalles ---------- */
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='game')requestAnimationFrame(fit)}
+function openM(id){$(id).classList.add('on')}function closeM(id){$(id).classList.remove('on')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='mEnd')m.classList.remove('on')}));
+$('bBack').onclick=()=>{G=null;home()};
+function home(){
+  show('home');
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  ['easy','normal','expert'].forEach(m=>{const b=$('segMode').querySelector(`[data-v=${m}]`);b.textContent=t(m);b.setAttribute('aria-pressed',S.mode===m)});
+  $('segLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.lang===b.dataset.v));
+  $('modeHelp').textContent=t({easy:'helpEasy',normal:'helpNormal',expert:'helpExpert'}[S.mode]);
+  $('bSound').textContent=S.sound?t('soundOn'):t('soundOff');
+  const d=today(),dn=dayNum(d),done=S.daily[d];
+  const dt=new Date().toLocaleDateString({ca:'ca-ES',es:'es-ES',en:'en-GB'}[S.lang],{day:'numeric',month:'long'});
+  $('dailySub').textContent=done?t('dailyDone',{s:fmt(done.score)}):t('dailySub',{d:dt,n:dn});
+  const sk=(S.lastDay===d||S.lastDay===prevDay(d))?S.streak:0;
+  $('streakN').textContent=sk?sk+'🔥':'';
+  const lp=E.levelParams(S.level);
+  $('contT').textContent=t('cont',{n:S.level});$('contS').textContent=t('contS',{w:lp.world,m:t(S.mode)});
+  $('ver').textContent='v'+VERSION+' · prototip';
+  $('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');
+  mini();
+}
+function mini(){
+  const b=E.generate('lvl-1',E.levelParams(1)),el=$('mini');
+  el.style.gridTemplateColumns=`repeat(${b.W},minmax(0,1fr))`;
+  const lit=b.series[0].cells;
+  el.innerHTML=b.grid.map((v,i)=>{const k=lit.indexOf(i);return `<span class="${k>=0?'v':''}" style="${k>=0?'background:linear-gradient(135deg,#f0c14b,#c98a1c)':''}">${v}</span>`}).join('');
+}
+$('bDaily').onclick=()=>startGame('daily');
+$('bCont').onclick=()=>startGame('level',S.level);
+$('segMode').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.mode=v;save();home()}};
+$('segLang').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.lang=v;save();home()}};
+$('bSound').onclick=()=>{S.sound=!S.sound;save();home()};
+$('bHow').onclick=()=>openM('mHow');$('bHow2').onclick=()=>{$('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');openM('mHow')};
+let wv=1;
+$('bLevels').onclick=()=>{wv=E.levelParams(S.level).world;levels();openM('mLevels')};
+$('wPrev').onclick=()=>{wv=Math.max(1,wv-1);levels()};$('wNext').onclick=()=>{wv=Math.min(100,wv+1);levels()};
+function levels(){
+  $('wT').textContent=t('world',{w:wv});
+  const p=E.levelParams(wv*10-9);
+  $('wInfo').textContent=t('wInfo',{s:p.W,t:p.tier,d:p.diag?t('diagI'):''});
+  const g=$('lvGrid');g.innerHTML=Array.from({length:10},(_,k)=>{const n=wv*10-9+k,b=S.best[n]||0;return `<button data-n="${n}" class="${n===S.level?'cur':''}">${n}<small>${b?'★'.repeat(b):'·'}</small></button>`}).join('');
+}
+$('lvGrid').onclick=e=>{const b=e.target.closest('button');if(b){closeM('mLevels');startGame('level',+b.dataset.n)}};
+$('bAlbum').onclick=()=>{
+  const ids=E.FAM.map(f=>f.id),have=ids.filter(i=>S.album[i]).length;
+  $('albCount').textContent=t('albCount',{a:have,b:ids.length});
+  $('albGrid').innerHTML=ids.map(i=>S.album[i]?`<div><b>${esc(famName(i))}</b>${esc(CUR[S.lang][i])}</div>`:`<div class="no"><b>?</b>${esc(t('albLock'))}</div>`).join('');
+  openM('mAlbum');
+};
+
+/* recàrrega en calent sense perdre la partida */
+window.claude?.hot?.snapshot?.(()=>({cur:G&&!G.over?{kind:G.kind,level:G.level,seed:G.seed,found:G.found,order:G.order,score:G.score,hints:G.hints,combo:G.combo,bestCombo:G.bestCombo,el:Date.now()-G.t0}:null}));
+function start(data){home();if(data&&data.cur)startGame(data.cur.kind,data.cur.level,data.cur)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+window.__veta={get G(){return G},S,E};
+}
+</script>
+</body>
+</html>
