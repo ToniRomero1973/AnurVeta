@@ -2,6 +2,16 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.4.0 · 11 de desembre de 2026
+Peticions d'en Toni.
+- **Marca:** VETA i ANUR amb les lletres de traç fi de la família (les de Mahjong); V, E i T noves amb la mateixa geometria. Generador a `04_Art_i_So/marca/marca.js`.
+- **Crono** a la vista; només corre mentre el tauler és a la pantalla.
+- **Puntuació = valor de la sèrie × rapidesa:** ×3 si trobes la sèrie en menys de 8 s des de l'anterior, fins a ×1 als 45 s. Substitueix el combo.
+- **3 vides:** marcar una cosa que no és cap sèrie, o un esquer, costa una vida; els camins de menys de 4, les sèries repetides i les pistes no en costen. Sense vides, el tauler s'acaba («Torna-hi» als nivells; el diari no es pot repetir i es comparteix amb ✖).
+- En acabar, +100 per vida que queda. El resultat per compartir porta el temps i les vides.
+- Al tauler del dia ja no hi ha «Torna a començar».
+- Correcció: els botons amagats del final de partida ara s'amaguen de veritat.
+
 ## 0.3.0 · 11 de desembre de 2026
 Decisions d'en Toni.
 - **Nom: AnurVeta.**
