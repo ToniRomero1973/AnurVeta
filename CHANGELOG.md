@@ -1,6 +1,16 @@
-# Veta (nom provisional) · CHANGELOG del prototip
+# AnurVeta · CHANGELOG del prototip
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
+
+## 0.3.0 · 11 de desembre de 2026
+Decisions d'en Toni.
+- **Nom: AnurVeta.**
+- **Mínim 4 números per sèrie.**
+- **Camins lliures des del primer nivell:** de cada casella a qualsevol veïna, també en diagonal, canviant de direcció. Dues diagonals no es poden creuar en X.
+- **Trossos:** marcar 4 o més seguits d'una sèrie també val i puntua només les caselles marcades. Els costats que en sobren amb 4 o més continuen amagats; els de menys de 4 s'encenen sols, apagats i sense punts.
+- **Començament més interessant:** els nivells 1–3 ja tenen diagonals, girs, salts i fins a 1 esquer; des del nivell 4, 6×6 amb els patrons famosos i 1–3 esquers; tots els patrons des del món 3.
+- **Segon solucionador independent** (`verify-unique.js`) i prova de solució única a `test-engine.js`: 40 nivells i 10 diaris verificats, tots amb una sola solució.
+- Regles i textos nous en ca/es/en; emoji 🔸 per als trossos al resultat per compartir.
 
 ## 0.2.0 · 11 de desembre de 2026
 Més difícil (en Toni: «ho trobo massa fàcil»).

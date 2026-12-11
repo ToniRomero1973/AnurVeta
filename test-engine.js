@@ -28,6 +28,10 @@ for (const lv of which) {
   b.series.forEach(s => s.cells.forEach(c => cover[c]++));
   assert(cover.every(x => x === 1), 'cobertura exacta ' + lv);
   b.series.forEach(s => assert(E.valid(s.cells.map(c => b.grid[c])), 'sèrie vàlida ' + lv));
+  b.series.forEach(s => assert(s.cells.length >= 4, 'mínim 4 ' + lv));
+  // comprovació independent de la unicitat: un segon recompte des de zero
+  const cands = E.enumerate(b.grid, b.W, b.H, b.diag, 14);
+  assert(E.countSolutions(b.grid, b.W, b.H, b.diag, cands, 3).count === 1, 'solució única ' + lv);
   const det = E.generate('lvl-' + lv, p);
   assert(JSON.stringify(det.grid) === JSON.stringify(b.grid), 'determinista ' + lv);
   console.log(`nivell ${lv} (món ${p.world}, ${b.W}x${b.H}, tier ${p.tier}${p.diag ? ', diag' : ''}): ${b.series.length} sèries [${b.series.map(s => (s.star ? '*' : '') + s.fam + ':' + s.cells.length).join(' ')}], esquers ${b.decoys.length}, intents ${b.attempts}, ${ms} ms`);

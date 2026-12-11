@@ -3,6 +3,7 @@
 var VetaEngine = (function () {
   'use strict';
   var MAXV = 999;
+  var MINLEN = 4; // 0.3: mínim 4 números per sèrie (decisió d'en Toni, 11/12/2026)
 
   /* ---------- atzar amb llavor (mulberry32 + hash de text) ---------- */
   function hash(s) {
@@ -122,7 +123,7 @@ var VetaEngine = (function () {
     if (ok && seq.length >= 2) return 'ds';
     return null;
   }
-  function valid(seq) { return seq.length >= 3 && classify(seq) !== null; }
+  function valid(seq) { return seq.length >= MINLEN && classify(seq) !== null; }
 
   /* ---------- geometria ---------- */
   function neighbours(W, H, diag) {
@@ -233,7 +234,7 @@ var VetaEngine = (function () {
     for (var s = 0; s < N; s++) {
       var path = [s], seq = [grid[s]], inP = {}; inP[s] = 1;
       (function dfs() {
-        if (path.length >= 3) {
+        if (path.length >= MINLEN) {
           var a = path[0], b = path[path.length - 1];
           var key = a < b ? path.join(',') : path.slice().reverse().join(',');
           if (!found[key]) { found[key] = 1; list.push({ cells: a < b ? path.slice() : path.slice().reverse(), key: key }); }
@@ -306,31 +307,31 @@ var VetaEngine = (function () {
   }
 
   /* ---------- corba de dificultat ---------- */
-  /* 0.2: corba més dura. Les palanques que més pesen (jugant-hi) són, per ordre:
-     camins torts (una fila recta es veu sola), números que es barregen (camuflatge) i esquers. */
+  /* 0.3 (decisions d'en Toni): mínim 4 per sèrie, camins en serp amb diagonals a tot arreu,
+     i un començament que ja és interessant. Palanques: mida, patrons, girs, camuflatge i esquers. */
   function levelParams(level) {
     var w = Math.floor((level - 1) / 10) + 1, k = (level - 1) % 10 + 1;
-    var tut = level <= 3;                                   // 3 nivells d'aprenentatge, i prou
+    var tut = level <= 3;                                   // 3 nivells per aprendre el gest
     var size = tut ? 5 : w <= 30 ? 6 : 7;
-    var tier = tut ? 1 : w <= 2 ? 2 : w <= 6 ? 3 : 4;
+    var tier = tut ? 2 : w <= 2 ? 3 : 4;
     var p = {
       level: level, world: w, inWorld: k, W: size, H: size, tier: tier,
-      minLen: tut ? 3 : w <= 6 ? 3 : 4, maxLen: tut ? 5 : w <= 6 ? 6 : 7,
-      starMin: size + (tut ? 0 : 1), starMax: size + (tut ? 0 : 2) + Math.min(3, Math.floor(w / 10)),
-      straight: tut ? 0.7 : 0,
-      twist: tut ? 0 : w <= 2 ? 0.4 : w <= 10 ? 0.7 : 1,
-      maxStraight: tut ? 1 : w <= 2 ? 0.35 : w <= 10 ? 0.2 : 0.12, // part de camins rectes permesa
-      camo: tut ? 0 : w <= 2 ? 0.5 : 1,
-      diag: w >= 51,
-      decoyMin: tut ? 0 : w <= 2 ? 1 : w <= 10 ? 1 : w <= 30 ? 2 : 3,
-      decoyMax: tut ? 0 : w <= 2 ? 2 : w <= 10 ? 3 : w <= 30 ? 4 : 6,
+      minLen: 4, maxLen: size === 5 ? 6 : size === 6 ? 7 : 8,
+      starMin: size + 1, starMax: size + 2 + Math.min(3, Math.floor(w / 10)),
+      straight: 0,
+      twist: tut ? 0.4 : w <= 2 ? 0.7 : 1,
+      maxStraight: tut ? 0.4 : w <= 10 ? 0.2 : 0.12,         // part de camins rectes permesa
+      camo: tut ? 0.5 : w <= 2 ? 0.8 : 1,
+      diag: true,
+      decoyMin: tut ? 0 : w <= 2 ? 1 : w <= 30 ? 2 : 3,
+      decoyMax: tut ? 1 : w <= 2 ? 3 : w <= 30 ? 4 : 6,
       lowTierShare: w <= 10 ? 0.4 : 0.3
     };
     if (k === 10) { p.starMax += 2; p.decoyMin += 1; p.decoyMax += 1; } // final de món
     return p;
   }
   function dailyParams() {
-    return { W: 6, H: 6, tier: 4, minLen: 3, maxLen: 6, starMin: 7, starMax: 10, straight: 0, twist: 0.8, maxStraight: 0.2, camo: 1, diag: false, decoyMin: 2, decoyMax: 4, lowTierShare: 0.35 };
+    return { W: 6, H: 6, tier: 4, minLen: 4, maxLen: 7, starMin: 7, starMax: 10, straight: 0, twist: 0.8, maxStraight: 0.2, camo: 1, diag: true, decoyMin: 2, decoyMax: 4, lowTierShare: 0.35 };
   }
 
   /* ---------- 2. omplir els camins i quedar-se amb un tauler de solució única ---------- */
@@ -390,22 +391,25 @@ var VetaEngine = (function () {
     return best;
   }
 
-  /* El jugador ha marcat un camí: què és? */
-  function judge(board, cells, foundSet) {
-    if (cells.length < 3) return { kind: 'short' };
-    for (var i = 0; i < board.series.length; i++) {
-      var s = board.series[i];
-      if (s.cells.length === cells.length && isSubseg(cells, s.cells)) return { kind: foundSet[i] ? 'again' : 'hit', index: i };
+  /* El jugador ha marcat un camí: què és?
+     pieces: les sèries que queden per trobar i les trobades, [{cells, found}].
+     Un tros de 4 o més d'una sèrie amagada també val (puntua menys): 'part'. */
+  function judge(board, cells, pieces) {
+    if (cells.length < MINLEN) return { kind: 'short' };
+    for (var i = 0; i < pieces.length; i++) {
+      var s = pieces[i];
+      if (!isSubseg(cells, s.cells)) continue;
+      if (s.found) return { kind: 'again', index: i };
+      return { kind: s.cells.length === cells.length ? 'hit' : 'part', index: i };
     }
     var seq = cells.map(function (c) { return board.grid[c]; });
     var fam = classify(seq);
     if (!fam) return { kind: 'miss' };
-    for (i = 0; i < board.series.length; i++) if (!foundSet[i] && isSubseg(cells, board.series[i].cells)) return { kind: 'more', fam: fam };
     return { kind: 'decoy', fam: fam };
   }
 
   return { rng: rng, hash: hash, FAM: FAM, FAMBY: FAMBY, classify: classify, valid: valid, adj: adj, crossKey: crossKey,
     partition: partition, enumerate: enumerate, countSolutions: countSolutions, generate: generate, judge: judge,
-    levelParams: levelParams, dailyParams: dailyParams, isSubseg: isSubseg };
+    MINLEN: MINLEN, levelParams: levelParams, dailyParams: dailyParams, isSubseg: isSubseg };
 })();
 if (typeof module !== 'undefined') module.exports = VetaEngine;
