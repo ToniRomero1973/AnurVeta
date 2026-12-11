@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Schibsted+Grotesk:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-/* Veta (nom provisional) · ANUR. Pedra fosca, veta turquesa; cada sèrie trobada és una veta d'un mineral. */
+/* AnurVeta. Pedra, veta d'ametista (el color del joc); cada sèrie trobada és una veta d'un mineral. */
 :root{color-scheme:light dark;
---bg:light-dark(#e6e2db,#121314);--ink:light-dark(#151515,#eeebe6);--mute:light-dark(#625d56,#9c978f);
---well:light-dark(#d2cdc4,#1c1e20);--cell:light-dark(#f6f4f0,#25282b);--cell2:light-dark(#ece8e2,#2c3034);--line:light-dark(#bdb7ad,#3a3d40);
---acc:light-dark(#127985,#4cc9d6);--acc2:light-dark(#0c5560,#9be6ee);--gold:#e8b23a;--bad:light-dark(#b2321b,#e8735a);
+--bg:light-dark(#e9e6ec,#131117);--ink:light-dark(#17141c,#eeebf2);--mute:light-dark(#605a68,#9d97a5);
+--well:light-dark(#d7d2dd,#1d1a22);--cell:light-dark(#f7f5f9,#26222c);--cell2:light-dark(#eeeaf2,#2e2934);--line:light-dark(#beb7c6,#3c3743);
+--acc:light-dark(#6b3fb8,#b58cf0);--acc2:light-dark(#4b2a85,#d8c4f8);--on-acc:light-dark(#fff,#1b1029);--gold:#e8b23a;--bad:light-dark(#b2321b,#e8735a);
 --num:"Schibsted Grotesk",Roboto,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,14 +28,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .lock{display:flex;flex-direction:column;align-items:center;line-height:1;gap:6px;padding-top:6px}
 .lock svg{display:block;overflow:visible}
 .seal{width:40px;height:40px;border-radius:50%;background:#111;display:grid;place-items:center;margin:4px auto 0}
-.seal svg{width:22px;height:22px}
+.seal{width:44px;height:44px;background:#000}.seal svg{width:44px;height:44px}
+.ib.emb{background:none}.ib.emb svg{width:34px;height:22px}
+.ib{font-weight:400;color:var(--ink)}
+/* pantalla d'inici (només en obrir) */
+.splash{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .8s}
+.splash svg{width:min(88vw,440px);height:auto}
+.splash.out{opacity:0;pointer-events:none}
 
 /* inici */
 .hero{position:relative;border-radius:22px;background:var(--well);padding:16px;display:grid;gap:12px}
 .mini{display:grid;gap:4px;aspect-ratio:1;max-width:280px;width:100%;margin:0 auto;position:relative}
 .mini span{display:grid;place-items:center;border-radius:7px;background:var(--cell);font:800 15px var(--num);color:var(--mute)}
-.mini span.v{color:#fff}
-.big{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 18px;border-radius:16px;background:var(--acc);color:light-dark(#fff,#062227);text-align:start}
+.mini span.v{background:var(--acc);color:var(--on-acc)}
+.big{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 18px;border-radius:16px;background:var(--acc);color:var(--on-acc);text-align:start}
 .big strong{display:block;font:800 20px/1.15 var(--num)}.big small{display:block;font-size:14px;opacity:.85}
 .big .n{font:900 34px/1 var(--num)}
 .big.alt{background:var(--cell);color:var(--ink)}
@@ -67,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .wrap{position:relative;margin:0 auto;width:100%}
 .board{position:relative;display:grid;gap:5px;padding:7px;border-radius:20px;background:var(--well);touch-action:none;user-select:none;-webkit-user-select:none}
 .c{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--cell);font:800 var(--fs,22px)/1 var(--num);font-variant-numeric:tabular-nums;transition:background .25s,color .25s,transform .15s;z-index:1}
-.c.sel{background:var(--acc);color:light-dark(#fff,#062227);transform:scale(1.04)}
+.c.sel{background:var(--acc);color:var(--on-acc);transform:scale(1.04)}
 .c.f{color:#fff}
 .c.auto{opacity:.55}
 .c.hs::after{content:"";position:absolute;inset:-3px;border-radius:12px;border:3px solid var(--gold);animation:pulse 1.1s infinite}
@@ -79,7 +85,7 @@ svg.lines{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc
 .toast.good{color:var(--acc)}.toast.bad{color:var(--bad)}
 .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tool{min-height:46px;padding:10px 16px;border-radius:14px;background:var(--cell);font-weight:500;display:flex;gap:8px;align-items:center}
-.tool[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#062227)}
+.tool[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
 .tool small{color:var(--gold);font-weight:700}
 
 /* efectes Sigma */
@@ -123,10 +129,11 @@ ol.rules{margin:0;padding-left:20px;display:grid;gap:6px}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" data-splash aria-hidden="true"></div>
 <div class="app">
 
 <section class="scr on" id="home">
-  <div class="lock" data-logo="34"></div>
+  <div class="top"><button class="ib emb" id="bEmb" aria-label="Àlbum" data-emb></button><div class="lock" data-logo="30"></div><button class="ib" id="bHow0" aria-label="?">?</button></div>
   <div class="hero">
     <div class="mini" id="mini"></div>
     <button class="big" id="bDaily"><span><strong data-t="daily">Tauler del dia</strong><small id="dailySub"></small></span><span class="n" id="streakN"></span></button>
@@ -138,12 +145,12 @@ ol.rules{margin:0;padding-left:20px;display:grid;gap:6px}
   <p class="lab" id="modeHelp" style="margin:0"></p>
   <div class="lab" data-t="langL">Idioma</div>
   <div class="seg" id="segLang"><button data-v="ca">Català</button><button data-v="es">Castellano</button><button data-v="en">English</button></div>
-  <div class="foot"><div class="seal"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><span id="ver"></span></div>
+  <div class="foot"><div class="seal" data-seal></div><span id="ver"></span></div>
 </section>
 
 <section class="scr" id="game">
   <div class="top">
-    <button class="ib" id="bBack" aria-label="Inici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ib" id="bBack" aria-label="Inici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="lock sm" data-logo="24"></div>
     <button class="ib" id="bHow2" aria-label="?">?</button>
   </div>
@@ -582,7 +589,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.4.0';
+const VERSION='0.5.0';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -653,7 +660,7 @@ const t=(k,v)=>{let s=(T[S.lang][k]??T.ca[k]??k);if(v)for(const x in v)s=s.split
 const fmt=n=>Math.round(n).toLocaleString(S.lang==='en'?'en-GB':'es-ES');
 const dsum=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
 function famName(id,vals){const f=FN[S.lang];if(f[id])return id==='ds'&&vals?f.ds.replace('{n}',dsum(vals[0])):(id==='ds'?f.dsA:f[id]);const n=id.slice(1);return f.c.split('{n}').join(n)}
-const COLS=['#2a9fb0','#c25a78','#4a68c9','#3d9a66','#8a5cc4','#cf6a3c','#557f9f','#9c4a93','#2f8c8c','#b5543c','#6d7f2f','#5a5fb0'];const STARC='#dba32b';
+const COLS=['#2a9fb0','#c25a78','#4a68c9','#3d9a66','#4f9a8a','#cf6a3c','#557f9f','#7c6a4f','#2f8c8c','#b5543c','#6d7f2f','#5a5fb0'];const STARC='#dba32b';
 const TIERM={1:1,2:1.5,3:2,4:3},MODEM={easy:1,normal:1.5,expert:2};
 
 /* ---------- dates ---------- */
@@ -675,7 +682,7 @@ const boardEl=$('board');let linesEl=null,cellsEl=[];
 /* 0.3: el tauler es juga per «trossos» (pieces). Al principi, un tros per sèrie amagada.
    Si marques un tros de 4 o més d'una sèrie, val: els costats que en queden amb 4 o més continuen amagats,
    i els que en tenen menys de 4 (ja no podrien ser cap sèrie) es resolen sols, sense punts. */
-function startGame(kind,level,restore){
+function startGame(kind,level,restore){drag=null;
   const seed=kind==='daily'?'day-'+today():'lvl-'+level;
   const p=kind==='daily'?E.dailyParams():E.levelParams(level);
   const b=E.generate(seed,p);
@@ -713,7 +720,7 @@ function drawLines(){
   if(!G)return;let s='';
   // per a cada sèrie, els trams seguits de caselles resoltes (així un tros i les seves caselles soltes queden units)
   G.board.series.forEach((se,o)=>{let run=[];const flush=()=>{s+=poly(run,colOf(o),.46,1);run=[]};se.cells.forEach(c=>{if(isFound(c))run.push(c);else flush()});flush()});
-  if(drag&&drag.length>1)s+=poly(drag,getComputedStyle(document.body).getPropertyValue('--acc').trim()||'#4cc9d6',.46,1);
+  if(drag&&drag.length>1)s+=poly(drag,getComputedStyle(document.body).getPropertyValue('--acc').trim()||'#b58cf0',.46,1);
   linesEl.innerHTML=s;
 }
 function refresh(){
@@ -935,14 +942,14 @@ function mini(){
   const b=E.generate('lvl-1',E.levelParams(1)),el=$('mini');
   el.style.gridTemplateColumns=`repeat(${b.W},minmax(0,1fr))`;
   const lit=b.series[0].cells;
-  el.innerHTML=b.grid.map((v,i)=>{const k=lit.indexOf(i);return `<span class="${k>=0?'v':''}" style="${k>=0?'background:linear-gradient(135deg,#f0c14b,#c98a1c)':''}">${v}</span>`}).join('');
+  el.innerHTML=b.grid.map((v,i)=>{const k=lit.indexOf(i);return `<span class="${k>=0?'v':''}" >${v}</span>`}).join('');
 }
 $('bDaily').onclick=()=>startGame('daily');
 $('bCont').onclick=()=>startGame('level',S.level);
 $('segMode').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.mode=v;save();home()}};
 $('segLang').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.lang=v;save();home()}};
 $('bSound').onclick=()=>{S.sound=!S.sound;save();home()};
-$('bHow').onclick=()=>openM('mHow');$('bHow2').onclick=()=>{$('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');openM('mHow')};
+$('bHow').onclick=()=>openM('mHow');$('bHow0').onclick=()=>$('bHow2').onclick();$('bEmb').onclick=()=>$('bAlbum').onclick();$('bHow2').onclick=()=>{$('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');openM('mHow')};
 let wv=1;
 $('bLevels').onclick=()=>{wv=E.levelParams(S.level).world;levels();openM('mLevels')};
 $('wPrev').onclick=()=>{wv=Math.max(1,wv-1);levels()};$('wNext').onclick=()=>{wv=Math.min(100,wv+1);levels()};
@@ -976,7 +983,21 @@ function logo(px){ // capçalera de la família: VETA (alçada 15, separació 7,
   const [d1,b1]=word('VETA',w/2,1,15,7,'currentColor',7),[d2,b2]=word('ANUR',w/2,23,8,5,'var(--acc)',9);
   return `<svg viewBox="0 0 ${w.toFixed(1)} 32" height="${px*32/15}" role="img" aria-label="AnurVeta"><defs>${d1}${d2}</defs>${b1}${b2}</svg>`;
 }
+const XL=[[112,147,376,329,376,455],[912,147,648,329,648,455],[112,877,376,695,376,569],[912,877,648,695,648,569]];
+const XS=[[112,147,376,455,344,476,180,388],[912,147,648,455,680,476,844,388],[112,877,376,569,344,548,180,636],[912,877,648,569,680,548,844,636]];
+function xMark(cx,cy,size){const k=size/1024;let o='';for(const [g,c] of [[XL,'#F7F7F7'],[XS,'#CFCFCF']])for(const p of g){let pts=[];for(let i=0;i<p.length;i+=2)pts.push(((cx+(p[i]-512)*k)).toFixed(2)+','+((cy+(p[i+1]-512)*k)).toFixed(2));o+=`<polygon points="${pts.join(' ')}" fill="${c}"/>`}return o}
+/* l'emblema: la veta, quatre números units per un camí que gira (recte i en diagonal), com una sèrie trobada */
+const VEIN=[[0,48],[26,24],[52,24],[78,0]];
+function vein(cx,cy,w,h,col,sw){const k=Math.min(w/78,h/48),P=VEIN.map(([x,y])=>[cx+(x-39)*k,cy+(y-24)*k]);
+  return `<path d="M${P.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' L')}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`+P.map(p=>`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${(sw*1.55).toFixed(2)}" fill="${col}"/>`).join('')}
+function splash(){const [d1,b1]=word('VETA',220,295,26,13,'#FFFFFF',7),[d2,b2]=word('ANUR',220,352,13,12,'#B58CF0',10);
+  return `<svg viewBox="0 0 440 560" role="img" aria-label="AnurVeta"><defs>${d1}${d2}</defs>${xMark(220,170,150)}${b1}${b2}${vein(220,435,78,48,'#B58CF0',2.6)}</svg>`}
 document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=logo(+el.dataset.logo));
+document.querySelectorAll('[data-emb]').forEach(el=>el.innerHTML=`<svg viewBox="0 0 34 22" aria-hidden="true">${vein(17,11,32,20,'var(--acc)',1.5)}</svg>`);
+document.querySelectorAll('[data-seal]').forEach(el=>el.innerHTML=`<svg viewBox="0 0 44 44" aria-hidden="true">${xMark(22,22,28)}</svg>`);
+/* pantalla d'inici: 2,0 s i 0,8 s de fosa; tocar-la la salta; només en obrir en fred (no en recàrregues en calent) */
+(()=>{const sp=$('splash');if(window.claude?.hot?.data?.cur!==undefined){sp.remove();return}
+  sp.innerHTML=splash();const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),850)};const tm=setTimeout(go,2000);sp.onclick=()=>{clearTimeout(tm);go()}})();
 
 /* recàrrega en calent sense perdre la partida */
 window.claude?.hot?.snapshot?.(()=>({cur:G&&!G.over?{kind:G.kind,level:G.level,seed:G.seed,pieces:G.pieces,order:G.order,score:G.score,hints:G.hints,lives:G.lives,el:G.el,lastFind:G.lastFind}:null}));

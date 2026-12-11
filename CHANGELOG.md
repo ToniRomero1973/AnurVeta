@@ -2,6 +2,16 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.5.0 · 11 de desembre de 2026
+Petició d'en Toni: pantalla d'inici i joc amb el traç, la marca i un color diferent.
+- **Color del joc: ametista** (`#B58CF0` sobre fosc, `#6B3FB8` sobre clar), en lloc del turquesa, que s'assemblava massa al jade de Mahjong i al blau de Delta. La pedra del fons i les caselles tenen un punt violeta.
+- **Pantalla d'inici** negra com les de la família: la X, VETA en blanc, ANUR en ametista i l'emblema. Dura 2 s amb 0,8 s de fosa; tocar-la la salta.
+- **Emblema, la veta:** quatre punts units per un camí que va en diagonal, recte i en diagonal, de traç fi amb extrems rodons (com el Σ de Sigma).
+- **Inici:** capçalera de la família (emblema a l'esquerra, que obre l'Àlbum; VETA i ANUR al centre; ajuda a la dreta). La sèrie d'exemple va en ametista i el segell del peu és la X de veritat.
+- **Joc:** el rètol, el camí que dibuixes, la selecció i els botons, en ametista; icones de traç fi. Els minerals de les sèries trobades ja no inclouen violetes.
+- Marca: `04_Art_i_So/marca/marca.js` fa també l'emblema, el segell i `icona/icona.svg`.
+- Correcció: començar un tauler esborra un arrossegament que hagués quedat a mitges.
+
 ## 0.4.0 · 11 de desembre de 2026
 Peticions d'en Toni.
 - **Marca:** VETA i ANUR amb les lletres de traç fi de la família (les de Mahjong); V, E i T noves amb la mateixa geometria. Generador a `04_Art_i_So/marca/marca.js`.
