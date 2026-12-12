@@ -2,6 +2,16 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.6.0 · 12 de desembre de 2026
+Petició d'en Toni: seguir la línia visual d'Anur Blocks perquè es vegi que són de la mateixa família.
+- **Un color per món** (els mateixos tons que els mons de Blocks, amb nom de mineral): ametista, turquesa, or, maragda, rodocrosita, lapislàtzuli, jaspi i fluorita, i es repeteixen. El tauler del dia és verd, com a Blocks.
+- **Portada com la de Blocks:** blocs de números que suren al fons; aparador fosc amb la llum del món, on el tauler del nivell 1 es resol sol; botó «Juga» gros amb el nivell en un bloc, el món, la barra d'estrelles del món i el mode; dues targetes (Tauler del dia amb calendari i ratxa, Àlbum amb el recompte); ajustos (mode, idioma, so) darrere la roda dentada.
+- **Partida sempre fosca** amb la llum del món: capçalera amb el nivell i el món, punts en gran, barra de sèries amb estrelles, vides i crono en pastilles, i les pistes en una safata a baix.
+- **Caselles = blocs amb relleu**, números en Fraunces (la serif de Blocks) i el tauler emmarcat amb el color del món.
+- **Final:** targeta fosca amb la llum del món, estrelles que salten d'una en una, puntuació que compta, tres rajoles (bonus, temps, vides; o sèries, temps i pistes si perds), botó gros «Nivell 15 ›» i fila Torna-hi · Menú.
+- **Mapa de nivells** amb capçalera del color del món i nivells com a blocs (el que toca fa un salt, els que no has arribat són grisos); **àlbum** amb cromos i els tapats ratllats amb «?».
+- Tipografia: Schibsted Grotesk per al text i Fraunces 900 per als títols i els números, com a Blocks.
+
 ## 0.5.0 · 11 de desembre de 2026
 Petició d'en Toni: pantalla d'inici i joc amb el traç, la marca i un color diferent.
 - **Color del joc: ametista** (`#B58CF0` sobre fosc, `#6B3FB8` sobre clar), en lloc del turquesa, que s'assemblava massa al jade de Mahjong i al blau de Delta. La pedra del fons i les caselles tenen un punt violeta.
