@@ -2,6 +2,10 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.6.2 · 13 de desembre de 2026
+Petició d'en Toni: posar la icona també a la pantalla d'inici del joc.
+- A la portada, a dalt a la dreta, hi ha la icona del joc (un quadrat arrodonit com al mòbil) en lloc de l'emblema; tocar-la obre l'Àlbum, com abans.
+
 ## 0.6.1 · 13 de desembre de 2026
 Petició d'en Toni: posar la icona al joc.
 - **Icona del joc** (la X de la família i la veta ametista sobre negre) a la pestanya del navegador i a la pantalla d'inici del mòbil quan s'hi afegeix el joc (iPhone i Android).

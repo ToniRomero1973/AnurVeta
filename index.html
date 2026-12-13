@@ -45,6 +45,7 @@ button:focus-visible{outline:3px solid var(--wc);outline-offset:2px}
 .ib{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;font:900 20px/1 var(--num);color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .ib svg{width:22px;height:22px}
 .ib.emb{background:none;box-shadow:none}.ib.emb svg{width:34px;height:22px}
+.ib.appic{background:#000;padding:0;overflow:hidden;border-radius:22.4%;box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}.ib.appic img{width:100%;height:100%;display:block}
 .top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;position:relative;z-index:1}
 
 /* portada */
@@ -211,7 +212,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 
 <section class="scr on" id="home">
   <div class="hbg" id="hbg" aria-hidden="true"></div>
-  <div class="top"><button class="ib" id="bSet" aria-label="Ajustos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="lock" data-logo="30"></div><button class="ib emb" id="bEmb" aria-label="Àlbum" data-emb></button></div>
+  <div class="top"><button class="ib" id="bSet" aria-label="Ajustos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="lock" data-logo="30"></div><button class="ib appic" id="bEmb" aria-label="Àlbum"><img src="icona/icon-192.png" alt="" width="40" height="40"></button></div>
   <div class="hero">
     <div class="mini" id="mini" aria-hidden="true"></div>
     <p class="tagl" data-t="tagline">Troba les sèries amagades.</p>
@@ -673,7 +674,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.6.1';
+const VERSION='0.6.2';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
