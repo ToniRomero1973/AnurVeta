@@ -38,6 +38,10 @@ var VetaEngine = (function () {
   function dsum(n) { var s = 0; while (n) { s += n % 10; n = Math.floor(n / 10); } return s; }
   L.ds = {}; for (var s = 1; s <= 27; s++) L.ds[s] = [];
   for (var n = 1; n <= MAXV; n++) L.ds[dsum(n)].push(n);
+  /* 0.13: patrons nous */
+  L.fact = [1, 2, 6, 24, 120, 720];
+  L.obl = listUpTo(function (n) { return n * (n + 1); });   // rectangulars: 2 6 12 20 30…
+  L.rep = [111, 222, 333, 444, 555, 666, 777, 888, 999];
 
   var STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20, 25, 50, 100];
 
@@ -74,6 +78,16 @@ var VetaEngine = (function () {
     { id: 'c9', tier: 2, step: 9, gen: function (n, r) { return arith(9, n, r); } },
     { id: 'c11', tier: 2, step: 11, gen: function (n, r) { return arith(11, n, r); } },
     { id: 'c25', tier: 2, step: 25, gen: function (n, r) { return arith(25, n, r); } },
+    /* 0.13: nou patrons */
+    { id: 'c20', tier: 1, step: 20, gen: function (n, r) { return arith(20, n, r); } },
+    { id: 'c50', tier: 1, step: 50, gen: function (n, r) { return arith(50, n, r); } },
+    { id: 'c100', tier: 1, step: 100, gen: function (n, r) { return arith(100, n, r); } },
+    { id: 'c12', tier: 2, step: 12, gen: function (n, r) { var o = arith(12, n, r); if (o && r() < 0.6) { var a = 12 * r.int(1, 8); o = []; for (var i = 0; i < n; i++) o.push(a + 12 * i); if (o[n - 1] > MAXV) return null; } return o; } },
+    { id: 'c15', tier: 2, step: 15, gen: function (n, r) { return arith(15, n, r); } },
+    { id: 'rep', tier: 2, gen: function (n, r) { return runOf(L.rep, n, r); } },
+    { id: 'tpl', tier: 3, gen: function (n, r) { var a = r.pick([1, 1, 2, 4, 5]); var o = []; for (var i = 0; i < n; i++) { if (a > MAXV) return null; o.push(a); a *= 3; } return o; } },
+    { id: 'fact', tier: 4, gen: function (n, r) { return runOf(L.fact, n, r); } },
+    { id: 'obl', tier: 4, gen: function (n, r) { return runOf(cap(L.obl, 156, n), n, r); } },
     { id: 'sq', tier: 3, gen: function (n, r) { return runOf(cap(L.sq, 400, n), n, r); } },
     { id: 'pow2', tier: 3, gen: function (n, r) { return runOf(L.pow2, n, r); } },
     { id: 'fib', tier: 3, gen: function (n, r) { return runOf(L.fib, n, r); } },
@@ -88,7 +102,7 @@ var VetaEngine = (function () {
 
   /* ---------- validesa: és una tirada contigua d'alguna família? ---------- */
   var IDX = {}; // posició de cada valor dins de cada llista
-  ['sq', 'cube', 'tri', 'pow2', 'fib', 'prime', 'pal'].forEach(function (k) { var m = {}; L[k].forEach(function (v, i) { m[v] = i; }); IDX[k] = m; });
+  ['sq', 'cube', 'tri', 'pow2', 'fib', 'prime', 'pal', 'fact', 'obl', 'rep'].forEach(function (k) { var m = {}; L[k].forEach(function (v, i) { m[v] = i; }); IDX[k] = m; });
   var DSIDX = {}; for (var k2 in L.ds) L.ds[k2].forEach(function (v, i) { DSIDX[v] = i; });
   var STEPSET = {}; STEPS.forEach(function (d) { STEPSET[d] = 1; });
 
@@ -106,6 +120,7 @@ var VetaEngine = (function () {
     var d = seq[1] - seq[0], ar = true;
     for (i = 2; i < seq.length; i++) if (seq[i] - seq[i - 1] !== d) { ar = false; break; }
     if (runIn(seq, IDX.pal)) return 'pal';
+    if (runIn(seq, IDX.rep)) return 'rep';
     if (ar && STEPSET[d]) {
       if (d === 2) return seq[0] % 2 ? 'odd' : 'even';
       return 'c' + d;
@@ -116,8 +131,12 @@ var VetaEngine = (function () {
     if (runIn(seq, IDX.prime)) return 'prime';
     if (runIn(seq, IDX.tri)) return 'tri';
     if (runIn(seq, IDX.cube)) return 'cube';
+    if (runIn(seq, IDX.fact)) return 'fact';
+    if (runIn(seq, IDX.obl)) return 'obl';
     var dbl = true; for (i = 1; i < seq.length; i++) if (seq[i] !== seq[i - 1] * 2) { dbl = false; break; }
     if (dbl) return 'dbl';
+    var tpl = true; for (i = 1; i < seq.length; i++) if (seq[i] !== seq[i - 1] * 3) { tpl = false; break; }
+    if (tpl) return 'tpl';
     var s0 = dsum(seq[0]), ok = true;
     for (i = 1; i < seq.length; i++) if (dsum(seq[i]) !== s0 || DSIDX[seq[i]] !== DSIDX[seq[0]] + i) { ok = false; break; }
     if (ok && seq.length >= 2) return 'ds';
@@ -328,7 +347,14 @@ var VetaEngine = (function () {
       lowTierShare: w <= 10 ? 0.4 : 0.3
     };
     if (k === 10) { p.starMax += 2; p.decoyMin += 1; p.decoyMax += 1; } // final de món
+    if (!tut) p.starFam = WSTAR[(w - 1) % WSTAR.length];       // 0.13: cada món té el seu patró estrella
     return p;
+  }
+  /* 0.13: el patró estrella de cada mineral (Ametista, Turquesa, Or, Maragda, Rodocrosita, Lapislàtzuli, Jaspi, Fluorita) */
+  var WSTAR = ['sq', 'fib', 'pow2', 'tpl', 'prime', 'tri', 'cube', 'pal'];
+  /* 0.13: el gran tauler del diumenge: 7×7, tots els patrons, més esquers */
+  function sundayParams() {
+    return { W: 7, H: 7, tier: 4, minLen: 4, maxLen: 8, starMin: 8, starMax: 12, straight: 0, twist: 0.9, maxStraight: 0.15, camo: 1, diag: true, decoyMin: 3, decoyMax: 6, lowTierShare: 0.3 };
   }
   function dailyParams() {
     return { W: 6, H: 6, tier: 4, minLen: 4, maxLen: 7, starMin: 7, starMax: 10, straight: 0, twist: 0.8, maxStraight: 0.2, camo: 1, diag: true, decoyMin: 2, decoyMax: 4, lowTierShare: 0.35 };
@@ -354,7 +380,8 @@ var VetaEngine = (function () {
       for (var pi = 0; pi < part.paths.length && !bad; pi++) {
         var p = part.paths[pi], got = null;
         for (var t = 0; t < 40 && !got; t++) {
-          var pool = (pi === 0) ? fams : (low.length && r() < o.lowTierShare ? low : top.length ? (r() < 0.6 ? top : fams) : fams);
+          var sf = pi === 0 && o.starFam && FAMBY[o.starFam] && FAMBY[o.starFam].tier <= o.tier && t < 20 && r() < 0.75 ? [FAMBY[o.starFam]] : null;
+          var pool = sf ? sf : (pi === 0) ? fams : (low.length && r() < o.lowTierShare ? low : top.length ? (r() < 0.6 ? top : fams) : fams);
           var f = r.pick(pool);
           if (famUsed[f.id] && t < 25) continue;
           var vals = f.gen(p.length, r); if (!vals) continue;
@@ -410,6 +437,6 @@ var VetaEngine = (function () {
 
   return { rng: rng, hash: hash, FAM: FAM, FAMBY: FAMBY, classify: classify, valid: valid, adj: adj, crossKey: crossKey,
     partition: partition, enumerate: enumerate, countSolutions: countSolutions, generate: generate, judge: judge,
-    MINLEN: MINLEN, levelParams: levelParams, dailyParams: dailyParams, isSubseg: isSubseg };
+    MINLEN: MINLEN, levelParams: levelParams, dailyParams: dailyParams, sundayParams: sundayParams, WSTAR: WSTAR, isSubseg: isSubseg };
 })();
 if (typeof module !== 'undefined') module.exports = VetaEngine;

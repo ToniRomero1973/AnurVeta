@@ -42,3 +42,15 @@ for (const lv of which) {
 const d = E.generate('day-2026-12-11', E.dailyParams());
 console.log('diari:', d ? `${d.series.length} sèries, ${d.attempts} intents` : 'CAP');
 console.log('temps total', tot, 'ms');
+
+// 0.13: patrons nous i el diumenge
+assert(E.classify([12, 24, 36, 48]) === 'c12', 'de 12 en 12');
+assert(E.classify([15, 30, 45, 60]) === 'c15', 'quarts d\'hora');
+assert(E.classify([100, 200, 300, 400]) === 'c100', 'centenars');
+assert(E.classify([111, 222, 333, 444]) === 'rep', 'xifres repetides');
+assert(E.classify([1, 3, 9, 27]) === 'tpl', 'triples');
+assert(E.classify([1, 2, 6, 24]) === 'fact', 'factorials');
+assert(E.classify([2, 6, 12, 20]) === 'obl', 'rectangulars');
+assert(E.FAM.length === 31, 'hi ha 31 patrons');
+{ const t0 = Date.now(); const s = E.generate('sun-2026-12-13', E.sundayParams()); console.log('diumenge:', s ? `${s.W}x${s.H}, ${s.series.length} sèries, esquers ${s.decoys.length}, ${s.attempts} intents, ${Date.now() - t0} ms` : 'CAP'); assert(!!s, 'tauler del diumenge'); }
+{ let hit = 0, n = 0; for (let lv = 4; lv <= 80; lv += 1) { const p = E.levelParams(lv); const b = E.generate('lvl-' + lv, p); n++; if (b.series[0].fam === p.starFam) hit++; } console.log(`estrella del món: ${hit}/${n} nivells (4-80) tenen l'estrella del seu món`); }

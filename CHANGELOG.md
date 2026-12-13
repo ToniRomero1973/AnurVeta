@@ -2,6 +2,28 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.13.0 · 13 de desembre de 2026
+Petició d'en Toni: «fes el 1, 2 i 3»: provar-lo amb gent, més contingut i que funcioni com una app.
+- **«Què t'ha semblat?»** (a la portada, a sota, i a Ajustos): tres preguntes.
+  - T'enganxa? 😍 🙂 😐
+  - Què t'agrada més? Tria entre set opcions.
+  - Què canviaries? Text lliure.
+
+  A sota es veu el que s'enviarà: la versió, el nivell, els patrons, els taulers del dia i el rècord del Sense fi. «Envia-ho» obre la finestra de compartir del mòbil (WhatsApp, correu…) o ho copia. El joc no envia res sol.
+- **9 patrons nous** (31 en total):
+  - de 20, de 50 i de 100 en 100 (per començar);
+  - de 12 en 12, de 15 en 15 i xifres repetides 111 · 222 · 333 (salts);
+  - triples 1 · 3 · 9 · 27 (que creixen);
+  - factorials 1 · 2 · 6 · 24 i rectangulars 2 · 6 · 12 · 20 (especials).
+
+  Cada un té nom, exemple i curiositat en tres idiomes.
+- **Cada món té el seu patró estrella,** que hi surt com a sèrie estrella tres de cada quatre vegades: Ametista quadrats, Turquesa Fibonacci, Or potències de 2, Maragda triples, Rodocrosita primers, Lapislàtzuli triangulars, Jaspi cubs i Fluorita capicues. Es veu a la portada («Ametista · ★ Quadrats»).
+- **Gran tauler del diumenge:** només surt els diumenges. És un tauler de 7×7 amb tots els patrons, que puntua el doble i dona 🎁 +2 pistes de regal la primera vegada. Es pot reptar algú amb aquest tauler.
+- **Com una app:**
+  - s'instal·la a la pantalla d'inici (a Android, amb el botó «Instal·la AnurVeta» d'Ajustos; a l'iPhone, Ajustos explica com fer-ho);
+  - funciona sense connexió, gràcies a un treballador fora de línia (`sw.js`) que busca primer la versió nova i, si no hi ha xarxa, fa servir la desada.
+- Atenció: amb els patrons nous canvien els taulers de tots els nivells i el tauler del dia d'avui. Les estrelles que ja tenies es conserven.
+
 ## 0.12.1 · 13 de desembre de 2026
 Petició d'en Toni: el jazz, per defecte. Qui no havia triat cap estil també passa al jazz; qui n'havia triat un el conserva.
 
