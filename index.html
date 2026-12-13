@@ -455,6 +455,19 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
   .tutc{--tgs:36px;gap:8px;padding:12px 14px 14px}.tstage{height:214px;gap:8px}.ttxt h2{font-size:22px}
   .newi{padding:8px 10px}.newi .nv{height:40px}
 }
+/* ---------- 0.15.4: podi de lligues com a Blocks ---------- */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;padding:6px 2px 0}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.pod .av{box-shadow:0 0 0 3px var(--pc),inset 0 -3px 0 rgba(0,0,0,.28)}
+.pod .pn{font-weight:800;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .ps{font:900 15px/1 var(--num);color:var(--mute);font-variant-numeric:tabular-nums}
+.pod .blkp{width:100%;border-radius:14px 14px 6px 6px;display:grid;place-items:start center;padding-top:8px;font:900 26px/1 var(--num);color:#fff;background:var(--pc);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.2);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.pod.p1{--pc:#E3A72F}.pod.p1 .blkp{height:92px}.pod.p2{--pc:#9AA3B5}.pod.p2 .blkp{height:66px}.pod.p3{--pc:#C9814A}.pod.p3 .blkp{height:48px}
+.pod.p1::before{content:"♛";font-size:22px;color:#E3A72F;line-height:1}
+.pod.me .pn{color:#F3D48A}
+.podium+.lgrows{margin-top:10px}
+.lgrows .lgrow:nth-child(odd):not(.me){background:rgba(255,255,255,.04)}
+.lgrow.me{box-shadow:inset 0 0 0 1.5px rgba(232,195,90,.55)}.lgrow.me .rk,.lgrow.me .ps{color:#F3D48A}
 /* ---------- 0.15.3: tercera revisió ---------- */
 /* 3. el tauler, al mig de l'espai lliure; les pistes, a baix */
 #game .wrap{margin-top:auto}#game .toast{margin-bottom:auto}#game .tray{margin-top:0}
@@ -1008,7 +1021,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.15.3';
+const VERSION='0.15.4';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -1823,14 +1836,19 @@ let lgPer=0,lgMinus=null,lgMode=null,lgToastT=0;
 function lgToast(m){const e=$('lgToast');e.textContent=m;clearTimeout(lgToastT);lgToastT=setTimeout(()=>e.textContent='',2600)}
 function lgScore(per){const d=today(),days=Object.keys(S.daily);let w=[];if(per===0)w=[d];else if(per===1){let k=d;for(let i=0;i<7;i++){w.push(k);k=prevDay(k)}}else w=days;
   return w.reduce((a,k)=>a+(S.daily[k]&&!S.daily[k].failed?S.daily[k].score:0),0)}
-function lgRows(rows){rows.sort((a,b)=>b.s-a.s);return `<div class="lgrows">${rows.map((r,i)=>`<div class="lgrow${r.me?' me':''}${i===0&&r.s>0?' first':''}"><span class="rk">${r.s>0?i+1:'–'}</span>${avH(r.n,r.a,34,r.me&&myGold())}<span class="nm">${esc(r.n)}</span><span class="ps">${fmt(r.s)}</span></div>`).join('')}</div>`}
+function lgRows(rows){rows.sort((a,b)=>b.s-a.s);rows.forEach(x=>{x.pos=x.s>0?1+rows.filter(y=>y.s>x.s).length:0});
+  let h='<div class="podium">';[1,0,2].forEach(i=>{const x=rows[i];if(!x||x.s<=0){h+='<div></div>';return}
+    h+=`<div class="pod p${i+1}${x.me?' me':''}">${avH(x.n,x.a,44)}<span class="pn">${esc(x.n)}</span><span class="ps">${fmt(x.s)}</span><span class="blkp">${x.pos}</span></div>`});
+  const rest=rows.filter((x,i)=>!(i<3&&x.s>0));h+='</div>';
+  if(rest.length)h+=`<div class="lgrows">${rest.map(r=>`<div class="lgrow${r.me?' me':''}"><span class="rk">${r.pos||'–'}</span>${avH(r.n,r.a,34)}<span class="nm">${esc(r.n)}</span><span class="ps">${r.s>0?fmt(r.s):'–'}</span></div>`).join('')}</div>`;
+  return h}
 function openLg(){lgMinus=null;lgMode=null;drawLg();openM('mLg')}
 function drawLg(){const ch=$('lgChips'),bd=$('lgBody');
   if(!S.lg.length&&lgMode!=='new'){ch.hidden=true;
     const mine=lgScore(0)||2640;
     bd.innerHTML=`<div class="lgbox"><h3>${esc(t('lgPlay'))}</h3><button class="play1" id="lgNew">${esc(t('lgCreate'))}</button><p class="lab">${esc(t('lgInvited'))}</p></div>
     <div class="lgbox"><div class="lghead"><span class="lgic" aria-hidden="true">🏆</span><div><b>${esc(t('lgEx'))}</b></div><span class="lgpill">${esc(t('lgExP'))}</span></div>
-    ${lgRows([{n:'Marta',s:3420,a:{c:'#EC5FA8'}},{n:'Jordi',s:2980,a:{c:'#3FB6E0'}},{n:t('you'),s:mine,me:1,a:S.me.av},{n:'Pere',s:1910,a:{c:'#19C3A6'}}])}<p class="lab">${esc(t('lgExF'))}</p></div>`;
+    ${lgRows([{n:'Marta',s:3420,a:{c:'#EC5FA8'}},{n:'Jordi',s:2980,a:{c:'#3FB6E0'}},{n:t('you'),s:mine,me:1,a:S.me.av},{n:'Pere',s:1910,a:{c:'#19C3A6'}},{n:'Aina',s:1910,a:{c:'#F28C38'}}])}<p class="lab">${esc(t('lgExF'))}</p></div>`;
     $('lgNew').onclick=()=>{lgMode='new';drawLg()};return}
   ch.hidden=false;if(!S.lg.some(l=>l.id===S.lgSel))S.lgSel=S.lg[0]&&S.lg[0].id;
   ch.innerHTML=S.lg.map(l=>`<button class="lgchip" data-id="${l.id}" aria-pressed="${l.id===S.lgSel}" title="${esc(t('lgHelp'))}"><span>${esc(l.name)}</span>${lgMinus===l.id?`<i class="lgx" role="button" tabindex="0" aria-label="${esc(t('lgRm',{l:l.name}))}">−</i>`:''}</button>`).join('')+`<button class="lgchip lgadd" id="lgAddB" aria-label="${esc(t('lgAdd'))}">＋</button>`;

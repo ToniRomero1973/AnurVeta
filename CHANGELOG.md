@@ -2,6 +2,15 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.15.4 · 13 de desembre de 2026
+Petició d'en Toni: «Copia el format de lligues de blocks (el podium) per tots els jocs de la familia». Les lligues de Veta tenen el mateix format que les de Blocks.
+
+- **Podi:** els tres primers surten en un podi de blocs: or al mig (el més alt, amb corona), plata a l'esquerra i bronze a la dreta. Sobre cada bloc hi ha l'avatar, amb la vora del color del bloc, el nom i els punts.
+- **La resta, en una llista ratllada** sota el podi. La teva fila està marcada amb una vora daurada.
+- **Empats:** qui té els mateixos punts comparteix lloc (1, 2, 2, 4).
+- **Lliga d'exemple:** ara té cinc persones, amb un empat al quart lloc, perquè s'hi vegi el podi i la llista.
+- Si en una lliga encara només hi ets tu, surts sol a dalt del podi.
+
 ## 0.15.3 · 13 de desembre de 2026
 Petició d'en Toni: «segueix revisant el disseny». Hem fet els 9 retocs de la tercera revisió.
 
