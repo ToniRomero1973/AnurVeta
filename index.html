@@ -455,6 +455,24 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
   .tutc{--tgs:36px;gap:8px;padding:12px 14px 14px}.tstage{height:214px;gap:8px}.ttxt h2{font-size:22px}
   .newi{padding:8px 10px}.newi .nv{height:40px}
 }
+/* ---------- 0.15.3: tercera revisió ---------- */
+/* 3. el tauler, al mig de l'espai lliure; les pistes, a baix */
+#game .wrap{margin-top:auto}#game .toast{margin-bottom:auto}#game .tray{margin-top:0}
+/* 4. les pistes ocupen tota l'amplada (2 o 3) */
+.tools{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+/* 6. missions */
+.misl b{text-align:left}
+.misg b small{display:block;margin-top:3px;font:800 10.5px/1.1 "Schibsted Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9fdcbf;text-align:center}
+/* 7. colors que encara no tens */
+.cols button.lk{position:relative;display:grid;place-items:center;align-content:center;gap:1px;opacity:.55;cursor:default;background:color-mix(in srgb,var(--c) 45%,#2B2F38)}
+.cols button.lk span{font-size:13px;line-height:1}.cols button.lk small{font:800 9px/1 "Schibsted Grotesk",sans-serif;color:#fff}
+/* 8. interruptors */
+.sw{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.06);font-weight:800;font-size:15px}
+.sw i{position:relative;width:46px;height:28px;border-radius:99px;background:rgba(255,255,255,.18);transition:background .2s;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.sw[aria-checked=true] i{background:#3FBF7F}.sw[aria-checked=true] i::after{transform:translateX(18px)}
+/* 9. estrelles dels nivells: les guanyades, daurades; les que falten, apagades */
+.lv button small{font-size:11px;letter-spacing:0;color:rgba(255,255,255,.3)}.lv button small i{font-style:normal;color:#FFE08A;text-shadow:0 0 6px rgba(255,200,60,.6)}
 </style>
 </head>
 <body>
@@ -507,9 +525,9 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
   <div class="grp"><small class="k" data-t="modeL">Mode</small><div class="seg" id="segMode"><button data-v="easy"></button><button data-v="normal"></button><button data-v="expert"></button></div><p class="lab" id="modeHelp"></p></div>
   <div class="grp"><small class="k" data-t="langL">Idioma</small><div class="seg" id="segLang"><button data-v="ca">Català</button><button data-v="es">Castellano</button><button data-v="en">English</button></div></div>
   <div class="grp"><small class="k" data-t="me">La teva fitxa</small><div class="merow"><span id="setAv"></span><b id="setName"></b><button class="btn2" id="bMe" data-t="edit">Edita</button></div></div>
-  <div class="grp"><small class="k" data-t="acc">El teu compte</small><p class="lab" data-t="accLocal"></p><button class="btn2 soon" disabled data-t="accApple"></button><button class="btn2 soon" disabled data-t="accGoogle"></button><small data-t="accSoon"></small></div>
+  <div class="grp"><small class="k" data-t="acc">El teu compte</small><p class="lab" data-t="accLocal"></p><small data-t="accSoon"></small></div>
   <div class="grp"><small class="k" data-t="skinL">Aparença del tauler</small><div class="skins" id="skins"></div><button class="btn2" id="bFrame" hidden></button><small data-t="skinH"></small></div>
-  <div class="grp"><small class="k" data-t="styleL">Música</small><div class="seg" id="segStyle"><button data-v="pop">Pop</button><button data-v="rock">Rock</button><button data-v="jazz">Jazz</button></div><button class="btn2" id="bMusic"></button><button class="btn2" id="bSound"></button></div>
+  <div class="grp"><small class="k" data-t="styleL">Música</small><div class="seg" id="segStyle"><button data-v="pop">Pop</button><button data-v="rock">Rock</button><button data-v="jazz">Jazz</button></div><button class="sw" id="bMusic" role="switch"><span data-t="swMus"></span><i aria-hidden="true"></i></button><button class="sw" id="bSound" role="switch"><span data-t="swSfx"></span><i aria-hidden="true"></i></button></div>
   <div class="grp" id="gInst" hidden><small class="k" data-t="instL">L’app</small><button class="btn2" id="bInst" data-t="instB">Instal·la Anur Veta</button><p class="lab" id="instH"></p></div>
   <button class="btn2" id="bNew" data-t="newT">Què hi ha de nou</button>
   <button class="btn2" id="bFb2" data-t="fbT">Què t’ha semblat?</button>
@@ -990,7 +1008,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.15.2';
+const VERSION='0.15.3';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -1237,7 +1255,7 @@ function startGame(kind,level,restore,carry,ch){drag=null;closeRev(true);
   if(kind==='level'&&!ch){S.level=level;save()}
   if(inf&&level>=3)misAdd('inf3');
   setWC(kind==='daily'?DAILYC:sun?SUNC:inf?WORLDS[(level-1)%WORLDS.length][0]:wCol(G.p.world));
-  $('giant').innerHTML='';buildBoard();show('game');refresh();toast('');$('score').classList.toggle('rec',!!G.recShown);
+  $('giant').innerHTML='';buildBoard();show('game');refresh();toast('');fit();$('score').classList.toggle('rec',!!G.recShown);
 }
 function buildBoard(){
   const b=G.board;
@@ -1250,10 +1268,15 @@ function buildBoard(){
 }
 function fit(){
   if(!G)return;const b=G.board,w=$('wrap');
-  const avail=Math.min(w.parentElement.clientWidth,window.innerHeight-395-(G.ch?36:0),480);
-  const bw=Math.max(260,avail);w.style.width=bw+'px';
-  const cs=(bw-14-5*(b.W-1))/b.W;
-  boardEl.style.setProperty('--fs',Math.max(13,Math.min(cs*.42,30))+'px');
+  const scr=w.parentElement,app=scr.parentElement;let hAv=window.innerHeight-395-(G.ch?36:0);
+  if(scr.offsetParent){const cs0=getComputedStyle(app),gap=parseFloat(getComputedStyle(scr).rowGap)||12;let used=parseFloat(cs0.paddingTop)+parseFloat(cs0.paddingBottom),n=0;
+    for(const el of scr.children){if(el===w)continue;const hh=el.offsetHeight;if(hh>0){used+=hh;n++}}
+    hAv=window.innerHeight-used-gap*n}
+  const avail=Math.min(scr.clientWidth,hAv,480);
+  const bw=Math.max(240,avail);w.style.width=bw+'px';
+  const gp=b.W>=8?3:b.W>=7?4:5;boardEl.style.gap=gp+'px';
+  const cs=(bw-14-gp*(b.W-1))/b.W,dg=Math.max(...b.grid.map(v=>String(v).length));
+  boardEl.style.setProperty('--fs',Math.max(12,Math.min(cs*(dg>=3?.34:.42),30))+'px');
   drawLines();
 }
 const ro=new ResizeObserver(fit);ro.observe(document.body);
@@ -1297,7 +1320,8 @@ function refresh(){
   if(G.mode==='easy'){
     const idx=b.series.map((s,i)=>i).sort((a,c)=>(b.series[c].star-b.series[a].star));
     info.innerHTML=idx.map(i=>{const s=b.series[i];return `<span class="tag${s.star?' star':''}${origDone(i)?' done':''}">${s.star?'★ ':''}${esc(famName(s.fam,s.cells.map(c=>b.grid[c])))}</span>`}).join('');
-  }else info.innerHTML=`<span class="count">${esc(t(G.mode==='normal'?'helpNormal':'helpExpert'))}</span>`;
+  }else info.innerHTML=G.mode==='normal'?'':`<span class="count">${esc(t('helpExpert'))}</span>`;
+  info.hidden=!info.innerHTML;
   $('hType').setAttribute('aria-pressed',G.hintMode?'true':'false');
   a11y14();
 }
@@ -1514,7 +1538,7 @@ function misAdd(id){const M=misState();if(!M.ids.includes(id)||M.done[id])return
 function misOpen(){const M=misState();const loc={ca:'ca-ES',es:'es-ES',en:'en-GB'}[S.lang];
   $('misDay').textContent=new Date().toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});
   $('misList').innerHTML=M.ids.map(k=>{const n=M.prog[k]||0,ok=!!M.done[k];return `<div class="${ok?'ok':''}"><i>${ok?'✓':''}</i><b>${esc(t('misN')[k])}</b><em>${ok?'🎁':n+'/'+MIS[k]}</em>${MIS[k]>1&&!ok?`<span class="pb"><u style="width:${n/MIS[k]*100}%"></u></span>`:''}</div>`}).join('');
-  $('misGifts').textContent='🎁 '+S.gifts;openM('mMis')}
+  $('misGifts').innerHTML='🎁 '+S.gifts+'<small>'+esc(t('giftsL')[S.gifts===1?0:1])+'</small>';openM('mMis')}
 $('bMis').onclick=misOpen;
 
 /* ---------- 0.9: protecció de la ratxa del dia (una per setmana) ---------- */
@@ -1575,7 +1599,7 @@ function drawMe(){$('setAv').innerHTML=avH(myName(),S.me.av,44);$('setName').tex
 let meCb=null,meD=null;
 function openMe(cb){meCb=cb||null;meD=JSON.parse(JSON.stringify(S.me.av));$('meName').value=S.me.name;$('meNum').value=meD.t==='num'?meD.v:'';
   const w=Math.min(WORLDS.length,E.levelParams(S.level).world);
-  $('meCols').innerHTML=WORLDS.slice(0,w).map(x=>`<button style="--c:${x[0]}" data-c="${x[0]}" aria-label="${esc(x[{ca:1,es:2,en:3}[S.lang]])}"></button>`).join('');
+  $('meCols').innerHTML=WORLDS.map((x,i)=>i<w?`<button style="--c:${x[0]}" data-c="${x[0]}" aria-label="${esc(x[{ca:1,es:2,en:3}[S.lang]])}"></button>`:`<button class="lk" style="--c:${x[0]}" disabled aria-label="${esc(t('colLk',{w:i+1}))}"><span aria-hidden="true">🔒</span><small>${i+1}</small></button>`).join('');
   meDraw();openM('mMe')}
 function meDraw(){$('segAv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',meD.t===b.dataset.v));$('meNum').hidden=meD.t!=='num';
   $('meCols').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===meD.c));
@@ -1959,6 +1983,11 @@ function closeNew(){closeM('mNew');S.seenNew=NEWV;save()}
 $('newGo').onclick=closeNew;$('mNew').addEventListener('click',e=>{if(e.target===$('mNew'))closeNew()});
 $('bNew').onclick=()=>{closeM('mSet');openNew()};
 
+/* ---------- 0.15.3: textos ---------- */
+Object.assign(T.ca,{giftsL:['pista de regal','pistes de regal'],colLk:'S’obre al món {w}',swMus:'Música',swSfx:'Efectes',wInfo2:'Taulers {s}×{s} · patrons {t}',tierN:['fàcils','normals','difícils','molt difícils']});
+Object.assign(T.es,{giftsL:['pista de regalo','pistas de regalo'],colLk:'Se abre en el mundo {w}',swMus:'Música',swSfx:'Efectos',wInfo2:'Tableros {s}×{s} · patrones {t}',tierN:['fáciles','normales','difíciles','muy difíciles']});
+Object.assign(T.en,{giftsL:['free hint','free hints'],colLk:'Unlocks in world {w}',swMus:'Music',swSfx:'Sound effects',wInfo2:'{s}×{s} boards · {t} patterns',tierN:['easy','medium','hard','very hard']});
+
 /* ---------- pantalles ---------- */
 function openM(id){$(id).classList.add('on')}function closeM(id){$(id).classList.remove('on')}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
@@ -1972,7 +2001,7 @@ function home(){
   $('segLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.lang===b.dataset.v));
   document.body.classList.remove('ing');
   $('modeHelp').textContent=t({easy:'helpEasy',normal:'helpNormal',expert:'helpExpert'}[S.mode]);
-  $('bSound').textContent=S.sound?t('soundOn'):t('soundOff');$('bMusic').textContent=S.music?t('musicOn'):t('musicOff');$('segStyle').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.style===b.dataset.v));
+  $('bSound').setAttribute('aria-checked',!!S.sound);$('bMusic').setAttribute('aria-checked',!!S.music);$('segStyle').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.style===b.dataset.v));
   const d=today(),dn=dayNum(d),done=S.daily[d],now=new Date(),loc={ca:'ca-ES',es:'es-ES',en:'en-GB'}[S.lang];
   $('calM').textContent=now.toLocaleDateString(loc,{month:'short'}).replace('.','').slice(0,3);$('calD').textContent=now.getDate();
   $('bDaily').classList.toggle('done',!!done);
@@ -2156,8 +2185,8 @@ $('wPrev').onclick=()=>{wv=Math.max(1,wv-1);levels()};$('wNext').onclick=()=>{wv
 function levels(){
   $('wK').textContent=t('world',{w:wv});$('wT').textContent=wName(wv);$('mLevels').querySelector('.card').style.setProperty('--wc',wCol(wv));
   const p=E.levelParams(wv*10-9);
-  $('wInfo').textContent=t('wInfo',{s:p.W,t:p.tier,d:''});
-  const g=$('lvGrid');g.innerHTML=Array.from({length:10},(_,k)=>{const n=wv*10-9+k,b=S.best[n]||0;return `<button data-n="${n}" class="${n===S.level?'cur':n>S.level?'lk':''}">${n}<small>${b?'★'.repeat(b):'&nbsp;'}</small></button>`}).join('');
+  $('wInfo').textContent=t('wInfo2',{s:p.W,t:t('tierN')[Math.min(3,Math.max(0,p.tier-1))]});
+  const g=$('lvGrid');g.innerHTML=Array.from({length:10},(_,k)=>{const n=wv*10-9+k,b=S.best[n]||0;return `<button data-n="${n}" class="${n===S.level?'cur':n>S.level?'lk':''}">${n}<small>${b?'<i>'+'★'.repeat(b)+'</i>'+'★'.repeat(3-b):'&nbsp;'}</small></button>`}).join('');
 }
 $('lvGrid').onclick=e=>{const b=e.target.closest('button');if(b){closeM('mLevels');startGame('level',+b.dataset.n)}};
 /* àlbum: cromos per dificultat; tocar-ne un obre la seva fitxa */

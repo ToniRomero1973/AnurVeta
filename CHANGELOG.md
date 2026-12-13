@@ -2,6 +2,31 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.15.3 · 13 de desembre de 2026
+Petició d'en Toni: «segueix revisant el disseny». Hem fet els 9 retocs de la tercera revisió.
+
+**Pantalla de joc**
+1. **El tauler fa servir l'espai lliure de debò.** Abans es reservava massa espai per a la resta de la pantalla. En un mòbil petit (360×640), el tauler de 8×8 passa de 260 a 296 px, i tota la pantalla hi cap sense desplaçar-se.
+2. **Taulers grans:**
+   - Hi ha menys separació entre caselles: 3 px al 8×8 i 4 px al 7×7.
+   - Quan hi ha números de tres xifres, la lletra és una mica més petita. Així «800 52 500» ja no es toquen.
+3. **El tauler va al mig de l'espai lliure** i les pistes queden a baix. Abans, en mòbils alts quedava un forat d'uns 150 px sota el tauler.
+4. **Les pistes ocupen tota l'amplada.** Fan dues columnes o tres, segons si hi ha «Torna a començar».
+5. **Normal ja no diu «Et diem quantes sèries hi ha.»:** el comptador «0/10 sèries» ja ho diu. A Expert segueix sortint l'avís, perquè explica que no et diem res.
+
+**Altres pantalles**
+
+6. **Missions:**
+   - El text va alineat a l'esquerra.
+   - El regal diu «🎁 0 · pistes de regal».
+7. **La teva fitxa** mostra els 8 colors. Els que encara no tens surten apagats, amb un cadenat i el número del món on s'obren.
+8. **Ajustos:**
+   - Ja no hi ha els botons grisos «Continuar amb Apple/Google». Només queda la línia que diu que arribaran amb l'app.
+   - Música i Efectes són interruptors.
+9. **Nivells:**
+   - El text diu «Taulers 5×5 · patrons normals», en lloc de «Mida 5×5 · patrons fins al nivell 2 de 4».
+   - Les estrelles que has guanyat són daurades i brillen; les que falten, apagades.
+
 ## 0.15.2 · 13 de desembre de 2026
 
 - **El gran tauler del diumenge és més difícil:** ara és de 8×8, té gairebé només patrons difícils i una estrella de 9 a 12 caselles. L'índex de dificultat passa de 36 a 43, per sobre de qualsevol nivell (que arriben a 39). Es genera en uns 0,3 s com a molt.
