@@ -2,6 +2,15 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.15.6 · 13 de desembre de 2026
+Petició d'en Toni: «Passa-ho a tots els jocs», sobre la seguretat per a l'epilèpsia fotosensible. Veta segueix la norma comuna de la família (Context-projecte/50-seguretat-fotosensibilitat.md).
+
+1. **Sense flaix blanc:** a les sèries de grau màxim, la pantalla ja no es posa gairebé blanca i després taronja de cop. Ara té una resplendor càlida molt suau que puja i baixa en mig segon, i mai n'hi ha dues en menys d'un terç de segon.
+2. **Tremolor del tauler més suau:** com a màxim 4 px (abans 13 px) i a menys de 3 vegades per segon (abans unes 30). Amb «reduir moviment» no tremola.
+3. **El clip sempre és suau:** qui el mira no pot triar. El tauler del vídeo es balanceja com a molt 2 px i a 2,5 vegades per segon (abans fins a 12 px i 9,5 vegades per segon).
+4. **Ajustos › Seguretat:** hi ha l'interruptor «Redueix flaixos i sacsejades», que fa el mateix que l'opció de reduir moviment del sistema: sense espurnes, flaixos ni tremolors, i animacions mínimes. A sota hi ha un avís curt de fotosensibilitat, en català, castellà i anglès.
+- Arreglat: amb reduir moviment, l'avís «Cromo nou!» de la 0.15.5 no es veia. Ara surt fix i desapareix sol.
+
 ## 0.15.5 · 13 de desembre de 2026
 Petició d'en Toni: «les de veta endavant». Hem fet els 8 retocs de la quarta revisió de disseny.
 

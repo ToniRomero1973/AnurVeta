@@ -465,8 +465,7 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
 .ncr div{display:grid;min-width:0}.ncr small{font:800 10.5px/1.2 "Schibsted Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 70%,#fff)}
 .ncr b{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes ncrIn{0%{opacity:0;transform:translate(-50%,-14px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
-@keyframes ncrFade{0%,100%{opacity:0}8%,88%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.ncr{animation:ncrFade 2.6s linear both}}
+@media (prefers-reduced-motion:reduce){.ncr{animation:none!important;opacity:1}}
 .enw{display:grid;gap:6px;width:100%}.enw>small{text-align:center;color:#9AA0AB}
 .enw .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .enw .ec{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,transparent);font-weight:800;font-size:14px}
@@ -523,6 +522,18 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
 .sw[aria-checked=true] i{background:#3FBF7F}.sw[aria-checked=true] i::after{transform:translateX(18px)}
 /* 9. estrelles dels nivells: les guanyades, daurades; les que falten, apagades */
 .lv button small{font-size:11px;letter-spacing:0;color:rgba(255,255,255,.3)}.lv button small i{font-style:normal;color:#FFE08A;text-shadow:0 0 6px rgba(255,200,60,.6)}
+/* 0.15.6: «Redueix flaixos i sacsejades» fa el mateix que l'opció del sistema */
+body.calm .albd .q span,body.calm .cro .nw{animation:none}
+body.calm .hdo::before,body.calm .tnext.ready{animation:none}
+body.calm .tf,body.calm .tg span{transition:none}
+body.calm .tchip,body.calm .tbadge,body.calm .tg span.f{animation:none}
+body.calm .rev .rc{animation:none;transform:rotateY(180deg)}
+body.calm *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+body.calm .giant div{animation:none;opacity:1}
+body.calm .hbg span{animation:none}
+body.calm .giant .g14,body.calm .giant .g14 .gp,body.calm .recb{animation:none}
+body.calm .lgchip{transition:none}
+body.calm .ncr{animation:none!important;opacity:1}
 </style>
 </head>
 <body>
@@ -578,6 +589,7 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
   <div class="grp"><small class="k" data-t="acc">El teu compte</small><p class="lab" data-t="accLocal"></p><small data-t="accSoon"></small></div>
   <div class="grp"><small class="k" data-t="skinL">Aparença del tauler</small><div class="skins" id="skins"></div><button class="btn2" id="bFrame" hidden></button><small data-t="skinH"></small></div>
   <div class="grp"><small class="k" data-t="styleL">Música</small><div class="seg" id="segStyle"><button data-v="pop">Pop</button><button data-v="rock">Rock</button><button data-v="jazz">Jazz</button></div><button class="sw" id="bMusic" role="switch"><span data-t="swMus"></span><i aria-hidden="true"></i></button><button class="sw" id="bSound" role="switch"><span data-t="swSfx"></span><i aria-hidden="true"></i></button></div>
+  <div class="grp"><small class="k" data-t="calmL">Seguretat</small><button class="sw" id="bCalm" role="switch"><span data-t="swCalm"></span><i aria-hidden="true"></i></button><small data-t="calmP"></small></div>
   <div class="grp" id="gInst" hidden><small class="k" data-t="instL">L’app</small><button class="btn2" id="bInst" data-t="instB">Instal·la Anur Veta</button><p class="lab" id="instH"></p></div>
   <button class="btn2" id="bNew" data-t="newT">Què hi ha de nou</button>
   <button class="btn2" id="bFb2" data-t="fbT">Què t’ha semblat?</button>
@@ -1058,7 +1070,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.15.5';
+const VERSION='0.15.6';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -1802,10 +1814,10 @@ function burst14(x,y,n,v,k=1,cols=FIRE){for(let i=0;i<n;i++){const a=rnd(0,6.283
 function dust(x,y,n,sp=30){for(let i=0;i<n;i++)fxAdd({x:x+rnd(-sp,sp)/2,y:y+rnd(-sp,sp)/4,vx:rnd(-20,20),vy:rnd(-40,-10),g:-10,life:rnd(1,2),age:0,size:rnd(3,8),c:'#8F877B',add:0,a:.5})}
 function shards(x,y,n,k=1,c='#B9B2A6'){for(let i=0;i<n;i++){const a=-Math.PI/2+rnd(-1.5,1.5),s=260*rnd(.4,1.4)*k;fxAdd({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:900,life:rnd(.9,1.5),age:0,size:2.5+rnd(0,3.5)*k,c,add:0,sq:1})}}
 function ring(x,y,r0,v){FX.rings.push({x,y,r0,v,age:0,life:.55});fxRun()}
-function flash14(){FX.flash={age:0,life:.26};fxRun()}
+function flash14(){const now=performance.now();if(FX.flash||now-(FX.lastFl||0)<333)return;FX.lastFl=now;FX.flash={age:0,life:.5};fxRun()}
 function fxRun(){if(FX.raf)return;FX.last=performance.now();FX.raf=requestAnimationFrame(fxTick)}
 function fxTick(now){const dt=Math.min(.05,(now-FX.last)/1000);FX.last=now;const c=FX.cx,d=FX.dpr;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,innerWidth,innerHeight);
-  if(FX.flash){const f=FX.flash;f.age+=dt;const k=f.age/f.life;if(k>=1)FX.flash=null;else{c.globalCompositeOperation='source-over';c.fillStyle=k<.23?`rgba(255,246,228,${.9*(1-k)})`:`rgba(255,150,80,${.55*(1-k)})`;c.fillRect(0,0,innerWidth,innerHeight)}}
+  if(FX.flash){const f=FX.flash;f.age+=dt;const k=f.age/f.life;if(k>=1)FX.flash=null;else{c.globalCompositeOperation='source-over';c.fillStyle=`rgba(255,190,120,${(.08*Math.sin(k*Math.PI)).toFixed(3)})`;c.fillRect(0,0,innerWidth,innerHeight)}}
   FX.ps=FX.ps.filter(p=>{p.age+=dt;if(p.age>=p.life)return false;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=1-p.age/p.life,r=p.size*(.5+.5*k);
     c.globalCompositeOperation=p.add?'lighter':'source-over';c.globalAlpha=k*(p.a||1);c.fillStyle=p.c;
     if(p.sq){c.fillRect(p.x-r,p.y-r,r*2,r*2)}else{c.beginPath();c.arc(p.x,p.y,r,0,6.283);c.fill()}return true});
@@ -1814,8 +1826,8 @@ function fxTick(now){const dt=Math.min(.05,(now-FX.last)/1000);FX.last=now;const
   c.globalAlpha=1;
   if(FX.ps.length||FX.rings.length||FX.flash)FX.raf=requestAnimationFrame(fxTick);else{FX.raf=0;c.clearRect(0,0,innerWidth,innerHeight)}}
 let shk14=0;
-function shake14(g){const A=[0,0,2,4,13][g],D=[1,1,160,240,750][g];if(!A)return;const w=$('wrap'),t0=performance.now();cancelAnimationFrame(shk14);
-  const st=now=>{const dd=now-t0,t=dd/D;if(t>=1){w.style.transform='';return}const k=g===4?Math.exp(-dd/210):1-t;w.style.transform=`translate(${(Math.sin(dd*.21)*A*k).toFixed(2)}px,${(Math.cos(dd*.27)*A*.7*k).toFixed(2)}px)`;shk14=requestAnimationFrame(st)};shk14=requestAnimationFrame(st)}
+function shake14(g){if(RM())return;const A=[0,0,1.5,2.5,4][g],D=[1,1,160,240,700][g];if(!A)return;const w=$('wrap'),t0=performance.now();cancelAnimationFrame(shk14);
+  const st=now=>{const dd=now-t0,t=dd/D;if(t>=1){w.style.transform='';return}const k=g===4?Math.exp(-dd/210):1-t;w.style.transform=`translate(${(Math.sin(dd*.0175)*A*k).toFixed(2)}px,${(Math.sin(dd*.0126)*A*.5*k).toFixed(2)}px)`;shk14=requestAnimationFrame(st)};shk14=requestAnimationFrame(st)}
 function boom14(cells,g,col){buzz([[10],[15],[25],[40],[40,80,40]][g]);if(RM())return;fxInit();
   let x=0,y=0;cells.forEach(c=>{const r=cellsEl[c].getBoundingClientRect();x+=r.left+r.width/2;y+=r.top+r.height/2});x/=cells.length;y/=cells.length;
   const w=Math.min(innerWidth,375),mine=[col,'#ffffff',color14(col)];
@@ -1952,7 +1964,7 @@ function makeClip(){if(!G||!clipOK()){toast(t('clipNo'),'bad');return}
   const loc={ca:'ca-ES',es:'es-ES',en:'en-GB'}[S.lang],date=new Date().toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'});
   const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)};
   let word=null;
-  function frame(tm){c.setTransform(1,0,0,1,0,0);const sx=shake>0?Math.sin(tm*60)*shake:0,sy=shake>0?Math.cos(tm*53)*shake*.7:0;shake*=.9;
+  function frame(tm){c.setTransform(1,0,0,1,0,0);const sx=shake>0?Math.sin(tm*15.7)*shake:0,sy=0;shake*=.94;
     c.fillStyle='#0F1218';c.fillRect(0,0,W,H);
     const pulse=.32+.08*Math.sin(tm*6);const gr=c.createRadialGradient(W/2,-80,40,W/2,-80,900);gr.addColorStop(0,wc);gr.addColorStop(1,'rgba(15,18,24,0)');c.globalAlpha=pulse;c.fillStyle=gr;c.fillRect(0,0,W,H);c.globalAlpha=1;
     // blocs que suren al fons
@@ -1985,7 +1997,7 @@ function makeClip(){if(!G||!clipOK()){toast(t('clipNo'),'bad');return}
   // els esdeveniments del clip
   const ev=[];let acc=0;
   top.forEach((o,j)=>{const t1=T0+j*STEP,col=colFor(o.o);o.cells.forEach((ci,k)=>ev.push([t1+k*.05,()=>{lit.set(ci,{c:col,t:t1+k*.05});note(k+2,0,.2,.12)}]));
-    const gr=Math.min(4,Math.floor(o.pts/sumTop*top.length*1.6));ev.push([t1+.1,()=>{word={w:words[Math.min(4,j>=top.length-1?Math.max(gr,3):gr)],c:['#3FD6B0','#3FD6B0','#FFC94A','#FF8A3D','#FF5D8F'][gr],t:t1+.1};shake=gr*3}]);
+    const gr=Math.min(4,Math.floor(o.pts/sumTop*top.length*1.6));ev.push([t1+.1,()=>{word={w:words[Math.min(4,j>=top.length-1?Math.max(gr,3):gr)],c:['#3FD6B0','#3FD6B0','#FFC94A','#FF8A3D','#FF5D8F'][gr],t:t1+.1};shake=Math.min(2,gr*.6)}]);
     o.cells.forEach((ci,k)=>{const [x,y]=cellXY(ci);coins.push({x:x+cs/2,y:y+cs/2,t:t1+.25+k*.04})});
     o.cells.forEach((ci,k)=>ev.push([t1+.8+k*.04,()=>{acc+=o.pts/o.cells.length;shown=Math.min(total,acc);note(8+k,0,.15,.08,'sine')}]))});
   ev.push([TEND,()=>{b.grid.forEach((v,i)=>{if(!lit.has(i)){const pi=pieceOf(i),pc=g0.pieces[pi];if(pc&&pc.found)lit.set(i,{c:colFor(pc.orig),t:TEND})}})}]);
@@ -2045,6 +2057,10 @@ function closeNew(){closeM('mNew');S.seenNew=NEWV;save()}
 $('newGo').onclick=closeNew;$('mNew').addEventListener('click',e=>{if(e.target===$('mNew'))closeNew()});
 $('bNew').onclick=()=>{closeM('mSet');openNew()};
 
+/* ---------- 0.15.6: textos (fotosensibilitat) ---------- */
+Object.assign(T.ca,{calmL:'Seguretat',swCalm:'Redueix flaixos i sacsejades',calmP:'Avís de fotosensibilitat: el joc té llums i moviments que, molt rarament, poden afectar persones amb epilèpsia fotosensible. Activa aquesta opció per suavitzar-los; si notes mareig o molèsties, deixa de jugar.'});
+Object.assign(T.es,{calmL:'Seguridad',swCalm:'Reduce destellos y sacudidas',calmP:'Aviso de fotosensibilidad: el juego tiene luces y movimientos que, muy raramente, pueden afectar a personas con epilepsia fotosensible. Activa esta opción para suavizarlos; si notas mareo o molestias, deja de jugar.'});
+Object.assign(T.en,{calmL:'Safety',swCalm:'Reduce flashes and shaking',calmP:'Photosensitivity warning: the game has lights and motion that, very rarely, may affect people with photosensitive epilepsy. Turn this on to soften them; if you feel dizzy or unwell, stop playing.'});
 /* ---------- 0.15.5: textos ---------- */
 Object.assign(T.ca,{repS:'Repta',clipS:'🎬 Clip',ncOne:'Cromo nou',ncPl:'Cromos nous'});
 Object.assign(T.es,{repS:'Reta',clipS:'🎬 Clip',ncOne:'Cromo nuevo',ncPl:'Cromos nuevos'});
@@ -2067,7 +2083,7 @@ function home(){
   $('segLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.lang===b.dataset.v));
   document.body.classList.remove('ing');
   $('modeHelp').textContent=t({easy:'helpEasy',normal:'helpNormal',expert:'helpExpert'}[S.mode]);
-  $('bSound').setAttribute('aria-checked',!!S.sound);$('bMusic').setAttribute('aria-checked',!!S.music);$('segStyle').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.style===b.dataset.v));
+  $('bSound').setAttribute('aria-checked',!!S.sound);$('bCalm').setAttribute('aria-checked',!!S.calm);$('bMusic').setAttribute('aria-checked',!!S.music);$('segStyle').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.style===b.dataset.v));
   const d=today(),dn=dayNum(d),done=S.daily[d],now=new Date(),loc={ca:'ca-ES',es:'es-ES',en:'en-GB'}[S.lang];
   $('calM').textContent=now.toLocaleDateString(loc,{month:'short'}).replace('.','').slice(0,3);$('calD').textContent=now.getDate();
   $('bDaily').classList.toggle('done',!!done);
@@ -2096,14 +2112,15 @@ function mini(){
   const sp=[...el.children];let k=0;clearInterval(miniT);
   const stepM=()=>{if(k>=b.series.length){sp.forEach(x=>{x.className='';x.style.background=''});k=0;return}
     const se=b.series[k];se.cells.forEach(c=>{sp[c].className='v';sp[c].style.background=se.star?'linear-gradient(135deg,#f0c14b,#c98a1c)':COLS[k%COLS.length]});k++};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){stepM();return}
+  if(RM()){stepM();return}
   stepM();miniT=setInterval(()=>{if($('home').classList.contains('on')&&!document.hidden)stepM()},1300);
 }
 /* com es juga: pantalles guiades i interactives, com a Blocks. Cada pas primer es juga sol («Mira com es fa…»)
    i després et toca a tu («Ara tu: …»). Si el fas bé, «Molt bé!» i el botó Següent batega. Si no toques res en 6 s,
    un dit fantasma t'ensenya el camí sense marcar res. Tocar el tauler mentre es juga sol el para i et dona el torn. */
 let tutI=0,tutTok=0,tutTm=0,tutIv=0,tutClk=0,demoTok=0;const tutOk=new Set();
-const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=()=>!!S.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.toggle('calm',!!S.calm);
 const TC=['#19C3A6','#4C86FF','#EC5FA8','#E3A72F','#3FB6E0','#7A6FE0'];
 function tGrid(st,cols,nums){const g=document.createElement('div');g.className='tg';g.style.gridTemplateColumns=`repeat(${cols},var(--tgs,44px))`;
   g.innerHTML=nums.map(v=>`<span>${v}</span>`).join('')+`<b class="hnum">${tutI+1}</b><i class="tf"></i>`;st.appendChild(g);return {g,cols,c:[...g.querySelectorAll('span')],f:g.querySelector('.tf'),idle:0}}
@@ -2244,6 +2261,7 @@ $('segLang').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.la
 $('bSound').onclick=()=>{S.sound=!S.sound;save();home()};
 $('segStyle').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.style=b.dataset.v;S.styleSet=true;S.music=true;save();ac();home()};
 $('bMusic').onclick=()=>{S.music=!S.music;save();if(S.music)ac();home()};
+$('bCalm').onclick=()=>{S.calm=!S.calm;save();document.body.classList.toggle('calm',S.calm);home()};
 $('bHow').onclick=()=>$('bHow2').onclick();$('bEmb').onclick=()=>$('bAlbum').onclick();$('bSet').onclick=()=>openM('mSet');$('bHow2').onclick=()=>openTut(0);
 let wv=1;
 $('bLevels').onclick=()=>{wv=E.levelParams(S.level).world;levels();openM('mLevels')};
