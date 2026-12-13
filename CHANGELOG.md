@@ -2,6 +2,25 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.15.5 · 13 de desembre de 2026
+Petició d'en Toni: «les de veta endavant». Hem fet els 8 retocs de la quarta revisió de disseny.
+
+**Mentre jugues**
+1. **Pista «Tipus»:** el missatge «Toca una casella i et dic de quina sèrie és» ja no desapareix al cap de 3 segons. Es queda fins que toques una casella o tornes a tocar «Tipus». Mentrestant, el tauler té una vora daurada fixa, sense parpelleig.
+2. **Cromo nou sense aturar la partida:** abans, una carta gran tapava el tauler i parava el rellotge. Ara surt un avís petit sota el tauler («Cromo nou! De 6 en 6») que desapareix sol. A la targeta final hi ha la fila «Cromos nous» amb tots els que has guanyat.
+3. **Tocar una sèrie que ja has trobat** en mostra el nom un moment («Dobles») i en marca les caselles.
+
+**Targeta final**
+4. **Menys botons apilats:** el botó gran del nivell següent queda sol. A sota, en una fila, «Repta PLUS» i «Clip», i en una altra, «Torna-hi» i «Menú».
+5. **«Repta PLUS»** té el mateix estil que els altres botons. Només l'etiqueta PLUS és daurada.
+
+**Àlbum**
+6. **Els cromos que encara no tens són petits**, de quatre en quatre, i van sota els que ja tens. Es veu de cop quants en falten i cal desplaçar-se menys.
+
+**Altres pantalles**
+7. **Mòbil apaïsat:** el tauler va a l'esquerra i la resta (punts, vides, pistes) a la dreta. Ara tot hi cap sense desplaçar-se (780×360: tauler de 334 px).
+8. **Tauleta:** el tauler creix fins a 600 px (abans 480), i els números es fan més grans.
+
 ## 0.15.4 · 13 de desembre de 2026
 Petició d'en Toni: «Copia el format de lligues de blocks (el podium) per tots els jocs de la familia». Les lligues de Veta tenen el mateix format que les de Blocks.
 

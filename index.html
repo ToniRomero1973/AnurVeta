@@ -455,6 +455,43 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
   .tutc{--tgs:36px;gap:8px;padding:12px 14px 14px}.tstage{height:214px;gap:8px}.ttxt h2{font-size:22px}
   .newi{padding:8px 10px}.newi .nv{height:40px}
 }
+/* ---------- 0.15.5: quarta revisió ---------- */
+/* 1. pista «Tipus»: el tauler brilla mentre esperes que toquis una casella (sense parpelleig) */
+.wrap.hm .board{box-shadow:0 0 0 3px #F2B92C,0 0 28px -2px rgba(242,185,44,.6)}
+/* 2. cromo nou: un avís sota el tauler que no atura la partida, i la fila de cromos nous a la targeta final */
+.ncr{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:16px;background:#151A23;color:#F2EEE8;box-shadow:inset 0 0 0 2px var(--tc),0 10px 30px -8px var(--tc);pointer-events:none;transform:translateX(-50%);animation:ncrIn 2.6s ease both;max-width:calc(100vw - 24px)}
+.ncr .q,.enw .q{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:34px;height:34px;flex:none}
+.ncr .q span,.enw .q span{display:grid;place-items:center;border-radius:4px;background:var(--tc);color:#fff;font:900 9px/1 var(--num)}
+.ncr div{display:grid;min-width:0}.ncr small{font:800 10.5px/1.2 "Schibsted Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 70%,#fff)}
+.ncr b{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ncrIn{0%{opacity:0;transform:translate(-50%,-14px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+@keyframes ncrFade{0%,100%{opacity:0}8%,88%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ncr{animation:ncrFade 2.6s linear both}}
+.enw{display:grid;gap:6px;width:100%}.enw>small{text-align:center;color:#9AA0AB}
+.enw .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.enw .ec{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,transparent);font-weight:800;font-size:14px}
+.enw .q{width:28px;height:28px}.enw .q span{font-size:8px}
+/* 3 i 4. targeta final: Repta i Clip en una fila; Repta amb l'estil dels altres botons i només l'etiqueta PLUS daurada */
+.endc .ex2{width:100%}.endc .ex2:not(:has(>:not([hidden]))){display:none}
+.endc .repb,.endc .clipb{width:100%;background:rgba(255,255,255,.08);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35);color:#F2EEE8;white-space:nowrap}
+/* 7. àlbum: els cromos que encara no tens, petits i de quatre en quatre */
+.albg.lkg{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+.albg.lkg .cro{padding:7px 5px;gap:0;border-radius:12px}.albg.lkg .cro .q{max-width:40px;gap:2px}.albg.lkg .cro .q span{border-radius:4px}
+.albg.lkg .cro b{display:none}
+/* 8. tocar una sèrie trobada en recorda el nom */
+.board .c.peek{outline:2px solid #fff;outline-offset:-2px}
+/* 5. mòbil apaïsat: el tauler a l'esquerra i la resta a la dreta */
+@media (orientation:landscape) and (max-height:540px){
+  body.ing .app{max-width:none}
+  #game.on{display:grid;grid-template-columns:auto minmax(250px,1fr);grid-template-rows:repeat(7,min-content) 1fr;column-gap:18px;row-gap:8px;align-content:start}
+  #game>.wrap{grid-column:1;grid-row:1/-1;margin:0!important;align-self:center}
+  #game>:not(.wrap){grid-column:2}
+  #game .toast{margin:0!important}
+}
+/* 6. tauleta: el tauler creix fins a uns 600 px */
+@media (min-width:700px) and (min-height:860px){
+  body.ing .app{max-width:660px}
+}
 /* ---------- 0.15.4: podi de lligues com a Blocks ---------- */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;padding:6px 2px 0}
 .pod{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
@@ -529,7 +566,7 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
 
 </div>
 
-<div class="modal" id="mEnd"><div class="card endc" id="endCard"><div class="k ek" id="endK"></div><p class="er rep" id="endRep" hidden></p><h2 id="endT"></h2><div class="st" id="endSt"></div><div class="sc num" id="endSc">0</div><small class="k scl" data-t="pts">punts</small><div class="tiles" id="endTiles"></div><p class="er" id="endMeta"></p><div class="pz14" id="endPz" hidden><span class="pzi" aria-hidden="true">🏆</span><b id="endPzT"></b><button class="btn2" id="endPzB"></button></div><pre class="share" id="share" hidden></pre><button class="play1" id="endMain"></button><button class="play1" id="endCopy" hidden data-t="copy">Copia el resultat</button><button class="btn2 repb" id="endRepB" hidden></button><button class="btn2 clipb" id="endClip" hidden></button><div class="sec"><button class="btn2" id="endAgain" data-t="again2">Torna-hi</button><button class="btn2" id="endHome" data-t="menu">Menú</button></div></div></div>
+<div class="modal" id="mEnd"><div class="card endc" id="endCard"><div class="k ek" id="endK"></div><p class="er rep" id="endRep" hidden></p><h2 id="endT"></h2><div class="st" id="endSt"></div><div class="sc num" id="endSc">0</div><small class="k scl" data-t="pts">punts</small><div class="tiles" id="endTiles"></div><p class="er" id="endMeta"></p><div class="enw" id="endNew" hidden></div><div class="pz14" id="endPz" hidden><span class="pzi" aria-hidden="true">🏆</span><b id="endPzT"></b><button class="btn2" id="endPzB"></button></div><pre class="share" id="share" hidden></pre><button class="play1" id="endMain"></button><button class="play1" id="endCopy" hidden data-t="copy">Copia el resultat</button><div class="sec ex2"><button class="btn2 repb" id="endRepB" hidden></button><button class="btn2 clipb" id="endClip" hidden></button></div><div class="sec"><button class="btn2" id="endAgain" data-t="again2">Torna-hi</button><button class="btn2" id="endHome" data-t="menu">Menú</button></div></div></div>
 <div class="modal" id="mLevels"><div class="card"><div class="wh" id="wHead"><button class="ib" id="wPrev" aria-label="‹">‹</button><div><small class="k" id="wK"></small><b id="wT"></b></div><button class="ib" id="wNext" aria-label="›">›</button></div><div class="lv" id="lvGrid"></div><p class="lab" id="wInfo"></p><p class="lab" data-t="protoAll"></p><button class="btn2" data-close data-t="close">Tanca</button></div></div>
 <div class="modal" id="mAlbum"><div class="card albc" role="dialog" aria-modal="true" aria-labelledby="albT"><div class="albtop"><h2 id="albT" data-t="album">Àlbum</h2><div class="row"><b class="big" id="albCountN"></b><span class="pb"><u id="albBar"></u></span></div><p id="albCount"></p></div><div class="albsc" id="albSc"><div id="albGrid"></div></div><div class="albft"><button class="btn2" id="albBack" hidden>‹ <span data-t="album">Àlbum</span></button><button class="btn2" data-close data-t="close">Tanca</button></div></div></div>
 <div class="modal" id="mHow"><div class="card tutc" role="dialog" aria-modal="true" aria-labelledby="tutT"><div class="tuth"><div class="tdots" id="tDots"></div><button class="tskip" id="tSkip" data-t="tSkip">Salta</button></div><div class="tstage" id="tStage"></div><p class="hdo" id="tDo" aria-live="polite"></p><div class="ttxt"><h2 id="tutT"></h2><p id="tutP"></p></div><ol class="rules" id="rules" hidden></ol><div class="tnav"><button class="ib" id="tPrev" aria-label="‹">‹</button><button class="tnext" id="tNext"></button></div><button class="tall" id="tAll" data-t="tAll">Totes les regles</button></div></div>
@@ -1021,7 +1058,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.15.4';
+const VERSION='0.15.5';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -1285,11 +1322,13 @@ function fit(){
   if(scr.offsetParent){const cs0=getComputedStyle(app),gap=parseFloat(getComputedStyle(scr).rowGap)||12;let used=parseFloat(cs0.paddingTop)+parseFloat(cs0.paddingBottom),n=0;
     for(const el of scr.children){if(el===w)continue;const hh=el.offsetHeight;if(hh>0){used+=hh;n++}}
     hAv=window.innerHeight-used-gap*n}
-  const avail=Math.min(scr.clientWidth,hAv,480);
+  const land=matchMedia('(orientation:landscape) and (max-height:540px)').matches,big=innerWidth>=700&&innerHeight>=860;
+  if(land){const cs0=getComputedStyle(app);hAv=innerHeight-parseFloat(cs0.paddingTop)-parseFloat(cs0.paddingBottom)}
+  const avail=land?Math.min(hAv,scr.clientWidth-268):Math.min(scr.clientWidth,hAv,big?600:480);
   const bw=Math.max(240,avail);w.style.width=bw+'px';
   const gp=b.W>=8?3:b.W>=7?4:5;boardEl.style.gap=gp+'px';
   const cs=(bw-14-gp*(b.W-1))/b.W,dg=Math.max(...b.grid.map(v=>String(v).length));
-  boardEl.style.setProperty('--fs',Math.max(12,Math.min(cs*(dg>=3?.34:.42),30))+'px');
+  boardEl.style.setProperty('--fs',Math.max(12,Math.min(cs*(dg>=3?.34:.42),big?38:30))+'px');
   drawLines();
 }
 const ro=new ResizeObserver(fit);ro.observe(document.body);
@@ -1335,13 +1374,13 @@ function refresh(){
     info.innerHTML=idx.map(i=>{const s=b.series[i];return `<span class="tag${s.star?' star':''}${origDone(i)?' done':''}">${s.star?'★ ':''}${esc(famName(s.fam,s.cells.map(c=>b.grid[c])))}</span>`}).join('');
   }else info.innerHTML=G.mode==='normal'?'':`<span class="count">${esc(t('helpExpert'))}</span>`;
   info.hidden=!info.innerHTML;
-  $('hType').setAttribute('aria-pressed',G.hintMode?'true':'false');
+  $('hType').setAttribute('aria-pressed',G.hintMode?'true':'false');$('wrap').classList.toggle('hm',!!G.hintMode&&!G.over);
   a11y14();
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const starsNow=()=>Math.max(1,3-G.hints);
 let toastT=0;
-function toast(msg,cls=''){const el=$('toast');el.textContent=msg;el.className='toast '+cls;clearTimeout(toastT);if(msg)toastT=setTimeout(()=>{el.textContent='';el.className='toast'},2800)}
+function toast(msg,cls=''){const el=$('toast');el.textContent=msg;el.className='toast '+cls;clearTimeout(toastT);if(msg&&!/\bstay\b/.test(cls))toastT=setTimeout(()=>{el.textContent='';el.className='toast'},2800)}
 
 /* arrossegar: d'una casella a qualsevol veïna, també en diagonal, canviant de direcció quan vulguis */
 function cellAt(e,loose){
@@ -1363,7 +1402,7 @@ boardEl.addEventListener('pointerdown',e=>{
   if(!G||G.over)return;const i=cellAt(e,true);if(i<0)return;
   ac();
   if(G.hintMode){useTypeHint(i);return}
-  if(isFound(i))return;
+  if(isFound(i)){peek(i);return}
   drag=[i];try{boardEl.setPointerCapture(e.pointerId)}catch(_){}
   note(0,0,.12,.1);refresh();e.preventDefault();
 });
@@ -1427,9 +1466,14 @@ function take(pi,cells,part){
   const pill=$('combo');if(G.combo>=2){pill.classList.remove('up');void pill.offsetWidth;pill.classList.add('up')}
   countUp();
   toast(part?(autoCells.length?t('partAuto'):t('partLeft')):fresh?t('newAlb',{f:famName(s.fam,vals)}):t('hit'),'good');
-  if(fresh)setTimeout(()=>reveal(s,vals),lit.length*70+450);
-  if(G.pieces.every(p=>p.found)){G.over=true;if(fresh)G.afterRev=finish;else setTimeout(finish,1500)}
+  if(fresh){(G.newCards=G.newCards||[]).push([s,vals]);setTimeout(()=>reveal(s,vals),lit.length*70+450)}
+  if(G.pieces.every(p=>p.found)){G.over=true;setTimeout(finish,1500)}
 }
+/* 0.15.5: tocar una sèrie ja trobada en recorda el nom un moment */
+let peekT=0;
+function peek(i){const o=G.pieces[pieceOf(i)].orig,s=G.board.series[o];clearTimeout(peekT);cellsEl.forEach(c=>c.classList.remove('peek'));
+  s.cells.forEach(c=>cellsEl[c].classList.add('peek'));toast(famName(s.fam,s.cells.map(c=>G.board.grid[c]))+(s.star?' · '+t('starS'):''),'good');
+  peekT=setTimeout(()=>cellsEl.forEach(c=>c.classList.remove('peek')),1200)}
 /* rapidesa: ×3 si trobes la sèrie en menys de 8 s des de l'anterior (o des de l'inici), baixa fins a ×1 als 45 s */
 const speed=sec=>Math.max(1,Math.min(3,3-2*(sec-8)/37));
 const dec1=x=>(Math.round(x*10)/10).toLocaleString(S.lang==='en'?'en-GB':'es-ES');
@@ -1463,8 +1507,8 @@ function endCard(o){
   const sh=$('share'),cp=$('endCopy');sh.hidden=!o.share;cp.hidden=!o.share;cp.textContent=t('copy');if(o.share)sh.textContent=o.share;
   $('endAgain').hidden=!o.again;$('endHome').textContent=t('menu');
   const rp=$('endRep');rp.hidden=!G.ch;if(G.ch){const r=chResult();rp.textContent=r.msg;rp.classList.toggle('lose',r.w<0)}
-  const rb=$('endRepB');rb.hidden=!!G.ch||(G.failed&&G.kind!=='inf')||!G.score;rb.innerHTML='⚔ '+esc(t('rep'))+'<span class="plus">PLUS</span>';
-  end14();openM('mEnd');musicDuck(true);
+  const rb=$('endRepB');rb.hidden=!!G.ch||(G.failed&&G.kind!=='inf')||!G.score;rb.innerHTML='⚔ '+esc(t('repS'))+'<span class="plus">PLUS</span>';rb.setAttribute('aria-label',t('rep')+' (PLUS)');
+  end14();endNew();openM('mEnd');musicDuck(true);
 }
 let giantT=0;
 function giant(l,n,c,gr){const g=$('giant');clearTimeout(giantT);giantT=setTimeout(()=>{g.innerHTML=''},1500);const p=gr==null?'':t('praise')[gr];
@@ -1477,7 +1521,7 @@ let cuRaf=0;
 function countUp(){cancelAnimationFrame(cuRaf);const from=G.shown,to=G.score,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/700);G.shown=from+(to-from)*(1-Math.pow(1-k,3));$('score').textContent=fmt(G.shown);if(k<1)cuRaf=requestAnimationFrame(step);else G.shown=to};cuRaf=requestAnimationFrame(step)}
 
 /* pistes */
-$('hType').onclick=()=>{if(!G||G.over)return;G.hintMode=!G.hintMode;refresh();if(G.hintMode)toast(t('tapType'))};
+$('hType').onclick=()=>{if(!G||G.over)return;G.hintMode=!G.hintMode;refresh();toast(G.hintMode?t('tapType'):'',G.hintMode?'good stay':'')};
 function useTypeHint(i){
   G.hintMode=false;const pc=G.pieces[pieceOf(i)];
   if(pc.found){refresh();toast(t('again'));return}
@@ -1580,15 +1624,15 @@ function nearMsg(win){const b=G.board,left=b.series.filter((x,o)=>!origDone(o)).
 
 /* ---------- 0.9: cromo nou: la primera vegada que trobes un patró, el cromo es gira ---------- */
 let revT=0;
-function reveal(s,vals){if(!G||!$('game').classList.contains('on'))return;if($('rev')){(G.revQ=G.revQ||[]).push([s,vals]);return}G.paused=true;
-  const tc=TIERC[s.tier-1]||'#B563F0',v=vals.slice().sort((a,c)=>a-c).slice(0,4);
-  const el=document.createElement('div');el.className='rev';el.id='rev';el.style.setProperty('--tc',tc);el.setAttribute('role','dialog');el.setAttribute('aria-label',t('revK'));
-  el.innerHTML=`<div class="rk">${esc(t('revK'))}</div><div class="rc"><div class="rb">?</div><div class="rf"><small>${esc(t('albTier',{n:s.tier}))}</small><span class="q">${v.map(x=>`<span${x>99?' class="s"':''}>${x}</span>`).join('')}</span><b>${esc(famName(s.fam,vals))}</b></div></div><div class="rt">${esc(t('revTap'))}</div>`;
-  document.body.appendChild(el);el.onclick=()=>closeRev();
-  // so propi: una escala que puja i una espurna al final
-  [0,2,4,5,7,9].forEach((k,j)=>note(5+k,.15+j*.07,.3,.09,'sine'));note(17,.65,.6,.06,'triangle');buzz([20,40,20]);
-  revT=setTimeout(()=>closeRev(),4200)}
-function closeRev(silent){clearTimeout(revT);const el=$('rev');if(!el)return;el.remove();if(G&&!silent&&G.revQ&&G.revQ.length){const q=G.revQ.shift();setTimeout(()=>reveal(...q),250);return}if(G){G.revQ=[];G.paused=false;if(!silent&&G.afterRev){const f=G.afterRev;G.afterRev=null;setTimeout(f,350)}else if(silent)G.afterRev=null}}
+const ncQ=(s,vals)=>vals.slice().sort((a,c)=>a-c).slice(0,4).map(x=>`<span>${x}</span>`).join('');
+// 0.15.5: ja no atura la partida: un avís petit sobre la línia de missatges, sota el tauler; els cromos nous surten també a la targeta final
+function reveal(s,vals){if(!G||!$('game').classList.contains('on'))return;closeRev();
+  const el=document.createElement('div');el.className='ncr';el.id='rev';el.style.setProperty('--tc',TIERC[s.tier-1]||'#B563F0');el.setAttribute('aria-hidden','true');
+  el.innerHTML=`<span class="q">${ncQ(s,vals)}</span><div><small>${esc(t('revK'))}</small><b>${esc(famName(s.fam,vals))}</b></div>`;
+  document.body.appendChild(el);const tr=$('toast').getBoundingClientRect();if(tr.height)el.style.top=Math.max(8,tr.top+tr.height/2-el.offsetHeight/2)+'px';[0,4,7].forEach((k,j)=>note(12+k,j*.07,.3,.07,'sine'));revT=setTimeout(closeRev,2700)}
+function closeRev(){clearTimeout(revT);const el=$('rev');if(el)el.remove()}
+function endNew(){const box=$('endNew'),L=(G&&G.newCards)||[];box.hidden=!L.length;if(!L.length)return;
+  box.innerHTML=`<small class="k">${esc(t(L.length>1?'ncPl':'ncOne'))}</small><div class="row">${L.map(([s,v])=>`<span class="ec" style="--tc:${TIERC[s.tier-1]}"><span class="q">${ncQ(s,v)}</span>${esc(famName(s.fam,v))}</span>`).join('')}</div>`}
 
 /* ---------- 0.9: Sense fi: taulers seguits amb les mateixes 3 vides ---------- */
 function startInf(){startGame('inf',1,null,{run:Date.now().toString(36),score:0,lives:3,el:0})}
@@ -1814,7 +1858,7 @@ function end14(){const id=G&&G.prize,box=$('endPz');box.hidden=!id;
   if(id){$('endPzT').textContent=t('prizeGot',{p:pzName(id)});const b=$('endPzB');b.textContent=t('prizeUse');b.disabled=false;
     b.onclick=()=>{if(id==='gold'){S.me.frame=true;save();drawMe()}else setSkin(id);b.textContent=t('prizeOn');b.disabled=true};
     setTimeout(()=>{[0,4,7,9].forEach((k,j)=>note(9+k,j*.09,.4,.1,'sine'));if(!RM()){fxInit();const r=box.getBoundingClientRect();burst14(r.left+30,r.top+r.height/2,40,200,1,['#F7D774','#F2B92C','#FFF1DC'])}},1300);G.prize=null}
-  const cb=$('endClip');cb.hidden=!(G&&G.order&&G.order.some(o=>o.cells))||!clipOK();cb.textContent=t('clipB');cb.onclick=makeClip}
+  const cb=$('endClip');cb.hidden=!(G&&G.order&&G.order.some(o=>o.cells))||!clipOK();cb.textContent=t('clipS');cb.setAttribute('aria-label',t('clipB').replace(/^\S+\s/,''));cb.onclick=makeClip}
 
 /* ---- 12. sintonia: el motiu de Veta (re-fa#-la-re) curt i brillant, la icona sonora del joc ---- */
 function jingle14(){if(!sfxOn())return;const g=AU.g,t0=AC.currentTime+.03;
@@ -2001,6 +2045,10 @@ function closeNew(){closeM('mNew');S.seenNew=NEWV;save()}
 $('newGo').onclick=closeNew;$('mNew').addEventListener('click',e=>{if(e.target===$('mNew'))closeNew()});
 $('bNew').onclick=()=>{closeM('mSet');openNew()};
 
+/* ---------- 0.15.5: textos ---------- */
+Object.assign(T.ca,{repS:'Repta',clipS:'🎬 Clip',ncOne:'Cromo nou',ncPl:'Cromos nous'});
+Object.assign(T.es,{repS:'Reta',clipS:'🎬 Clip',ncOne:'Cromo nuevo',ncPl:'Cromos nuevos'});
+Object.assign(T.en,{repS:'Challenge',clipS:'🎬 Clip',ncOne:'New card',ncPl:'New cards'});
 /* ---------- 0.15.3: textos ---------- */
 Object.assign(T.ca,{giftsL:['pista de regal','pistes de regal'],colLk:'S’obre al món {w}',swMus:'Música',swSfx:'Efectes',wInfo2:'Taulers {s}×{s} · patrons {t}',tierN:['fàcils','normals','difícils','molt difícils']});
 Object.assign(T.es,{giftsL:['pista de regalo','pistas de regalo'],colLk:'Se abre en el mundo {w}',swMus:'Música',swSfx:'Efectos',wInfo2:'Tableros {s}×{s} · patrones {t}',tierN:['fáciles','normales','difíciles','muy difíciles']});
@@ -2216,7 +2264,8 @@ const albQ=(id,big)=>ALBX[id].map(v=>`<span${!big&&v>99?' class="s"':''}>${v}</s
 function albGrid(){albI=-1;$('albBack').hidden=true;const F=E.FAM;let o='';
   [1,2,3,4].forEach(tr=>{const fs=F.filter(f=>f.tier===tr),h=fs.filter(f=>S.album[f.id]).length;
     o+=`<div class="albsec" style="--tc:${TIERC[tr-1]}"><i></i>${esc(t('albTiers')[tr-1])}<small>${esc(t('albOf',{a:h,b:fs.length}))}</small></div><div class="albg">`;
-    o+=fs.map(f=>{const k=F.indexOf(f),got=S.album[f.id];return `<button class="cro${got?'':' no'}" data-k="${k}" style="--tc:${TIERC[tr-1]}" aria-label="${esc(got?famName(f.id):'?')}"><span class="q">${got?albQ(f.id):'<span></span><span></span><span></span><span></span>'}</span><b>${esc(got?famName(f.id):'?')}</b>${got&&albNew[f.id]?`<span class="nw">${esc(t('albNew'))}</span>`:''}</button>`}).join('')+'</div>'});
+    const card=f=>{const k=F.indexOf(f),got=S.album[f.id];return `<button class="cro${got?'':' no'}" data-k="${k}" style="--tc:${TIERC[tr-1]}" aria-label="${esc(got?famName(f.id):'?')}"><span class="q">${got?albQ(f.id):'<span></span><span></span><span></span><span></span>'}</span><b>${esc(got?famName(f.id):'?')}</b>${got&&albNew[f.id]?`<span class="nw">${esc(t('albNew'))}</span>`:''}</button>`};
+    const g=fs.filter(f=>S.album[f.id]),n=fs.filter(f=>!S.album[f.id]);o+=g.map(card).join('')+'</div>'+(n.length?`<div class="albg lkg">${n.map(card).join('')}</div>`:'')});
   $('albGrid').innerHTML=o;$('albSc').scrollTop=0}
 function albCard(k){const F=E.FAM;albI=(k+F.length)%F.length;const f=F[albI],got=S.album[f.id],tc=TIERC[f.tier-1];$('albBack').hidden=false;
   $('albGrid').innerHTML=`<div class="albd${got?'':' no'}" style="--tc:${tc}"><span class="q">${got?albQ(f.id,1):'<span>?</span><span>?</span><span>?</span><span>?</span>'}</span>
