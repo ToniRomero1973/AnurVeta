@@ -2,6 +2,12 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.14.1 · 13 de desembre de 2026
+Petició d'en Toni: que el clip també es pugui desar a l'artifact.
+- **«Desa el clip» funciona a l'artifact:** el visor de Claude no deixa baixar fitxers. Ara el joc demana permís per desar-lo i el mòbil o l'ordinador et pregunta si el vols desar. A GitHub Pages es desa com abans.
+- A l'artifact no hi ha el botó «Comparteix el clip», perquè el visor no ho permet.
+- Si no es pot desar, el joc ho diu: «Aquí no es pot desar: obre el joc al navegador o a l'ordinador». Si ja hi ha una pregunta oberta, diu «Espera un moment i torna-ho a provar».
+
 ## 0.14.0 · 13 de desembre de 2026
 Petició d'en Toni: «Fes els 15 retocs» de la revisió per unificar Veta amb la resta de la família Anur (Blocks, Sigma, Fibonacci i Mahjong).
 
