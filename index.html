@@ -319,6 +319,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 .repc{gap:8px}.repc .av{margin-top:6px}.repc h2{font-size:26px}
 .endc .er.rep{font-size:17px;font-weight:900;padding:8px 16px;border-radius:99px;background:rgba(25,195,166,.16);box-shadow:inset 0 0 0 1.5px rgba(25,195,166,.6);color:#9AF0DD}
 .endc .er.rep.lose{background:rgba(255,107,90,.14);box-shadow:inset 0 0 0 1.5px rgba(255,107,90,.55);color:#FFB0A5}
+.plus{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:99px;background:linear-gradient(135deg,#f0c14b,#c98a1c);color:#1a1206;font-size:10.5px;font-weight:900;letter-spacing:.06em;vertical-align:2px}
 .endc .repb{width:100%;background:rgba(242,185,44,.14);box-shadow:inset 0 0 0 1.5px rgba(242,185,44,.55);color:#F3D48A}
 .endc .er.near{padding:7px 14px;border-radius:99px;background:rgba(242,185,44,.16);box-shadow:inset 0 0 0 1.5px rgba(242,185,44,.55);color:#F3D48A;font-weight:800}
 .rev{position:fixed;inset:0;z-index:30;display:grid;place-items:center;align-content:center;gap:18px;background:radial-gradient(60% 45% at 50% 45%,color-mix(in srgb,var(--tc) 45%,transparent),transparent 70%),rgba(6,8,12,.82);perspective:900px;animation:rvIn .25s ease-out both}
@@ -823,7 +824,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.10.0';
+const VERSION='0.10.1';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -1119,11 +1120,11 @@ function endCard(o){
   $('endSt').innerHTML=[0,1,2].map(k=>`<span class="${k<o.stars?'':'off'}" style="animation-delay:${.25+k*.28}s">★</span>`).join('');
   $('endTiles').innerHTML=o.tiles.map(([v,l,c])=>`<div style="--tc:${c}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('endMeta').textContent=o.msg;$('endMeta').classList.toggle('near',!!o.near&&!!o.msg);
-  $('endMain').hidden=!o.main;if(o.main)$('endMain').textContent=o.main;
+  $('endMain').hidden=!o.main;if(o.main)$('endMain').innerHTML=esc(o.main)+(G.ch?'<span class="plus">PLUS</span>':'');
   const sh=$('share'),cp=$('endCopy');sh.hidden=!o.share;cp.hidden=!o.share;cp.textContent=t('copy');if(o.share)sh.textContent=o.share;
   $('endAgain').hidden=!o.again;$('endHome').textContent=t('menu');
   const rp=$('endRep');rp.hidden=!G.ch;if(G.ch){const r=chResult();rp.textContent=r.msg;rp.classList.toggle('lose',r.w<0)}
-  const rb=$('endRepB');rb.hidden=!!G.ch;rb.textContent='⚔ '+t('rep');
+  const rb=$('endRepB');rb.hidden=!!G.ch;rb.innerHTML='⚔ '+esc(t('rep'))+'<span class="plus">PLUS</span>';
   openM('mEnd');
 }
 let giantT=0;

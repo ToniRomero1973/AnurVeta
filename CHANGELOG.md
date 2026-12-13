@@ -2,6 +2,9 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.10.1 · 13 de desembre de 2026
+Decisió d'en Toni (D8): reptar és d'ANUR Plus, i acceptar és gratis. «Repta algú» i «Torna-li el repte» porten l'etiqueta PLUS. Com que al prototip no hi ha Plus, funcionen per a tothom per poder-ho provar. D9, D10 i D11, d'acord amb la proposta.
+
 ## 0.10.0 · 13 de desembre de 2026
 Petició d'en Toni: el disseny del compte i dels reptes (`01_Disseny/compte-i-reptes.md`). Aquesta versió és la fase A, sense servidor.
 - **La teva fitxa:** nom (16 lletres com a màxim) i avatar en forma de bloc del tauler, amb la inicial o un número de l'1 al 99, i el color d'un dels mons on has arribat. Es demana el primer cop que reptes algú («Ara no» posa «Jugador»). Es canvia a Ajustos › La teva fitxa.
