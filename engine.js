@@ -364,9 +364,10 @@ var VetaEngine = (function () {
   }
   /* 0.13: el patró estrella de cada mineral (Ametista, Turquesa, Or, Maragda, Rodocrosita, Lapislàtzuli, Jaspi, Fluorita) */
   var WSTAR = ['sq', 'fib', 'pow2', 'tpl', 'prime', 'tri', 'cube', 'pal'];
-  /* 0.13: el gran tauler del diumenge: 7×7, tots els patrons, més esquers */
+  /* 0.13: el gran tauler del diumenge (des de la 0.15.2, 8×8): tots els patrons, més esquers */
   function sundayParams() {
-    return { W: 7, H: 7, tier: 4, minLen: 4, maxLen: 8, starMin: 8, starMax: 12, straight: 0, twist: 0.9, maxStraight: 0.15, camo: 1, diag: true, decoyMin: 3, decoyMax: 6, lowTierShare: 0.3 };
+    // 0.15.2: 8×8 i quasi tot patrons difícils, perquè sigui el tauler més difícil de la setmana (índex 43, els nivells arriben a 39)
+    return { W: 8, H: 8, tier: 4, minLen: 4, maxLen: 9, starMin: 9, starMax: 12, straight: 0, twist: 0.9, maxStraight: 0.15, camo: 1, diag: true, decoyMin: 3, decoyMax: 6, lowTierShare: 0.12, topShare: 0.95 };
   }
   function dailyParams() {
     return { W: 6, H: 6, tier: 4, minLen: 4, maxLen: 7, starMin: 7, starMax: 10, straight: 0, twist: 0.8, maxStraight: 0.2, camo: 1, diag: true, decoyMin: 2, decoyMax: 4, lowTierShare: 0.35 };

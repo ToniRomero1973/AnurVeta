@@ -2,6 +2,11 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.15.2 · 13 de desembre de 2026
+
+- **El gran tauler del diumenge és més difícil:** ara és de 8×8, té gairebé només patrons difícils i una estrella de 9 a 12 caselles. L'índex de dificultat passa de 36 a 43, per sobre de qualsevol nivell (que arriben a 39). Es genera en uns 0,3 s com a molt.
+- **Correcció:** la corba de dificultat de la 0.15.0 només s'havia posat a `engine.js` i no a la còpia del motor que porta `index.html`. Ara `build.js` ha copiat el motor a la pàgina i el joc ja la fa servir.
+
 ## 0.15.1 · 13 de desembre de 2026
 Petició d'en Toni: «segueix revisant el disseny». Hem fet els 9 retocs de la segona revisió.
 
