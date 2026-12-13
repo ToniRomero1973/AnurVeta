@@ -2,6 +2,20 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.8.0 · 13 de desembre de 2026
+Petició d'en Toni: el botó «Com es juga» igual que a Blocks, i el «Com es juga» interactiu.
+- **Botó «Com es juga» de la portada com el de Blocks:** una pastilla amb un cercle de «play» del color del món.
+- **Cada pas és interactiu, com a Blocks:** primer es juga sol («Mira com es fa…») i després et toca a tu, amb una pastilla «Ara tu: …» sobre el títol.
+  1. Arrossega el dit per qualsevol sèrie del tauler.
+  2. Fes el camí 5 10 15 20 25 (diagonal i girant).
+  3. Troba les dues sèries de veritat; si marques l'esquer 4 6 8 10, es posa vermell i perds una vida.
+  4. Marca la sèrie estrella (surt el ×2).
+  5. Troba una sèrie mentre corre el crono de debò: el multiplicador que surt és el que hauries tingut.
+  6. Toca «Tipus» o «Inici» i mira com s'apaga una estrella.
+- Si ho fas bé: «Molt bé! Ja pots passar al següent.», amb so, i el botó «Següent» batega. Si no: «Gairebé! Torna-ho a provar.» (o el missatge de l'esquer), i torna a la consigna.
+- Si no toques res en 6 segons, un dit fantasma t'ensenya el camí sense marcar res. Tocar el tauler mentre es juga sol para la demostració i et dona el torn.
+- Punts de progrés com els de Blocks, i el número de pas en un bloc al costat del tauler. Lliscar per canviar de pantalla funciona fora del tauler petit, perquè el tauler és per jugar.
+
 ## 0.7.1 · 13 de desembre de 2026
 Petició d'en Toni: revisar l'àlbum, que no li agradava (era clar mentre la resta és fosca, un mur de text, i no s'hi veia cap número).
 - **Àlbum fosc com la resta del joc**, amb la llum del món, el recompte en gran (9 / 22) i una barra que s'omple.
