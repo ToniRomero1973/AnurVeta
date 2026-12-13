@@ -1,5 +1,5 @@
 {
-  "name": "AnurVeta",
+  "name": "Anur Veta",
   "short_name": "Veta",
   "start_url": "./",
   "display": "standalone",
@@ -19,7 +19,7 @@
   ],
   "id": "./",
   "scope": "./",
-  "description": "Troba les sèries amagades. Un joc d'ANUR.",
+  "description": "Troba les sèries amagades. Un joc d’Anur.",
   "orientation": "portrait",
   "lang": "ca"
 }

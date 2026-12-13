@@ -2,6 +2,63 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.14.0 · 13 de desembre de 2026
+Petició d'en Toni: «Fes els 15 retocs» de la revisió per unificar Veta amb la resta de la família Anur (Blocks, Sigma, Fibonacci i Mahjong).
+
+**Retocs**
+1. **Apòstrofs ’** a tots els textos en català (per exemple, «Envia’l», «l’app», «Què t’ha semblat?»).
+2. **Botons en imperatiu:**
+   - en castellà: «Guarda», «Edita», «Juega», «Comparte», «Cierra», «Salta», «Copia el resultado», «Empieza de nuevo» i «Envíalo»;
+   - en català: «Juga» al repte.
+3. **Missions d’avui:** la icona 🎁 ja no trepitja el text de l’explicació.
+4. **Totes les finestres són fosques i tenen la llum del món,** com el final, l’àlbum i el «Com es juga». Ho són Ajustos, Nivells, La teva fitxa i «Què t’ha semblat?».
+5. **«Com es juga», pas 1:** les etiquetes de les sèries són més grosses i del color de la seva fila.
+6. **«Anur Veta»,** com Anur Blocks i Anur Mahjong. Canvia als textos de compartir, als reptes, a l’opinió, al botó «Instal·la» i al nom de l’app.
+7. **Accessibilitat:**
+   - les caselles del tauler diuen el número i si ja estan trobades;
+   - el tauler té una explicació;
+   - les vides es diuen amb un número;
+   - els botons d’icona (ajustos, àlbum, enrere, ajuda, ‹ ›) tenen nom en els tres idiomes;
+   - el missatge de sota el tauler el llegeix el lector de pantalla.
+
+**Canvis grans**
+
+8. **Elogis:** a cada sèrie surt «Molt bé!», «Genial!», «Brutal!», «Increïble!» o «Llegendari!», cada un més gros i d’un altre color, una mica inclinat (com a Blocks). Depèn del grau de la sèrie: la rapidesa, la ratxa, la dificultat i si és la sèrie estrella.
+9. **Esclats com a Sigma, segons el grau:**
+   - pols i espurnes del color de la sèrie;
+   - espurnes de foc i un anell;
+   - esclat, pols, trossos i anell;
+   - a dalt de tot, un esclat doble, un flaix i un tremolor que s’apaga a poc a poc.
+
+   La vibració també puja amb el grau. El «+N» fa un bot que també creix amb el grau, i agafa els colors de Sigma. Amb «reduir el moviment», no hi ha esclats ni tremolor.
+10. **«NOU RÈCORD!» en directe:** quan passes el teu rècord del Sense fi, o el del nivell que jugues, surt el rètol amb espurnes daurades i el marcador es posa daurat. Al Sense fi es manté daurat la resta de la partida.
+11. **Temes del tauler i premis de la ratxa:**
+    - a Ajustos › Aparença del tauler, quatre temes: Clàssic, Vidre, Neó i Caramel;
+    - la ratxa del tauler del dia els obre: Vidre als 3 dies, Neó als 7 i Caramel als 14, i als 30 un marc daurat per a la teva fitxa, que es pot treure;
+    - el final de la partida del dia anuncia el premi nou («Premi nou: Vidre!») i ofereix «Posa’l ara»;
+    - la targeta del dia diu quin és el premi següent;
+    - els premis no es perden si es trenca la ratxa.
+12. **Sintonia de Veta:** el motiu re-fa#-la-re, curt i brillant, amb un acord de campanes al final. Sona en resoldre un tauler i en tocar la pantalla d’inici. És la icona sonora del joc; les músiques Pop, Rock i Jazz no canvien.
+13. **Clip per compartir** («🎬 Fes un clip», al final de la partida). És un vídeo vertical d’uns 7 segons:
+    - s’hi encenen les 6 sèries que han sumat més, amb la paraula de cada jugada;
+    - els punts volen com a monedes cap al marcador, cada una amb una nota;
+    - el tauler tremola i el fons batega amb la llum del món;
+    - al final surten el total gegant, les estrelles i confeti, amb la sintonia;
+    - a baix hi ha el teu nom amb l’avatar (i el marc daurat, si el tens) i la data.
+
+    El fitxer es diu `anur-veta-AAAA-MM-DD`. Es pot compartir des del mòbil o desar.
+14. **Lligues,** amb el disseny de Fibonacci i els gestos de Mahjong:
+    - es veuen des d’una porta nova a la portada, al costat de Nivells i Sense fi;
+    - sense lligues, surt «Juga amb la teva gent», «Crea una lliga» i una lliga d’exemple: «Així es veu una lliga», amb la Marta, en Jordi, tu i en Pere;
+    - **toca** una lliga per triar-la;
+    - **mantén-la premuda i mou-la** per canviar-ne l’ordre («Ordre desat»);
+    - **mantén-la i deixa-la anar** perquè surti el «−», que demana confirmació: «Segur que vols esborrar la lliga?» › «Esborra»;
+    - amb el teclat: Alt + fletxes per ordenar i Supr per treure;
+    - cada lliga té les pestanyes Avui, Setmana i Sempre, i «Convida a la lliga».
+
+    Al prototip no hi ha servidor: la lliga compta el teu tauler del dia, i les lligues amb la gent que convidis arribaran amb l’app.
+15. **Segona oportunitat al Sense fi:** quan et quedes sense vides, pots continuar amb una vida més, un cop per partida. A l’app anirà amb un anunci o amb Plus; al prototip és gratis. No n’hi ha ni al tauler del dia ni als reptes.
+
 ## 0.13.0 · 13 de desembre de 2026
 Petició d'en Toni: «fes el 1, 2 i 3»: provar-lo amb gent, més contingut i que funcioni com una app.
 - **«Què t'ha semblat?»** (a la portada, a sota, i a Ajustos): tres preguntes.

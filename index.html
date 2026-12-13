@@ -260,7 +260,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 .tf{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 7px rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.5);transition:left .34s ease,top .34s ease,opacity .25s,transform .2s;opacity:0;pointer-events:none;z-index:3}
 .tf.on{opacity:1}.tf.dn{transform:scale(.82)}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:28px;max-width:300px}
-.tchip{padding:5px 11px;border-radius:99px;font-size:13px;font-weight:800;line-height:1.3;color:#fff;background:rgba(255,255,255,.1);animation:spop .3s ease-out both}
+.tchip{padding:6px 12px;border-radius:99px;font-size:14px;font-weight:800;line-height:1.3;color:#fff;background:rgba(255,255,255,.1);animation:spop .3s ease-out both}
 .tchip.gold{background:var(--gold);color:#2a1d00}.tchip.red{background:#E5484D}
 .tlv{font-size:26px;letter-spacing:5px;color:#FF6B5A;line-height:1;min-height:28px}.tlv .off{color:rgba(255,255,255,.2)}.tlv.hurt{animation:shake .4s}
 .tst{font-size:24px;letter-spacing:4px;color:var(--gold);line-height:1}.tst .off{color:rgba(255,255,255,.2)}
@@ -313,7 +313,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 .misl em{font-style:normal;font:900 15px/1 var(--num);color:#F3D48A;white-space:nowrap}
 .misl .pb{grid-column:2/4;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.misl .pb u{display:block;height:100%;background:#F2B92C}
 .misg{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(63,191,127,.14);box-shadow:inset 0 0 0 1.5px rgba(63,191,127,.5)}
-.misg b{font:900 26px/1 var(--num);color:#3FBF7F;white-space:nowrap}.misg span{font-size:13.5px;color:#C9CDD6;line-height:1.35}
+.misg b{flex:none;font:900 26px/1 var(--num);color:#3FBF7F;white-space:nowrap}.misg span{font-size:13.5px;color:#C9CDD6;line-height:1.35}
 .av{display:inline-grid;place-items:center;flex:none;border-radius:28%;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 75%,#fff),var(--ac) 60%,color-mix(in srgb,var(--ac) 80%,#000));box-shadow:inset 0 -3px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.25),0 3px 8px -3px rgba(0,0,0,.5);color:#fff;font-family:var(--num);font-weight:900;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .inp{min-height:48px;width:100%;padding:10px 14px;border-radius:14px;border:0;background:var(--well);color:var(--ink);font:inherit;font-size:17px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}
 .inp:focus{outline:none;box-shadow:inset 0 0 0 2px var(--wc)}
@@ -352,6 +352,86 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 @keyframes giant{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.08);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.05) translateY(-30px);opacity:0}}
 @keyframes pt{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.giant div{animation:none;opacity:1}.hbg span{animation:none}}
+/* ---------- 0.14: unificació amb la família ---------- */
+/* 4. totes les finestres fosques, amb la llum del món (com el final, l'àlbum i el «Com es juga») */
+.card{position:relative;background:#0F1218;color:#F2EEE8;color-scheme:dark;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px;
+  --bg:#0F1218;--ink:#F2EEE8;--mute:#9AA0AB;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--well:rgba(0,0,0,.38);--acc:#B58CF0}
+.card:not(.albc):not(.endc):not(.tutc)::before{content:"";position:absolute;inset:0 0 auto;height:200px;border-radius:24px 24px 0 0;background:radial-gradient(90% 100% at 50% 0%,var(--wc),transparent 70%);opacity:.32;pointer-events:none}
+.card:not(.albc):not(.endc):not(.tutc)>*{position:relative}
+.card .seg button[aria-pressed=true]{background:rgba(255,255,255,.16);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+.card .btn2{box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.card .btn2.soon{opacity:.5}
+.card .lv button.lk{background:#2B2F38;color:#7D838F}
+/* 9. elogis i «+N» que fa un bot, segons el grau (com a Sigma) */
+.giant .g14{text-align:center;animation:g14 1.45s cubic-bezier(.2,1.5,.35,1) both}.giant .g14>div:not(.gp){animation:none}
+.giant .g14 .gp{font:900 30px/1 var(--num);transform:rotate(-6deg);margin-bottom:6px;color:var(--pc);text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 22px color-mix(in srgb,var(--pc) 55%,transparent);animation:gp14 .5s cubic-bezier(.2,1.8,.4,1) both}
+.g14 .gn{font:900 var(--gs,64px)/1 var(--num);color:var(--nc);text-shadow:0 6px 24px #000b,0 0 var(--gb,0px) rgba(255,106,42,var(--ga,0))}
+.gg0{--pc:color-mix(in srgb,var(--wc) 60%,#fff);--nc:#CFC8BE;--gs:54px;--s0:1}
+.gg1{--pc:#3FD6B0;--nc:#ECE7E0;--gs:62px;--s0:1.06}
+.gg2{--pc:#FFC94A;--nc:#F6DCC0;--gs:72px;--s0:1.09;--gb:30px;--ga:.45}
+.gg3{--pc:#FF8A3D;--nc:#F2805F;--gs:84px;--s0:1.12;--gb:30px;--ga:.45}
+.gg4{--pc:#FF5D8F;--nc:#F2805F;--gs:96px;--s0:2.6;--gb:30px;--ga:.8}
+.giant .gg4 .gp{font-size:38px}
+@keyframes g14{0%{transform:scale(calc(var(--s0)*.6));opacity:0}12%{transform:scale(var(--s0));opacity:1}38%{transform:scale(1)}72%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(1.04) translateY(-34px);opacity:0}}
+@keyframes gp14{0%{transform:rotate(-6deg) scale(.2);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+#fx14{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:15}
+/* 10. «NOU RÈCORD!» en directe */
+#score.rec{color:#F3D48A;text-shadow:0 0 14px rgba(242,185,44,.6)}
+.recb{position:absolute;left:50%;top:-6px;z-index:7;transform:translateX(-50%);padding:8px 16px;border-radius:99px;background:linear-gradient(135deg,#F7D774,#E3A72F);color:#2a1d00;font:900 18px/1 var(--num);letter-spacing:.04em;white-space:nowrap;box-shadow:0 6px 20px rgba(242,185,44,.5);pointer-events:none;animation:recb 2.2s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes recb{0%{transform:translateX(-50%) scale(.2);opacity:0}15%{transform:translateX(-50%) scale(1.15);opacity:1}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{transform:translateX(-50%) translateY(-16px);opacity:0}}
+/* 11. temes del tauler (Clàssic, Vidre, Neó, Caramel) i premis de la ratxa */
+body[data-skin=vidre] .board{background:linear-gradient(160deg,#1d2533,#121722)}
+body[data-skin=vidre] .c{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 10px 14px -10px rgba(255,255,255,.55)}
+body[data-skin=vidre] .c.f{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 12px 16px -9px rgba(255,255,255,.75)}
+body[data-skin=neo] .board{background:#07080D}
+body[data-skin=neo] .c{background:#0C0E15;color:color-mix(in srgb,var(--wc) 55%,#fff);text-shadow:0 0 8px color-mix(in srgb,var(--wc) 80%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--wc) 70%,transparent),0 0 10px -3px var(--wc)}
+body[data-skin=neo] .c.f{color:#fff;text-shadow:0 0 10px #fff;box-shadow:0 0 14px -2px rgba(255,255,255,.55),inset 0 0 0 1.5px rgba(255,255,255,.7)}
+body[data-skin=caramel] .board{background:#2A1830;border-radius:24px}
+body[data-skin=caramel] .c{border-radius:40%;background:linear-gradient(#4A3150,#35223B);color:#FFE3F1;box-shadow:inset 0 6px 0 rgba(255,255,255,.16),inset 0 -5px 0 rgba(0,0,0,.35)}
+body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.25)}
+.skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.skins button{display:grid;justify-items:center;gap:6px;padding:10px 4px 8px;border-radius:14px;background:var(--card);font-weight:800;font-size:13px;line-height:1.2;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.skins button[aria-pressed=true]{outline:3px solid var(--wc);outline-offset:1px}
+.skins button:disabled{opacity:.55;cursor:default}
+.skins button small{font-size:10.5px;font-weight:700;color:var(--mute)}
+.sk{display:grid;grid-template-columns:repeat(2,18px);gap:3px;padding:4px;border-radius:9px;background:#161B24}
+.sk i{width:18px;height:18px;border-radius:5px;background:#262C38;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}.sk i:nth-child(2){background:var(--wc)}
+.sk.vidre{background:linear-gradient(160deg,#1d2533,#121722)}.sk.vidre i{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.sk.vidre i:nth-child(2){background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 80%,#fff),var(--wc))}
+.sk.neo{background:#07080D}.sk.neo i{background:#0C0E15;box-shadow:inset 0 0 0 1.5px var(--wc),0 0 6px -1px var(--wc)}.sk.neo i:nth-child(2){background:var(--wc);box-shadow:0 0 8px var(--wc)}
+.sk.caramel{background:#2A1830}.sk.caramel i{border-radius:40%;background:linear-gradient(#4A3150,#35223B);box-shadow:inset 0 3px 0 rgba(255,255,255,.18)}.sk.caramel i:nth-child(2){background:linear-gradient(#FF9BC8,#EC5FA8)}
+.av.gold{box-shadow:0 0 0 3px #F2B92C,0 0 14px rgba(242,185,44,.6),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.25)}
+.pzn{display:block;font-size:11.5px;font-weight:800;color:#C98A1C;margin-top:2px}
+.pz14{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;width:100%;padding:12px 14px;border-radius:16px;background:rgba(242,185,44,.12);box-shadow:inset 0 0 0 1.5px rgba(242,185,44,.5);text-align:left}
+.pz14 .pzi{font-size:26px}.pz14 b{font-size:15px;color:#F3D48A}.pz14 .btn2{grid-column:1/-1;background:#F2B92C;color:#2a1d00}
+/* 13. clip */
+.clipb{width:100%}
+.clipv{display:grid;justify-items:center;gap:12px}
+.clipv canvas,.clipv video{width:min(62vw,250px);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.clipv .row{display:grid;gap:8px;width:100%;justify-items:stretch}
+/* 14. lligues (disseny de Fibonacci, gestos de Mahjong) */
+.lgchips{display:flex;flex-wrap:wrap;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.lgchip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:42px;max-width:180px;padding:8px 14px;border-radius:99px;background:var(--card);font-weight:800;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .12s,box-shadow .12s}
+.lgchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgchip[aria-pressed=true]{box-shadow:inset 0 0 0 2px #E8C35A;color:#F3D48A}
+.lgchip.lift{transform:scale(1.08);box-shadow:inset 0 0 0 2px #E8C35A,0 8px 18px rgba(0,0,0,.55);z-index:2}
+.lgchip .lgx{position:absolute;top:-6px;right:-6px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#C0563A;color:#fff;font:900 16px/1 system-ui;box-shadow:0 0 0 2px #0F1218}
+.lgadd{min-width:42px;justify-content:center;font-size:20px;padding:6px 12px}
+.lgbox{display:grid;gap:10px;padding:14px;border-radius:20px;background:var(--card)}
+.lghead{display:flex;align-items:center;gap:10px}.lghead .lgic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(232,195,90,.18);color:#E8C35A;font-size:20px;flex:none}
+.lghead div{flex:1;min-width:0}.lghead b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.lghead small{color:var(--mute);font-size:12.5px}
+.lgpill{padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.1);font-size:12px;font-weight:800;color:var(--mute)}
+.lgrows{display:grid;gap:4px}
+.lgrow{display:grid;grid-template-columns:28px auto 1fr auto;align-items:center;gap:10px;padding:7px 8px;border-radius:14px}
+.lgrow.me{background:rgba(232,195,90,.14)}
+.lgrow .rk{font:900 17px/1 var(--num);text-align:center;color:var(--mute)}.lgrow.first .rk{color:#E8C35A}
+.lgrow .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgrow.me .nm{font-weight:900}
+.lgrow .ps{font:900 17px/1 var(--num);font-variant-numeric:tabular-nums}
+.lgrow .av{width:34px;height:34px;font-size:16px}.lgrow.first .av{box-shadow:0 0 0 2.5px #E8C35A}
+.lgq{display:grid;gap:10px;padding:14px;border-radius:18px;background:rgba(192,86,58,.14);box-shadow:inset 0 0 0 1.5px rgba(192,86,58,.55)}
+.lgq .sec .btn2.del{background:#C0563A;color:#fff}
+.lgtoast{min-height:20px;margin:0;text-align:center;font-weight:700;font-size:14px;color:#F3D48A}
+.lgc h3{margin:0;font:900 20px/1.15 var(--num)}
+@media (prefers-reduced-motion:reduce){.giant .g14,.giant .g14 .gp,.recb{animation:none}.lgchip{transition:none}}
 </style>
 </head>
 <body>
@@ -368,13 +448,13 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
   </div>
   <button class="play" id="bCont"><span class="blk" id="contN">1</span><span class="pw"><small class="k" id="contS"></small><b id="contT"></b><span class="pbar"><i><u id="contBar"></u></i><em id="contSt"></em></span></span><span class="pgo"><i id="contMode"></i><strong data-t="play">Juga</strong></span></button>
   <div class="duo">
-    <button class="mode" id="bDaily"><span class="mic cal"><small id="calM"></small><b id="calD"></b></span><b data-t="daily">Tauler del dia</b><span id="dailySub"></span><i id="streakN"></i></button>
+    <button class="mode" id="bDaily"><span class="mic cal"><small id="calM"></small><b id="calD"></b></span><b data-t="daily">Tauler del dia</b><span id="dailySub"></span><span class="pzn" id="pzNext"></span><i id="streakN"></i></button>
     <button class="mode ma" id="bAlbum"><span class="mic" data-emb2></span><b data-t="album">Àlbum</b><span data-t="albSub">Els patrons que has trobat</span><i id="albN"></i></button>
   </div>
   <button class="misc sunc" id="bSun" hidden><span class="mi" aria-hidden="true">☀</span><span class="mt"><b data-t="sun">Gran tauler del diumenge</b><span id="sunSub"></span></span><span class="sunx">×2</span></button>
   <button class="misc" id="bMis"><span class="mi" aria-hidden="true">🎯</span><span class="mt"><b data-t="misT">Missions d’avui</b><span id="misSub"></span></span><span class="md" id="misDots"></span></button>
-  <div class="sec"><button class="btn2" id="bLevels" data-t="levels">Nivells</button><button class="btn2 inf" id="bInf"><b data-t="inf">Sense fi</b><small id="infSub"></small></button></div>
-  <div class="foot"><button class="fbl" id="bFb" data-t="fbT">Què t'ha semblat?</button><div class="seal" data-seal></div><span id="ver"></span></div>
+  <div class="sec"><button class="btn2" id="bLevels" data-t="levels">Nivells</button><button class="btn2 inf" id="bInf"><b data-t="inf">Sense fi</b><small id="infSub"></small></button><button class="btn2 inf" id="bLg"><b data-t="lgT">Lligues</b><small data-t="lgSub"></small></button></div>
+  <div class="foot"><button class="fbl" id="bFb" data-t="fbT">Què t’ha semblat?</button><div class="seal" data-seal></div><span id="ver"></span></div>
 </section>
 
 <section class="scr" id="game">
@@ -389,13 +469,13 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
   <div class="chl" id="chLine" hidden></div>
   <div class="info" id="info"></div>
   <div class="wrap" id="wrap"><div class="board" id="board"></div><div class="giant" id="giant"></div></div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="tray"><small class="k" data-t="hintsL">Pistes</small><div class="tools"><button class="tool" id="hType"><span data-t="hType">Tipus</span><small id="hTypeC">−★</small></button><button class="tool" id="hStart"><span data-t="hStart">Inici</span><small id="hStartC">−★</small></button><button class="tool" id="bRestart"><span data-t="restart">Torna a començar</span></button></div></div>
 </section>
 
 </div>
 
-<div class="modal" id="mEnd"><div class="card endc" id="endCard"><div class="k ek" id="endK"></div><p class="er rep" id="endRep" hidden></p><h2 id="endT"></h2><div class="st" id="endSt"></div><div class="sc num" id="endSc">0</div><small class="k scl" data-t="pts">punts</small><div class="tiles" id="endTiles"></div><p class="er" id="endMeta"></p><pre class="share" id="share" hidden></pre><button class="play1" id="endMain"></button><button class="play1" id="endCopy" hidden data-t="copy">Copia el resultat</button><button class="btn2 repb" id="endRepB" hidden></button><div class="sec"><button class="btn2" id="endAgain" data-t="again2">Torna-hi</button><button class="btn2" id="endHome" data-t="menu">Menú</button></div></div></div>
+<div class="modal" id="mEnd"><div class="card endc" id="endCard"><div class="k ek" id="endK"></div><p class="er rep" id="endRep" hidden></p><h2 id="endT"></h2><div class="st" id="endSt"></div><div class="sc num" id="endSc">0</div><small class="k scl" data-t="pts">punts</small><div class="tiles" id="endTiles"></div><p class="er" id="endMeta"></p><div class="pz14" id="endPz" hidden><span class="pzi" aria-hidden="true">🏆</span><b id="endPzT"></b><button class="btn2" id="endPzB"></button></div><pre class="share" id="share" hidden></pre><button class="play1" id="endMain"></button><button class="play1" id="endCopy" hidden data-t="copy">Copia el resultat</button><button class="btn2 repb" id="endRepB" hidden></button><button class="btn2 clipb" id="endClip" hidden></button><div class="sec"><button class="btn2" id="endAgain" data-t="again2">Torna-hi</button><button class="btn2" id="endHome" data-t="menu">Menú</button></div></div></div>
 <div class="modal" id="mLevels"><div class="card"><div class="wh" id="wHead"><button class="ib" id="wPrev" aria-label="‹">‹</button><div><small class="k" id="wK"></small><b id="wT"></b></div><button class="ib" id="wNext" aria-label="›">›</button></div><div class="lv" id="lvGrid"></div><p class="lab" id="wInfo"></p><p class="lab" data-t="protoAll"></p><button class="btn2" data-close data-t="close">Tanca</button></div></div>
 <div class="modal" id="mAlbum"><div class="card albc" role="dialog" aria-modal="true" aria-labelledby="albT"><div class="albtop"><h2 id="albT" data-t="album">Àlbum</h2><div class="row"><b class="big" id="albCountN"></b><span class="pb"><u id="albBar"></u></span></div><p id="albCount"></p></div><div class="albsc" id="albSc"><div id="albGrid"></div></div><div class="albft"><button class="btn2" id="albBack" hidden>‹ <span data-t="album">Àlbum</span></button><button class="btn2" data-close data-t="close">Tanca</button></div></div></div>
 <div class="modal" id="mHow"><div class="card tutc" role="dialog" aria-modal="true" aria-labelledby="tutT"><div class="tuth"><div class="tdots" id="tDots"></div><button class="tskip" id="tSkip" data-t="tSkip">Salta</button></div><div class="tstage" id="tStage"></div><p class="hdo" id="tDo" aria-live="polite"></p><div class="ttxt"><h2 id="tutT"></h2><p id="tutP"></p></div><ol class="rules" id="rules" hidden></ol><div class="tnav"><button class="ib" id="tPrev" aria-label="‹">‹</button><button class="tnext" id="tNext"></button></div><button class="tall" id="tAll" data-t="tAll">Totes les regles</button></div></div>
@@ -405,11 +485,12 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
   <div class="grp"><small class="k" data-t="langL">Idioma</small><div class="seg" id="segLang"><button data-v="ca">Català</button><button data-v="es">Castellano</button><button data-v="en">English</button></div></div>
   <div class="grp"><small class="k" data-t="me">La teva fitxa</small><div class="merow"><span id="setAv"></span><b id="setName"></b><button class="btn2" id="bMe" data-t="edit">Edita</button></div></div>
   <div class="grp"><small class="k" data-t="acc">El teu compte</small><p class="lab" data-t="accLocal"></p><button class="btn2 soon" disabled data-t="accApple"></button><button class="btn2 soon" disabled data-t="accGoogle"></button><small data-t="accSoon"></small></div>
+  <div class="grp"><small class="k" data-t="skinL">Aparença del tauler</small><div class="skins" id="skins"></div><button class="btn2" id="bFrame" hidden></button><small data-t="skinH"></small></div>
   <div class="grp"><small class="k" data-t="styleL">Música</small><div class="seg" id="segStyle"><button data-v="pop">Pop</button><button data-v="rock">Rock</button><button data-v="jazz">Jazz</button></div><button class="btn2" id="bMusic"></button><button class="btn2" id="bSound"></button></div>
-  <div class="grp" id="gInst" hidden><small class="k" data-t="instL">L'app</small><button class="btn2" id="bInst" data-t="instB">Instal·la AnurVeta</button><p class="lab" id="instH"></p></div>
-  <button class="btn2" id="bFb2" data-t="fbT">Què t'ha semblat?</button>
+  <div class="grp" id="gInst" hidden><small class="k" data-t="instL">L’app</small><button class="btn2" id="bInst" data-t="instB">Instal·la Anur Veta</button><p class="lab" id="instH"></p></div>
+  <button class="btn2" id="bFb2" data-t="fbT">Què t’ha semblat?</button>
   <button class="btn2" data-close data-t="close">Tanca</button></div></div>
-<div class="modal" id="mFb"><div class="card fbc"><h2 data-t="fbT">Què t'ha semblat?</h2><p class="lab" data-t="fbIntro"></p>
+<div class="modal" id="mFb"><div class="card fbc"><h2 data-t="fbT">Què t’ha semblat?</h2><p class="lab" data-t="fbIntro"></p>
   <div class="grp"><small class="k" data-t="fbQ1"></small><div class="seg" id="fbHook"><button data-v="3">😍</button><button data-v="2">🙂</button><button data-v="1">😐</button></div><small class="fbh" id="fbHookL"></small></div>
   <div class="grp"><small class="k" data-t="fbQ2"></small><div class="chips" id="fbLike"></div></div>
   <div class="grp"><small class="k" data-t="fbQ3"></small><textarea class="inp" id="fbTxt" rows="3" maxlength="400"></textarea></div>
@@ -421,6 +502,9 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
   <button class="play1" id="meSave" data-t="saveB">Desa</button><button class="btn2" id="meNo" data-t="notNow">Ara no</button></div></div>
 <div class="modal" id="mRep"><div class="card endc repc"><span id="repAv"></span><small class="k ek" id="repK"></small><h2 id="repT"></h2><div class="sc num" id="repS"></div><small class="k scl" id="repL"></small><p class="er" id="repMsg" hidden></p><button class="play1" id="repGo"></button><button class="btn2" id="repNo" data-close data-t="notNow">Ara no</button></div></div>
 
+<div class="modal" id="mSec"><div class="card endc" role="dialog" aria-modal="true" aria-labelledby="secT" style="--wc:#FF6B5A"><div class="st" aria-hidden="true" style="color:#FF6B5A;text-shadow:0 0 18px rgba(255,107,90,.6)">♥</div><h2 id="secT" data-t="secT">Segona oportunitat</h2><p class="er" data-t="secP"></p><button class="play1" id="secYes" data-t="secYes"></button><p class="lab" data-t="secAd" style="text-align:center"></p><div class="sec"><button class="btn2" id="secNo" data-t="secNo"></button></div></div></div>
+<div class="modal" id="mLg"><div class="card lgc" role="dialog" aria-modal="true" aria-labelledby="lgT" style="--wc:#E8C35A"><h2 id="lgT" data-t="lgT">Lligues</h2><div class="lgchips" id="lgChips"></div><p class="lgtoast" id="lgToast" role="status" aria-live="polite"></p><div id="lgBody" style="display:grid;gap:12px"></div><button class="btn2" data-close data-t="close">Tanca</button></div></div>
+<div class="modal" id="mClip"><div class="card endc" role="dialog" aria-modal="true" aria-labelledby="clipT"><h2 id="clipT" data-t="clipT">Clip</h2><div class="clipv" id="clipV"></div><p class="er" id="clipMsg" aria-live="polite"></p><div class="clipv"><div class="row" id="clipBtns"></div></div></div></div>
 <script>/*MOTOR*/
 /* Veta (nom provisional) · motor: biblioteca de patrons, generador i solucionador.
    Sense interfície. El mateix codi s'enganxa dins de index.html i es prova amb node (test-engine.js). */
@@ -868,13 +952,13 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.13.0';
+const VERSION='0.14.0';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
 /* ---------- textos ---------- */
 const T={
-ca:{sunS:'Diumenge',fbT:"Què t'ha semblat?",fbIntro:"Tres preguntes ràpides. La resposta l'envies tu, per WhatsApp o on vulguis: el joc no envia res sol.",fbQ1:"T'enganxa?",fbH:['Gens','Una mica','Molt'],fbQ2:'Què és el que més t’agrada?',fbLikes:['Trobar sèries','La ratxa','El Sense fi','El tauler del dia','Els reptes','L’àlbum','La música'],fbQ3:'Què canviaries o què t’ha costat?',fbSum:"S'hi afegeix això (només ho veus tu fins que ho enviïs)",fbSend:'Envia-ho',fbHead:'AnurVeta · la meva opinió (v{v})',fbL1:"T'enganxa: {a}",fbL2:'M’agrada: {a}',fbL3:'Canviaria: {a}',fbStat:'Nivell {l} · {p}/{P} patrons · {d} taulers del dia · Sense fi {i}',fbThanks:'Gràcies! 💜',instL:"L'app",instB:'Instal·la AnurVeta',instIos:'A l’iPhone: toca Compartir ⬆︎ i després «Afegeix a la pantalla d’inici».',instOk:'Ja la tens instal·lada. Funciona també sense connexió.',instAnd:'Queda a la pantalla d’inici, com una app, i funciona sense connexió.',sun:'Gran tauler del diumenge',sunTag:'Punts ×2',sunSub:'7×7 · punts ×2 · 🎁 +2',sunDone:'Fet · {s} punts',sunGift:'Tauler del diumenge fet: 🎁 +2 pistes de regal!',me:'La teva fitxa',meQ:'Com et diuen?',meName:'El teu nom',meAv:'Avatar',avIni:'Inicial',avNum:'Número',avColH:'Els colors dels mons on has arribat',saveB:'Desa',notNow:'Ara no',edit:'Edita',player:'Jugador',acc:'El teu compte',accLocal:'El progrés es desa només en aquest mòbil.',accApple:'Continuar amb Apple',accGoogle:'Continuar amb Google',accSoon:"Apple i Google arribaran amb l'app.",rep:'Repta algú',repBack:'Torna-li el repte',repBy:'{n} et repta',repBeat:'Supera {s} punts',repBeatL:'punts per superar',repPlay:'Jugar',repLine:'Repte de {n}: supera {s}',repAhead:'Ja superes {n}!',repWin:'Has guanyat el repte de {n}!',repLose:'{n} guanya per {p} punts',repLoseT:'{n} guanya: mateixos punts, menys temps',repLoseB:'{n} guanya: mateixos punts, més taulers',repTie:'Empat exacte!',repMine:"Aquest repte és teu. Envia'l a algú.",repBad:'Aquest enllaç de repte no funciona.',repShare:'Comparteix',repSent:"Enllaç copiat. Envia'l!",repHead:'{n} et repta a AnurVeta',repTxt:'supera {s} punts',repDone:'Ja l’has jugat: {s} punts. Ara és per diversió.',repFirst:'Només compta el primer intent.',nearTie:'Has igualat el teu rècord!',comboL:"Ratxa",comboBroke:"Ratxa trencada",comboG:"Ratxa ×{c}",inf:"Sense fi",infSub:"Rècord {s}",infNone:"Taulers seguits",infK:"Tauler {n}",infNext:"Tauler {n}!",infLife:"+1 vida",infEndT:"Fi de la partida",infBoards:"taulers",infRec:"rècord",infAgain:"Torna-hi",misT:"Missions d’avui",misSub:"{a}/3 fetes · 🎁 {g}",misDone:"Missió feta! +1 pista de regal",misAll:"Totes les missions fetes! +1 pista més",misHow:"Cada missió et dona una pista de regal, que no et resta cap estrella. Si les fas totes, una més. Demà n’hi ha de noves.",giftUsed:"Pista de regal: no et resta cap estrella.",misN:{"star": "Troba una sèrie estrella", "nohint": "Acaba un tauler sense pistes", "combo3": "Fes una ratxa de ×3", "daily": "Juga el tauler del dia", "ser10": "Troba 10 sèries", "fast5": "Troba una sèrie en menys de 5 segons", "inf3": "Arriba al tauler 3 del Sense fi", "life3": "Acaba un tauler sense perdre cap vida"},revK:"Cromo nou!",revTap:"Toca per continuar",nearOne:"Només et faltava 1 sèrie!",nearN:"Et faltaven {n} sèries.",nearRec:"Rècord nou en aquest nivell!",nearPts:"Et falten {p} punts per al teu rècord ({b}).",nearLife:"T’has salvat amb l’última vida!",nearWorld:"Et falten {n} ★ per completar el món {w}.",nearInfRec:"Rècord nou! Taulers: {n}",nearInfPts:"A {p} punts del teu rècord.",nearInfB:"A {n} del teu rècord de taulers.",frzSaved:"La protecció ha salvat la teva ratxa!",frzT:"Protecció de la ratxa: si un dia no jugues, la ratxa no es perd (una vegada per setmana).",tDo:["Ara tu: arrossega el dit per una sèrie del tauler.", "Ara tu: fes el camí 5 10 15 20 25.", "Ara tu: troba les dues sèries de veritat.", "Ara tu: marca la sèrie estrella.", "Ara tu: troba una sèrie, com més ràpid millor.", "Ara tu: toca «Tipus» o «Inici»."],tWatch:"Mira com es fa…",tOk:"Molt bé! Ja pots passar al següent.",tAgain:"Gairebé! Torna-ho a provar.",tDecoy:"Això és un esquer: perds una vida!",tAgainPath:"Gairebé! Segueix 5, 10, 15, 20 i 25.",albTiers:["Per començar", "Salts", "Que creixen", "Especials"],albLocked:"Encara no l’has trobada. Surt als taulers de dificultat {n}: continua jugant i apareixerà.",albNew:"Nou",albTier:"Dificultat {n}",albOf:"{a} de {b}",albCount:"Toca un cromo per veure’l. Cada sèrie nova que trobes s’hi afegeix.",tSkip:"Salta",tAll:"Totes les regles",tNextB:"Següent",tGo:"A jugar!",tut:[["Troba les sèries amagades", "El tauler està fet de sèries de 4 números o més. Cada casella és d’una sola sèrie. Troba-les totes!"], ["Arrossega el dit", "De casella en casella: amunt, avall, als costats o en diagonal, girant quan vulguis. Es llegeix en tots dos sentits."], ["Compte amb els esquers", "Un esquer sembla una sèrie, però no és de les amagades: costa una vida, i en tens 3. Dues sèries que es toquen no en fan una de més llarga."], ["La sèrie estrella", "Creua el tauler d’una vora a l’altra i val el doble."], ["Com més ràpid, més punts", "Si trobes la sèrie següent en menys de 8 segons, puntua ×3. Després baixa a poc a poc fins a ×1."], ["Si t’encalles, pistes", "«Tipus» et diu de quina sèrie és una casella i «Inici» et mostra on en comença una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "quadrats", "primers", "de 5 en 5", "esquer", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipus: quadrats", "Inici"],tagline:'Troba les sèries amagades.',play:'Juga',albSub:'Els patrons que has trobat',pts:'punts',hintsL:'Pistes',menu:'Menú',settings:'Ajustos',general:'General',seriesL:'sèries',foundL:'trobades',patL:'patrons',newDay:'Tauler nou avui',albHow:'Troba aquesta sèrie en un tauler.',tBonus:'bonus final',tTime:'temps',tLives:'vides',tHints:'pistes',tSeries:'sèries',perfect:'Perfecte: totes les estrelles!',fewer:'Sense pistes, tindràs les tres estrelles.',lostMsg:'Una casella que no és de cap sèrie costa una vida.',winT:'Resolt!',lostT:'Sense vides',dailyK:'Tauler del dia #{n}',daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',modeL:'Mode',langL:'Idioma',hType:'Tipus',hStart:'Inici',restart:'Torna a començar',copy:'Copia el resultat',home:'Inici',close:'Tanca',
+ca:{sunS:'Diumenge',fbT:"Què t’ha semblat?",fbIntro:"Tres preguntes ràpides. La resposta l’envies tu, per WhatsApp o on vulguis: el joc no envia res sol.",fbQ1:"T’enganxa?",fbH:['Gens','Una mica','Molt'],fbQ2:'Què és el que més t’agrada?',fbLikes:['Trobar sèries','La ratxa','El Sense fi','El tauler del dia','Els reptes','L’àlbum','La música'],fbQ3:'Què canviaries o què t’ha costat?',fbSum:"S’hi afegeix això (només ho veus tu fins que ho enviïs)",fbSend:'Envia-ho',fbHead:'Anur Veta · la meva opinió (v{v})',fbL1:"T’enganxa: {a}",fbL2:'M’agrada: {a}',fbL3:'Canviaria: {a}',fbStat:'Nivell {l} · {p}/{P} patrons · {d} taulers del dia · Sense fi {i}',fbThanks:'Gràcies! 💜',instL:"L’app",instB:'Instal·la Anur Veta',instIos:'A l’iPhone: toca Compartir ⬆︎ i després «Afegeix a la pantalla d’inici».',instOk:'Ja la tens instal·lada. Funciona també sense connexió.',instAnd:'Queda a la pantalla d’inici, com una app, i funciona sense connexió.',sun:'Gran tauler del diumenge',sunTag:'Punts ×2',sunSub:'7×7 · punts ×2 · 🎁 +2',sunDone:'Fet · {s} punts',sunGift:'Tauler del diumenge fet: 🎁 +2 pistes de regal!',me:'La teva fitxa',meQ:'Com et diuen?',meName:'El teu nom',meAv:'Avatar',avIni:'Inicial',avNum:'Número',avColH:'Els colors dels mons on has arribat',saveB:'Desa',notNow:'Ara no',edit:'Edita',player:'Jugador',acc:'El teu compte',accLocal:'El progrés es desa només en aquest mòbil.',accApple:'Continuar amb Apple',accGoogle:'Continuar amb Google',accSoon:"Apple i Google arribaran amb l’app.",rep:'Repta algú',repBack:'Torna-li el repte',repBy:'{n} et repta',repBeat:'Supera {s} punts',repBeatL:'punts per superar',repPlay:'Juga',repLine:'Repte de {n}: supera {s}',repAhead:'Ja superes {n}!',repWin:'Has guanyat el repte de {n}!',repLose:'{n} guanya per {p} punts',repLoseT:'{n} guanya: mateixos punts, menys temps',repLoseB:'{n} guanya: mateixos punts, més taulers',repTie:'Empat exacte!',repMine:"Aquest repte és teu. Envia’l a algú.",repBad:'Aquest enllaç de repte no funciona.',repShare:'Comparteix',repSent:"Enllaç copiat. Envia’l!",repHead:'{n} et repta a Anur Veta',repTxt:'supera {s} punts',repDone:'Ja l’has jugat: {s} punts. Ara és per diversió.',repFirst:'Només compta el primer intent.',nearTie:'Has igualat el teu rècord!',comboL:"Ratxa",comboBroke:"Ratxa trencada",comboG:"Ratxa ×{c}",inf:"Sense fi",infSub:"Rècord {s}",infNone:"Taulers seguits",infK:"Tauler {n}",infNext:"Tauler {n}!",infLife:"+1 vida",infEndT:"Fi de la partida",infBoards:"taulers",infRec:"rècord",infAgain:"Torna-hi",misT:"Missions d’avui",misSub:"{a}/3 fetes · 🎁 {g}",misDone:"Missió feta! +1 pista de regal",misAll:"Totes les missions fetes! +1 pista més",misHow:"Cada missió et dona una pista de regal, que no et resta cap estrella. Si les fas totes, una més. Demà n’hi ha de noves.",giftUsed:"Pista de regal: no et resta cap estrella.",misN:{"star": "Troba una sèrie estrella", "nohint": "Acaba un tauler sense pistes", "combo3": "Fes una ratxa de ×3", "daily": "Juga el tauler del dia", "ser10": "Troba 10 sèries", "fast5": "Troba una sèrie en menys de 5 segons", "inf3": "Arriba al tauler 3 del Sense fi", "life3": "Acaba un tauler sense perdre cap vida"},revK:"Cromo nou!",revTap:"Toca per continuar",nearOne:"Només et faltava 1 sèrie!",nearN:"Et faltaven {n} sèries.",nearRec:"Rècord nou en aquest nivell!",nearPts:"Et falten {p} punts per al teu rècord ({b}).",nearLife:"T’has salvat amb l’última vida!",nearWorld:"Et falten {n} ★ per completar el món {w}.",nearInfRec:"Rècord nou! Taulers: {n}",nearInfPts:"A {p} punts del teu rècord.",nearInfB:"A {n} del teu rècord de taulers.",frzSaved:"La protecció ha salvat la teva ratxa!",frzT:"Protecció de la ratxa: si un dia no jugues, la ratxa no es perd (una vegada per setmana).",tDo:["Ara tu: arrossega el dit per una sèrie del tauler.", "Ara tu: fes el camí 5 10 15 20 25.", "Ara tu: troba les dues sèries de veritat.", "Ara tu: marca la sèrie estrella.", "Ara tu: troba una sèrie, com més ràpid millor.", "Ara tu: toca «Tipus» o «Inici»."],tWatch:"Mira com es fa…",tOk:"Molt bé! Ja pots passar al següent.",tAgain:"Gairebé! Torna-ho a provar.",tDecoy:"Això és un esquer: perds una vida!",tAgainPath:"Gairebé! Segueix 5, 10, 15, 20 i 25.",albTiers:["Per començar", "Salts", "Que creixen", "Especials"],albLocked:"Encara no l’has trobada. Surt als taulers de dificultat {n}: continua jugant i apareixerà.",albNew:"Nou",albTier:"Dificultat {n}",albOf:"{a} de {b}",albCount:"Toca un cromo per veure’l. Cada sèrie nova que trobes s’hi afegeix.",tSkip:"Salta",tAll:"Totes les regles",tNextB:"Següent",tGo:"A jugar!",tut:[["Troba les sèries amagades", "El tauler està fet de sèries de 4 números o més. Cada casella és d’una sola sèrie. Troba-les totes!"], ["Arrossega el dit", "De casella en casella: amunt, avall, als costats o en diagonal, girant quan vulguis. Es llegeix en tots dos sentits."], ["Compte amb els esquers", "Un esquer sembla una sèrie, però no és de les amagades: costa una vida, i en tens 3. Dues sèries que es toquen no en fan una de més llarga."], ["La sèrie estrella", "Creua el tauler d’una vora a l’altra i val el doble."], ["Com més ràpid, més punts", "Si trobes la sèrie següent en menys de 8 segons, puntua ×3. Després baixa a poc a poc fins a ×1."], ["Si t’encalles, pistes", "«Tipus» et diu de quina sèrie és una casella i «Inici» et mostra on en comença una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "quadrats", "primers", "de 5 en 5", "esquer", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipus: quadrats", "Inici"],tagline:'Troba les sèries amagades.',play:'Juga',albSub:'Els patrons que has trobat',pts:'punts',hintsL:'Pistes',menu:'Menú',settings:'Ajustos',general:'General',seriesL:'sèries',foundL:'trobades',patL:'patrons',newDay:'Tauler nou avui',albHow:'Troba aquesta sèrie en un tauler.',tBonus:'bonus final',tTime:'temps',tLives:'vides',tHints:'pistes',tSeries:'sèries',perfect:'Perfecte: totes les estrelles!',fewer:'Sense pistes, tindràs les tres estrelles.',lostMsg:'Una casella que no és de cap sèrie costa una vida.',winT:'Resolt!',lostT:'Sense vides',dailyK:'Tauler del dia #{n}',daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',modeL:'Mode',langL:'Idioma',hType:'Tipus',hStart:'Inici',restart:'Torna a començar',copy:'Copia el resultat',home:'Inici',close:'Tanca',
  easy:'Fàcil',normal:'Normal',expert:'Expert',
  helpEasy:'Et diem quines sèries hi ha.',helpNormal:'Et diem quantes sèries hi ha.',helpExpert:'No et diem res, ni si vas bé. Puntua el doble.',
  soundOn:'Efectes: sí',soundOff:'Efectes: no',musicOn:'Música: sí',musicOff:'Música: no',styleL:'Música i so',
@@ -888,8 +972,8 @@ ca:{sunS:'Diumenge',fbT:"Què t'ha semblat?",fbIntro:"Tres preguntes ràpides. L
  protoAll:'Prototip: tots els nivells estan oberts per provar la corba.',wInfo:'Mida {s}×{s} · patrons fins al nivell {t} de 4{d}',diagI:' · amb diagonals',
  albLock:'Encara no l’has trobat.',newAlb:'Nou a l’àlbum: {f}',
  rules:['El tauler està partit en sèries amagades de 4 números o més. Cada casella és d’una sola sèrie.','Arrossega el dit de casella en casella: amunt, avall, als costats o en diagonal, canviant de direcció quan vulguis. Es pot llegir en qualsevol sentit.','Les sèries amagades són senceres: dues sèries que es toquen mai no en formen una de més llarga.','Si marques només un tros de 4 o més d’una sèrie, també val, però puntua menys. Les caselles que en sobren s’encenen soles si ja no poden formar cap sèrie.','Una sèrie estrella creua el tauler d’una vora a l’altra i val el doble.','Pistes: «Tipus» et diu de quina sèrie és una casella i «Inici» et mostra on en comença una. Cada pista resta una estrella.','Com més ràpid trobes cada sèrie, més puntua: fins a ×3 si tardes menys de 8 segons des de l’anterior.','Tens 3 vides. Marcar una cosa que no és cap sèrie del tauler en costa una. Sense vides, el tauler s’acaba.',"Si trobes sèries seguides (menys de 15 segons entre una i l’altra) fas ratxa: cada sèrie de la ratxa puntua un 10% més, fins a un 50%. Una errada la trenca.","Cada dia hi ha tres missions. Cada missió feta et dona una pista de regal, que no et resta cap estrella.","Si un dia no jugues el tauler del dia, la protecció salva la ratxa (una vegada per setmana)."],
- shareH:'AnurVeta · Tauler del dia #{n}'},
-es:{sunS:'Domingo',fbT:'¿Qué te ha parecido?',fbIntro:'Tres preguntas rápidas. La respuesta la envías tú, por WhatsApp o donde quieras: el juego no envía nada solo.',fbQ1:'¿Te engancha?',fbH:['Nada','Un poco','Mucho'],fbQ2:'¿Qué es lo que más te gusta?',fbLikes:['Encontrar series','La racha','El Sin fin','El tablero del día','Los retos','El álbum','La música'],fbQ3:'¿Qué cambiarías o qué te ha costado?',fbSum:'Se añade esto (solo lo ves tú hasta que lo envíes)',fbSend:'Enviar',fbHead:'AnurVeta · mi opinión (v{v})',fbL1:'Me engancha: {a}',fbL2:'Me gusta: {a}',fbL3:'Cambiaría: {a}',fbStat:'Nivel {l} · {p}/{P} patrones · {d} tableros del día · Sin fin {i}',fbThanks:'¡Gracias! 💜',instL:'La app',instB:'Instalar AnurVeta',instIos:'En el iPhone: toca Compartir ⬆︎ y luego «Añadir a pantalla de inicio».',instOk:'Ya la tienes instalada. Funciona también sin conexión.',instAnd:'Queda en la pantalla de inicio, como una app, y funciona sin conexión.',sun:'Gran tablero del domingo',sunTag:'Puntos ×2',sunSub:'7×7 · puntos ×2 · 🎁 +2',sunDone:'Hecho · {s} puntos',sunGift:'Tablero del domingo hecho: ¡🎁 +2 pistas de regalo!',me:'Tu ficha',meQ:'¿Cómo te llamas?',meName:'Tu nombre',meAv:'Avatar',avIni:'Inicial',avNum:'Número',avColH:'Los colores de los mundos a los que has llegado',saveB:'Guardar',notNow:'Ahora no',edit:'Editar',player:'Jugador',acc:'Tu cuenta',accLocal:'El progreso se guarda solo en este móvil.',accApple:'Continuar con Apple',accGoogle:'Continuar con Google',accSoon:'Apple y Google llegarán con la app.',rep:'Reta a alguien',repBack:'Devuélvele el reto',repBy:'{n} te reta',repBeat:'Supera {s} puntos',repBeatL:'puntos que superar',repPlay:'Jugar',repLine:'Reto de {n}: supera {s}',repAhead:'¡Ya superas a {n}!',repWin:'¡Has ganado el reto de {n}!',repLose:'{n} gana por {p} puntos',repLoseT:'{n} gana: mismos puntos, menos tiempo',repLoseB:'{n} gana: mismos puntos, más tableros',repTie:'¡Empate exacto!',repMine:'Este reto es tuyo. Envíaselo a alguien.',repBad:'Este enlace de reto no funciona.',repShare:'Compartir',repSent:'Enlace copiado. ¡Envíalo!',repHead:'{n} te reta en AnurVeta',repTxt:'supera {s} puntos',repDone:'Ya lo has jugado: {s} puntos. Ahora es por diversión.',repFirst:'Solo cuenta el primer intento.',nearTie:'¡Has igualado tu récord!',comboL:"Racha",comboBroke:"Racha rota",comboG:"Racha ×{c}",inf:"Sin fin",infSub:"Récord {s}",infNone:"Tableros seguidos",infK:"Tablero {n}",infNext:"¡Tablero {n}!",infLife:"+1 vida",infEndT:"Fin de la partida",infBoards:"tableros",infRec:"récord",infAgain:"Otra vez",misT:"Misiones de hoy",misSub:"{a}/3 hechas · 🎁 {g}",misDone:"¡Misión hecha! +1 pista de regalo",misAll:"¡Todas las misiones hechas! +1 pista más",misHow:"Cada misión te da una pista de regalo, que no te resta ninguna estrella. Si las haces todas, una más. Mañana hay nuevas.",giftUsed:"Pista de regalo: no te resta ninguna estrella.",misN:{"star": "Encuentra una serie estrella", "nohint": "Acaba un tablero sin pistas", "combo3": "Haz una racha de ×3", "daily": "Juega el tablero del día", "ser10": "Encuentra 10 series", "fast5": "Encuentra una serie en menos de 5 segundos", "inf3": "Llega al tablero 3 del Sin fin", "life3": "Acaba un tablero sin perder ninguna vida"},revK:"¡Cromo nuevo!",revTap:"Toca para continuar",nearOne:"¡Solo te faltaba 1 serie!",nearN:"Te faltaban {n} series.",nearRec:"¡Récord nuevo en este nivel!",nearPts:"Te faltan {p} puntos para tu récord ({b}).",nearLife:"¡Te has salvado con la última vida!",nearWorld:"Te faltan {n} ★ para completar el mundo {w}.",nearInfRec:"¡Récord nuevo! Tableros: {n}",nearInfPts:"A {p} puntos de tu récord.",nearInfB:"A {n} de tu récord de tableros.",frzSaved:"¡La protección ha salvado tu racha!",frzT:"Protección de la racha: si un día no juegas, la racha no se pierde (una vez por semana).",tDo:["Ahora tú: arrastra el dedo por una serie del tablero.", "Ahora tú: haz el camino 5 10 15 20 25.", "Ahora tú: encuentra las dos series de verdad.", "Ahora tú: marca la serie estrella.", "Ahora tú: encuentra una serie, cuanto más rápido mejor.", "Ahora tú: toca «Tipo» o «Inicio»."],tWatch:"Mira cómo se hace…",tOk:"¡Muy bien! Ya puedes pasar al siguiente.",tAgain:"¡Casi! Vuelve a probar.",tDecoy:"Eso es un cebo: ¡pierdes una vida!",tAgainPath:"¡Casi! Sigue 5, 10, 15, 20 y 25.",albTiers:["Para empezar", "Saltos", "Que crecen", "Especiales"],albLocked:"Aún no la has encontrado. Sale en los tableros de dificultad {n}: sigue jugando y aparecerá.",albNew:"Nuevo",albTier:"Dificultad {n}",albOf:"{a} de {b}",albCount:"Toca un cromo para verlo. Cada serie nueva que encuentras se añade aquí.",tSkip:"Saltar",tAll:"Todas las reglas",tNextB:"Siguiente",tGo:"¡A jugar!",tut:[["Encuentra las series escondidas", "El tablero está hecho de series de 4 números o más. Cada casilla es de una sola serie. ¡Encuéntralas todas!"], ["Arrastra el dedo", "De casilla en casilla: arriba, abajo, a los lados o en diagonal, girando cuando quieras. Se lee en los dos sentidos."], ["Cuidado con los cebos", "Un cebo parece una serie, pero no es de las escondidas: cuesta una vida, y tienes 3. Dos series que se tocan no forman una más larga."], ["La serie estrella", "Cruza el tablero de un borde al otro y vale el doble."], ["Cuanto más rápido, más puntos", "Si encuentras la siguiente serie en menos de 8 segundos, puntúa ×3. Después baja poco a poco hasta ×1."], ["Si te atascas, pistas", "«Tipo» te dice de qué serie es una casilla e «Inicio» te muestra dónde empieza una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "cuadrados", "primos", "de 5 en 5", "cebo", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipo: cuadrados", "Inicio"],tagline:'Encuentra las series escondidas.',play:'Jugar',albSub:'Los patrones que has encontrado',pts:'puntos',hintsL:'Pistas',menu:'Menú',settings:'Ajustes',general:'General',seriesL:'series',foundL:'encontradas',patL:'patrones',newDay:'Tablero nuevo hoy',albHow:'Encuentra esta serie en un tablero.',tBonus:'bonus final',tTime:'tiempo',tLives:'vidas',tHints:'pistas',tSeries:'series',perfect:'¡Perfecto: todas las estrellas!',fewer:'Sin pistas, tendrás las tres estrellas.',lostMsg:'Una casilla que no es de ninguna serie cuesta una vida.',winT:'¡Resuelto!',lostT:'Sin vidas',dailyK:'Tablero del día #{n}',daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega',modeL:'Modo',langL:'Idioma',hType:'Tipo',hStart:'Inicio',restart:'Empezar de nuevo',copy:'Copiar el resultado',home:'Inicio',close:'Cerrar',
+ shareH:'Anur Veta · Tauler del dia #{n}'},
+es:{sunS:'Domingo',fbT:'¿Qué te ha parecido?',fbIntro:'Tres preguntas rápidas. La respuesta la envías tú, por WhatsApp o donde quieras: el juego no envía nada solo.',fbQ1:'¿Te engancha?',fbH:['Nada','Un poco','Mucho'],fbQ2:'¿Qué es lo que más te gusta?',fbLikes:['Encontrar series','La racha','El Sin fin','El tablero del día','Los retos','El álbum','La música'],fbQ3:'¿Qué cambiarías o qué te ha costado?',fbSum:'Se añade esto (solo lo ves tú hasta que lo envíes)',fbSend:'Envíalo',fbHead:'Anur Veta · mi opinión (v{v})',fbL1:'Me engancha: {a}',fbL2:'Me gusta: {a}',fbL3:'Cambiaría: {a}',fbStat:'Nivel {l} · {p}/{P} patrones · {d} tableros del día · Sin fin {i}',fbThanks:'¡Gracias! 💜',instL:'La app',instB:'Instala Anur Veta',instIos:'En el iPhone: toca Compartir ⬆︎ y luego «Añadir a pantalla de inicio».',instOk:'Ya la tienes instalada. Funciona también sin conexión.',instAnd:'Queda en la pantalla de inicio, como una app, y funciona sin conexión.',sun:'Gran tablero del domingo',sunTag:'Puntos ×2',sunSub:'7×7 · puntos ×2 · 🎁 +2',sunDone:'Hecho · {s} puntos',sunGift:'Tablero del domingo hecho: ¡🎁 +2 pistas de regalo!',me:'Tu ficha',meQ:'¿Cómo te llamas?',meName:'Tu nombre',meAv:'Avatar',avIni:'Inicial',avNum:'Número',avColH:'Los colores de los mundos a los que has llegado',saveB:'Guarda',notNow:'Ahora no',edit:'Edita',player:'Jugador',acc:'Tu cuenta',accLocal:'El progreso se guarda solo en este móvil.',accApple:'Continuar con Apple',accGoogle:'Continuar con Google',accSoon:'Apple y Google llegarán con la app.',rep:'Reta a alguien',repBack:'Devuélvele el reto',repBy:'{n} te reta',repBeat:'Supera {s} puntos',repBeatL:'puntos que superar',repPlay:'Juega',repLine:'Reto de {n}: supera {s}',repAhead:'¡Ya superas a {n}!',repWin:'¡Has ganado el reto de {n}!',repLose:'{n} gana por {p} puntos',repLoseT:'{n} gana: mismos puntos, menos tiempo',repLoseB:'{n} gana: mismos puntos, más tableros',repTie:'¡Empate exacto!',repMine:'Este reto es tuyo. Envíaselo a alguien.',repBad:'Este enlace de reto no funciona.',repShare:'Comparte',repSent:'Enlace copiado. ¡Envíalo!',repHead:'{n} te reta en Anur Veta',repTxt:'supera {s} puntos',repDone:'Ya lo has jugado: {s} puntos. Ahora es por diversión.',repFirst:'Solo cuenta el primer intento.',nearTie:'¡Has igualado tu récord!',comboL:"Racha",comboBroke:"Racha rota",comboG:"Racha ×{c}",inf:"Sin fin",infSub:"Récord {s}",infNone:"Tableros seguidos",infK:"Tablero {n}",infNext:"¡Tablero {n}!",infLife:"+1 vida",infEndT:"Fin de la partida",infBoards:"tableros",infRec:"récord",infAgain:"Otra vez",misT:"Misiones de hoy",misSub:"{a}/3 hechas · 🎁 {g}",misDone:"¡Misión hecha! +1 pista de regalo",misAll:"¡Todas las misiones hechas! +1 pista más",misHow:"Cada misión te da una pista de regalo, que no te resta ninguna estrella. Si las haces todas, una más. Mañana hay nuevas.",giftUsed:"Pista de regalo: no te resta ninguna estrella.",misN:{"star": "Encuentra una serie estrella", "nohint": "Acaba un tablero sin pistas", "combo3": "Haz una racha de ×3", "daily": "Juega el tablero del día", "ser10": "Encuentra 10 series", "fast5": "Encuentra una serie en menos de 5 segundos", "inf3": "Llega al tablero 3 del Sin fin", "life3": "Acaba un tablero sin perder ninguna vida"},revK:"¡Cromo nuevo!",revTap:"Toca para continuar",nearOne:"¡Solo te faltaba 1 serie!",nearN:"Te faltaban {n} series.",nearRec:"¡Récord nuevo en este nivel!",nearPts:"Te faltan {p} puntos para tu récord ({b}).",nearLife:"¡Te has salvado con la última vida!",nearWorld:"Te faltan {n} ★ para completar el mundo {w}.",nearInfRec:"¡Récord nuevo! Tableros: {n}",nearInfPts:"A {p} puntos de tu récord.",nearInfB:"A {n} de tu récord de tableros.",frzSaved:"¡La protección ha salvado tu racha!",frzT:"Protección de la racha: si un día no juegas, la racha no se pierde (una vez por semana).",tDo:["Ahora tú: arrastra el dedo por una serie del tablero.", "Ahora tú: haz el camino 5 10 15 20 25.", "Ahora tú: encuentra las dos series de verdad.", "Ahora tú: marca la serie estrella.", "Ahora tú: encuentra una serie, cuanto más rápido mejor.", "Ahora tú: toca «Tipo» o «Inicio»."],tWatch:"Mira cómo se hace…",tOk:"¡Muy bien! Ya puedes pasar al siguiente.",tAgain:"¡Casi! Vuelve a probar.",tDecoy:"Eso es un cebo: ¡pierdes una vida!",tAgainPath:"¡Casi! Sigue 5, 10, 15, 20 y 25.",albTiers:["Para empezar", "Saltos", "Que crecen", "Especiales"],albLocked:"Aún no la has encontrado. Sale en los tableros de dificultad {n}: sigue jugando y aparecerá.",albNew:"Nuevo",albTier:"Dificultad {n}",albOf:"{a} de {b}",albCount:"Toca un cromo para verlo. Cada serie nueva que encuentras se añade aquí.",tSkip:"Salta",tAll:"Todas las reglas",tNextB:"Siguiente",tGo:"¡A jugar!",tut:[["Encuentra las series escondidas", "El tablero está hecho de series de 4 números o más. Cada casilla es de una sola serie. ¡Encuéntralas todas!"], ["Arrastra el dedo", "De casilla en casilla: arriba, abajo, a los lados o en diagonal, girando cuando quieras. Se lee en los dos sentidos."], ["Cuidado con los cebos", "Un cebo parece una serie, pero no es de las escondidas: cuesta una vida, y tienes 3. Dos series que se tocan no forman una más larga."], ["La serie estrella", "Cruza el tablero de un borde al otro y vale el doble."], ["Cuanto más rápido, más puntos", "Si encuentras la siguiente serie en menos de 8 segundos, puntúa ×3. Después baja poco a poco hasta ×1."], ["Si te atascas, pistas", "«Tipo» te dice de qué serie es una casilla e «Inicio» te muestra dónde empieza una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "cuadrados", "primos", "de 5 en 5", "cebo", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipo: cuadrados", "Inicio"],tagline:'Encuentra las series escondidas.',play:'Juega',albSub:'Los patrones que has encontrado',pts:'puntos',hintsL:'Pistas',menu:'Menú',settings:'Ajustes',general:'General',seriesL:'series',foundL:'encontradas',patL:'patrones',newDay:'Tablero nuevo hoy',albHow:'Encuentra esta serie en un tablero.',tBonus:'bonus final',tTime:'tiempo',tLives:'vidas',tHints:'pistas',tSeries:'series',perfect:'¡Perfecto: todas las estrellas!',fewer:'Sin pistas, tendrás las tres estrellas.',lostMsg:'Una casilla que no es de ninguna serie cuesta una vida.',winT:'¡Resuelto!',lostT:'Sin vidas',dailyK:'Tablero del día #{n}',daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega',modeL:'Modo',langL:'Idioma',hType:'Tipo',hStart:'Inicio',restart:'Empieza de nuevo',copy:'Copia el resultado',home:'Inicio',close:'Cierra',
  easy:'Fácil',normal:'Normal',expert:'Experto',
  helpEasy:'Te decimos qué series hay.',helpNormal:'Te decimos cuántas series hay.',helpExpert:'No te decimos nada, ni si vas bien. Puntúa el doble.',
  soundOn:'Efectos: sí',soundOff:'Efectos: no',musicOn:'Música: sí',musicOff:'Música: no',styleL:'Música y sonido',
@@ -903,8 +987,8 @@ es:{sunS:'Domingo',fbT:'¿Qué te ha parecido?',fbIntro:'Tres preguntas rápidas
  protoAll:'Prototipo: todos los niveles están abiertos para probar la curva.',wInfo:'Tamaño {s}×{s} · patrones hasta el nivel {t} de 4{d}',diagI:' · con diagonales',
  albLock:'Aún no lo has encontrado.',newAlb:'Nuevo en el álbum: {f}',
  rules:['El tablero está partido en series escondidas de 4 números o más. Cada casilla es de una sola serie.','Arrastra el dedo de casilla en casilla: arriba, abajo, a los lados o en diagonal, cambiando de dirección cuando quieras. Se puede leer en cualquier sentido.','Las series escondidas están enteras: dos series que se tocan nunca forman una más larga.','Si marcas solo un trozo de 4 o más de una serie, también vale, pero puntúa menos. Las casillas que sobran se encienden solas si ya no pueden formar ninguna serie.','Una serie estrella cruza el tablero de un borde al otro y vale el doble.','Pistas: «Tipo» te dice de qué serie es una casilla e «Inicio» te muestra dónde empieza una. Cada pista resta una estrella.','Cuanto más rápido encuentras cada serie, más puntúa: hasta ×3 si tardas menos de 8 segundos desde la anterior.','Tienes 3 vidas. Marcar algo que no es una serie del tablero cuesta una. Sin vidas, el tablero se acaba.',"Si encuentras series seguidas (menos de 15 segundos entre una y otra) haces racha: cada serie de la racha puntúa un 10% más, hasta un 50%. Un fallo la rompe.","Cada día hay tres misiones. Cada misión hecha te da una pista de regalo, que no te resta ninguna estrella.","Si un día no juegas el tablero del día, la protección salva la racha (una vez por semana)."],
- shareH:'AnurVeta · Tablero del día #{n}'},
-en:{sunS:'Sunday',fbT:'What did you think?',fbIntro:'Three quick questions. You send the answer yourself, by WhatsApp or wherever you like: the game never sends anything on its own.',fbQ1:'Does it hook you?',fbH:['Not at all','A bit','A lot'],fbQ2:'What do you like most?',fbLikes:['Finding series','The streak','Endless','The daily board','Challenges','The album','The music'],fbQ3:'What would you change, or what was hard?',fbSum:'This gets added (only you see it until you send it)',fbSend:'Send it',fbHead:'AnurVeta · my feedback (v{v})',fbL1:'Hooked: {a}',fbL2:'I like: {a}',fbL3:'I’d change: {a}',fbStat:'Level {l} · {p}/{P} patterns · {d} daily boards · Endless {i}',fbThanks:'Thank you! 💜',instL:'The app',instB:'Install AnurVeta',instIos:'On iPhone: tap Share ⬆︎ and then “Add to Home Screen”.',instOk:'It’s installed. It works offline too.',instAnd:'It sits on your home screen like an app and works offline.',sun:'Big Sunday board',sunTag:'Points ×2',sunSub:'7×7 · points ×2 · 🎁 +2',sunDone:'Done · {s} points',sunGift:'Sunday board done: 🎁 +2 gift hints!',me:'Your card',meQ:'What’s your name?',meName:'Your name',meAv:'Avatar',avIni:'Initial',avNum:'Number',avColH:'Colours of the worlds you’ve reached',saveB:'Save',notNow:'Not now',edit:'Edit',player:'Player',acc:'Your account',accLocal:'Progress is saved on this phone only.',accApple:'Continue with Apple',accGoogle:'Continue with Google',accSoon:'Apple and Google are coming with the app.',rep:'Challenge someone',repBack:'Challenge them back',repBy:'{n} challenges you',repBeat:'Beat {s} points',repBeatL:'points to beat',repPlay:'Play',repLine:'{n}’s challenge: beat {s}',repAhead:'You’re ahead of {n}!',repWin:'You beat {n}’s challenge!',repLose:'{n} wins by {p} points',repLoseT:'{n} wins: same points, less time',repLoseB:'{n} wins: same points, more boards',repTie:'Dead heat!',repMine:'This challenge is yours. Send it to someone.',repBad:'This challenge link doesn’t work.',repShare:'Share',repSent:'Link copied. Send it!',repHead:'{n} challenges you on AnurVeta',repTxt:'beat {s} points',repDone:'You’ve played it: {s} points. Now it’s just for fun.',repFirst:'Only your first try counts.',nearTie:'You matched your best!',comboL:"Streak",comboBroke:"Streak broken",comboG:"Streak ×{c}",inf:"Endless",infSub:"Best {s}",infNone:"Boards in a row",infK:"Board {n}",infNext:"Board {n}!",infLife:"+1 life",infEndT:"Game over",infBoards:"boards",infRec:"best",infAgain:"Again",misT:"Today’s missions",misSub:"{a}/3 done · 🎁 {g}",misDone:"Mission done! +1 free hint",misAll:"All missions done! +1 more hint",misHow:"Each mission gives you a free hint that costs no star. Do all three for one more. New ones tomorrow.",giftUsed:"Free hint: it costs no star.",misN:{"star": "Find a star series", "nohint": "Finish a board without hints", "combo3": "Get a ×3 streak", "daily": "Play the daily board", "ser10": "Find 10 series", "fast5": "Find a series in under 5 seconds", "inf3": "Reach board 3 in Endless", "life3": "Finish a board without losing a life"},revK:"New card!",revTap:"Tap to continue",nearOne:"Just 1 series to go!",nearN:"{n} series to go.",nearRec:"New best on this level!",nearPts:"{p} points short of your best ({b}).",nearLife:"Saved by your last life!",nearWorld:"{n} ★ to complete world {w}.",nearInfRec:"New best! Boards: {n}",nearInfPts:"{p} points short of your best.",nearInfB:"{n} short of your best board count.",frzSaved:"Your streak shield saved the streak!",frzT:"Streak shield: miss a day and your streak survives (once a week).",tDo:["Your turn: drag your finger along a series on the board.", "Your turn: trace 5 10 15 20 25.", "Your turn: find the two real series.", "Your turn: mark the star series.", "Your turn: find a series, the faster the better.", "Your turn: tap “Type” or “Start”."],tWatch:"Watch how it’s done…",tOk:"Well done! On to the next one.",tAgain:"Almost! Try again.",tDecoy:"That’s a decoy: you lose a life!",tAgainPath:"Almost! Follow 5, 10, 15, 20 and 25.",albTiers:["Getting started", "Jumps", "Growing", "Special"],albLocked:"Not found yet. It shows up on difficulty {n} boards: keep playing and it will appear.",albNew:"New",albTier:"Difficulty {n}",albOf:"{a} of {b}",albCount:"Tap a card to see it. Every new series you find is added here.",tSkip:"Skip",tAll:"All the rules",tNextB:"Next",tGo:"Let’s play!",tut:[["Find the hidden series", "The board is made of number series, 4 or more long. Every cell belongs to just one. Find them all!"], ["Drag your finger", "Cell to cell: up, down, sideways or diagonally, turning whenever you like. It reads either way."], ["Watch out for decoys", "A decoy looks like a series but isn’t one of the hidden ones: it costs a life, and you have 3. Two series that touch never make a longer one."], ["The star series", "It crosses the board edge to edge and scores double."], ["Faster means more points", "Find the next series within 8 seconds and it scores ×3. Then it slowly drops to ×1."], ["Stuck? Hints", "“Type” tells you which series a cell belongs to, “Start” shows where one begins. Each hint costs a star."]],tutN:["by 3s", "doubles", "squares", "primes", "by 5s", "decoy", "Fibonacci", "by 4s", "by 7s", "Type: squares", "Start"],tagline:'Find the hidden series.',play:'Play',albSub:'The patterns you’ve found',pts:'points',hintsL:'Hints',menu:'Menu',settings:'Settings',general:'General',seriesL:'series',foundL:'found',patL:'patterns',newDay:'New board today',albHow:'Find this series on a board.',tBonus:'end bonus',tTime:'time',tLives:'lives',tHints:'hints',tSeries:'series',perfect:'Perfect: all the stars!',fewer:'Without hints you get all three stars.',lostMsg:'Marking something that isn’t a series costs a life.',winT:'Solved!',lostT:'Out of lives',dailyK:'Daily board #{n}',daily:'Daily board',levels:'Levels',album:'Album',how:'How to play',modeL:'Mode',langL:'Language',hType:'Type',hStart:'Start',restart:'Start over',copy:'Copy result',home:'Home',close:'Close',
+ shareH:'Anur Veta · Tablero del día #{n}'},
+en:{sunS:'Sunday',fbT:'What did you think?',fbIntro:'Three quick questions. You send the answer yourself, by WhatsApp or wherever you like: the game never sends anything on its own.',fbQ1:'Does it hook you?',fbH:['Not at all','A bit','A lot'],fbQ2:'What do you like most?',fbLikes:['Finding series','The streak','Endless','The daily board','Challenges','The album','The music'],fbQ3:'What would you change, or what was hard?',fbSum:'This gets added (only you see it until you send it)',fbSend:'Send it',fbHead:'Anur Veta · my feedback (v{v})',fbL1:'Hooked: {a}',fbL2:'I like: {a}',fbL3:'I’d change: {a}',fbStat:'Level {l} · {p}/{P} patterns · {d} daily boards · Endless {i}',fbThanks:'Thank you! 💜',instL:'The app',instB:'Install Anur Veta',instIos:'On iPhone: tap Share ⬆︎ and then “Add to Home Screen”.',instOk:'It’s installed. It works offline too.',instAnd:'It sits on your home screen like an app and works offline.',sun:'Big Sunday board',sunTag:'Points ×2',sunSub:'7×7 · points ×2 · 🎁 +2',sunDone:'Done · {s} points',sunGift:'Sunday board done: 🎁 +2 gift hints!',me:'Your card',meQ:'What’s your name?',meName:'Your name',meAv:'Avatar',avIni:'Initial',avNum:'Number',avColH:'Colours of the worlds you’ve reached',saveB:'Save',notNow:'Not now',edit:'Edit',player:'Player',acc:'Your account',accLocal:'Progress is saved on this phone only.',accApple:'Continue with Apple',accGoogle:'Continue with Google',accSoon:'Apple and Google are coming with the app.',rep:'Challenge someone',repBack:'Challenge them back',repBy:'{n} challenges you',repBeat:'Beat {s} points',repBeatL:'points to beat',repPlay:'Play',repLine:'{n}’s challenge: beat {s}',repAhead:'You’re ahead of {n}!',repWin:'You beat {n}’s challenge!',repLose:'{n} wins by {p} points',repLoseT:'{n} wins: same points, less time',repLoseB:'{n} wins: same points, more boards',repTie:'Dead heat!',repMine:'This challenge is yours. Send it to someone.',repBad:'This challenge link doesn’t work.',repShare:'Share',repSent:'Link copied. Send it!',repHead:'{n} challenges you on Anur Veta',repTxt:'beat {s} points',repDone:'You’ve played it: {s} points. Now it’s just for fun.',repFirst:'Only your first try counts.',nearTie:'You matched your best!',comboL:"Streak",comboBroke:"Streak broken",comboG:"Streak ×{c}",inf:"Endless",infSub:"Best {s}",infNone:"Boards in a row",infK:"Board {n}",infNext:"Board {n}!",infLife:"+1 life",infEndT:"Game over",infBoards:"boards",infRec:"best",infAgain:"Again",misT:"Today’s missions",misSub:"{a}/3 done · 🎁 {g}",misDone:"Mission done! +1 free hint",misAll:"All missions done! +1 more hint",misHow:"Each mission gives you a free hint that costs no star. Do all three for one more. New ones tomorrow.",giftUsed:"Free hint: it costs no star.",misN:{"star": "Find a star series", "nohint": "Finish a board without hints", "combo3": "Get a ×3 streak", "daily": "Play the daily board", "ser10": "Find 10 series", "fast5": "Find a series in under 5 seconds", "inf3": "Reach board 3 in Endless", "life3": "Finish a board without losing a life"},revK:"New card!",revTap:"Tap to continue",nearOne:"Just 1 series to go!",nearN:"{n} series to go.",nearRec:"New best on this level!",nearPts:"{p} points short of your best ({b}).",nearLife:"Saved by your last life!",nearWorld:"{n} ★ to complete world {w}.",nearInfRec:"New best! Boards: {n}",nearInfPts:"{p} points short of your best.",nearInfB:"{n} short of your best board count.",frzSaved:"Your streak shield saved the streak!",frzT:"Streak shield: miss a day and your streak survives (once a week).",tDo:["Your turn: drag your finger along a series on the board.", "Your turn: trace 5 10 15 20 25.", "Your turn: find the two real series.", "Your turn: mark the star series.", "Your turn: find a series, the faster the better.", "Your turn: tap “Type” or “Start”."],tWatch:"Watch how it’s done…",tOk:"Well done! On to the next one.",tAgain:"Almost! Try again.",tDecoy:"That’s a decoy: you lose a life!",tAgainPath:"Almost! Follow 5, 10, 15, 20 and 25.",albTiers:["Getting started", "Jumps", "Growing", "Special"],albLocked:"Not found yet. It shows up on difficulty {n} boards: keep playing and it will appear.",albNew:"New",albTier:"Difficulty {n}",albOf:"{a} of {b}",albCount:"Tap a card to see it. Every new series you find is added here.",tSkip:"Skip",tAll:"All the rules",tNextB:"Next",tGo:"Let’s play!",tut:[["Find the hidden series", "The board is made of number series, 4 or more long. Every cell belongs to just one. Find them all!"], ["Drag your finger", "Cell to cell: up, down, sideways or diagonally, turning whenever you like. It reads either way."], ["Watch out for decoys", "A decoy looks like a series but isn’t one of the hidden ones: it costs a life, and you have 3. Two series that touch never make a longer one."], ["The star series", "It crosses the board edge to edge and scores double."], ["Faster means more points", "Find the next series within 8 seconds and it scores ×3. Then it slowly drops to ×1."], ["Stuck? Hints", "“Type” tells you which series a cell belongs to, “Start” shows where one begins. Each hint costs a star."]],tutN:["by 3s", "doubles", "squares", "primes", "by 5s", "decoy", "Fibonacci", "by 4s", "by 7s", "Type: squares", "Start"],tagline:'Find the hidden series.',play:'Play',albSub:'The patterns you’ve found',pts:'points',hintsL:'Hints',menu:'Menu',settings:'Settings',general:'General',seriesL:'series',foundL:'found',patL:'patterns',newDay:'New board today',albHow:'Find this series on a board.',tBonus:'end bonus',tTime:'time',tLives:'lives',tHints:'hints',tSeries:'series',perfect:'Perfect: all the stars!',fewer:'Without hints you get all three stars.',lostMsg:'Marking something that isn’t a series costs a life.',winT:'Solved!',lostT:'Out of lives',dailyK:'Daily board #{n}',daily:'Daily board',levels:'Levels',album:'Album',how:'How to play',modeL:'Mode',langL:'Language',hType:'Type',hStart:'Start',restart:'Start over',copy:'Copy result',home:'Home',close:'Close',
  easy:'Easy',normal:'Normal',expert:'Expert',
  helpEasy:'We tell you which series are hidden.',helpNormal:'We tell you how many series there are.',helpExpert:'We tell you nothing, not even if you’re close. Double points.',
  soundOn:'Sound effects: on',soundOff:'Sound effects: off',musicOn:'Music: on',musicOff:'Music: off',styleL:'Music and sound',
@@ -918,7 +1002,7 @@ en:{sunS:'Sunday',fbT:'What did you think?',fbIntro:'Three quick questions. You 
  protoAll:'Prototype: every level is open so you can try the curve.',wInfo:'Size {s}×{s} · patterns up to tier {t} of 4{d}',diagI:' · with diagonals',
  albLock:'Not found yet.',newAlb:'New in the album: {f}',
  rules:['The board is split into hidden series of 4 numbers or more. Every cell belongs to exactly one.','Drag from cell to cell: up, down, sideways or diagonally, turning whenever you like. It can read either way.','Hidden series are whole: two series that touch never make a longer one.','Marking just a piece of 4 or more of a series also counts, for fewer points. Leftover cells light up by themselves when they can no longer form a series.','A star series crosses the board edge to edge and scores double.','Hints: “Type” tells you which series a cell belongs to, “Start” shows where one begins. Each hint costs a star.','The faster you find each series, the more it scores: up to ×3 within 8 seconds of the previous one.','You have 3 lives. Marking something that isn’t one of the board’s series costs one. Out of lives, the board is over.',"Find series back to back (under 15 seconds apart) to build a streak: each series in it scores 10% more, up to 50%. A mistake breaks it.","There are three missions every day. Each one gives you a free hint that costs no star.","Miss a day of the daily board and the streak shield keeps your streak (once a week)."],
- shareH:'AnurVeta · Daily board #{n}'}
+ shareH:'Anur Veta · Daily board #{n}'}
 };
 const FN={
 ca:{rep:'Xifres repetides',tpl:'Triples',fact:'Factorials',obl:'Rectangulars',c1:'D’1 en 1',even:'Parells',odd:'Senars',c:'De {n} en {n}',sq:'Quadrats',pow2:'Potències de 2',fib:'Fibonacci',dbl:'Dobles',prime:'Primers',tri:'Triangulars',pal:'Capicues',ds:'Xifres que sumen {n}',dsA:'Xifres que sumen igual',cube:'Cubs'},
@@ -1109,13 +1193,13 @@ function startGame(kind,level,restore,carry,ch){drag=null;closeRev(true);
   const p=kind==='daily'?E.dailyParams():sun?E.sundayParams():E.levelParams(inf?Math.min(1000,4+(level-1)*4):level);
   const b=E.generate(seed,p);
   G={kind,level,board:b,p,mode:ch?ch.m:kind==='daily'||sun?'normal':S.mode,ch,pieces:b.series.map((s,i)=>({cells:s.cells.slice(),orig:i,found:false,auto:false})),order:[],score:0,shown:0,hints:0,lives:3,el:0,lastFind:0,failed:false,hintMode:false,typeCells:{},startCells:{},usedOn:{},over:false,day,combo:0,maxCombo:0,paused:false};
-  if(inf)Object.assign(G,{run:carry.run,score:carry.score,shown:carry.score,lives:carry.lives,el:carry.el,lastFind:carry.el});
+  if(inf)Object.assign(G,{run:carry.run,score:carry.score,shown:carry.score,lives:carry.lives,el:carry.el,lastFind:carry.el,second:!!carry.second,recShown:!!carry.rec});
   if(restore&&restore.seed===seed&&restore.pieces){Object.assign(G,{pieces:restore.pieces,order:restore.order,score:restore.score,shown:restore.score,hints:restore.hints,lives:restore.lives??3,el:restore.el||0,lastFind:restore.lastFind||0})}
   G.seed=seed;
   if(kind==='level'&&!ch){S.level=level;save()}
   if(inf&&level>=3)misAdd('inf3');
   setWC(kind==='daily'?DAILYC:sun?SUNC:inf?WORLDS[(level-1)%WORLDS.length][0]:wCol(G.p.world));
-  $('giant').innerHTML='';buildBoard();show('game');refresh();toast('');
+  $('giant').innerHTML='';buildBoard();show('game');refresh();toast('');$('score').classList.toggle('rec',!!G.recShown);
 }
 function buildBoard(){
   const b=G.board;
@@ -1177,6 +1261,7 @@ function refresh(){
     info.innerHTML=idx.map(i=>{const s=b.series[i];return `<span class="tag${s.star?' star':''}${origDone(i)?' done':''}">${s.star?'★ ':''}${esc(famName(s.fam,s.cells.map(c=>b.grid[c])))}</span>`}).join('');
   }else info.innerHTML=`<span class="count">${esc(t(G.mode==='normal'?'helpNormal':'helpExpert'))}</span>`;
   $('hType').setAttribute('aria-pressed',G.hintMode?'true':'false');
+  a11y14();
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const starsNow=()=>Math.max(1,3-G.hints);
@@ -1255,7 +1340,7 @@ function take(pi,cells,part){
   const cm=1+.1*Math.min(5,G.combo-1);
   const pts=Math.round(10*cells.length*TIERM[s.tier]*(s.star?2:1)*sp*cm*MODEM[G.mode]*(G.kind==='sun'?2:1));
   misAdd('ser10');if(s.star&&!part)misAdd('star');if(gap<5000)misAdd('fast5');if(G.combo>=3)misAdd('combo3');
-  G.score+=pts;G.order.push({o,hint:!!G.usedOn[o],part});
+  G.score+=pts;G.order.push({o,hint:!!G.usedOn[o],part,cells:cells.slice(),pts,at:G.el});
   let fresh=false;if(!S.album[s.fam]){S.album[s.fam]=1;fresh=true;save()}
   refresh();
   // efectes: il·luminació en cadena, notes que pugen, partícules, número gegant, compte en directe
@@ -1263,9 +1348,8 @@ function take(pi,cells,part){
   lit.forEach((c,k)=>{const el=cellsEl[c];setTimeout(()=>{el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit');note(k+2,0,.22,.13);if(k<cells.length)burst(c,colOf(o))},k*70)});
   const up=2*Math.min(4,G.combo-1);setTimeout(()=>{note(lit.length+4+up,0,.5,.12,'sine');note(lit.length+6+up,.06,.5,.08,'sine');if(G.combo>=3)note(lit.length+9+up,.12,.45,.07,'sine')},lit.length*70);
   const lab=famName(s.fam,vals)+(part?' · '+t('partL',{a:cells.length,b:s.cells.length}):(s.star?' · '+t('starS'):''));
-  giant(lab,'+'+fmt(pts),[sp>1.05?t('fast',{m:dec1(sp)}):'',G.combo>=2?t('comboG',{c:G.combo}):''].filter(Boolean).join(' · '));
+  const gr=grade14(s,part,sp);giant(lab,'+'+fmt(pts),[sp>1.05?t('fast',{m:dec1(sp)}):'',G.combo>=2?t('comboG',{c:G.combo}):''].filter(Boolean).join(' · '),gr);boom14(cells,gr,colOf(o));rec14();
   const pill=$('combo');if(G.combo>=2){pill.classList.remove('up');void pill.offsetWidth;pill.classList.add('up')}
-  if(s.star&&!part){const w=$('wrap');w.classList.remove('shk');void w.offsetWidth;w.classList.add('shk');buzz([40,30,60])}else buzz(25);
   countUp();
   toast(part?(autoCells.length?t('partAuto'):t('partLeft')):fresh?t('newAlb',{f:famName(s.fam,vals)}):t('hit'),'good');
   if(fresh)setTimeout(()=>reveal(s,vals),lit.length*70+450);
@@ -1280,13 +1364,13 @@ setInterval(()=>{const now=performance.now(),dt=now-lastTick;lastTick=now;if(!G|
 function loseLife(){
   G.lives=Math.max(0,G.lives-1);refresh();
   const l=$('lives'),w=$('wrap');[l,w].forEach(e=>{e.classList.remove('hurt');void e.offsetWidth;e.classList.add('hurt')});buzz([60,40,60]);crack();
-  if(!G.lives){G.over=true;G.failed=true;setTimeout(lost,900)}
+  if(!G.lives){if(G.kind==='inf'&&!G.second&&!G.ch){G.paused=true;G.over=true;setTimeout(offerSecond14,800);return}G.over=true;G.failed=true;setTimeout(lost,900)}
 }
 function lost(){
   const b=G.board,nf=b.series.filter((s,o)=>origDone(o)).length;
   G.res={s:G.score,e:G.el,b:Math.max(0,G.level-1),st:0};
   if(G.kind==='sun'&&!S.sun[G.day]&&G.day===today()){S.sun[G.day]={score:G.score,stars:0,time:G.el,failed:true};save()}
-  if(G.kind==='daily'&&!S.daily[G.day]&&G.day===today()){bumpStreak(G.day);S.daily[G.day]={score:G.score,stars:0,time:G.el,failed:true};misAdd('daily');save()}
+  if(G.kind==='daily'&&!S.daily[G.day]&&G.day===today()){bumpStreak(G.day);G.prize=prize14();S.daily[G.day]={score:G.score,stars:0,time:G.el,failed:true};misAdd('daily');save()}
   if(G.kind==='inf'){lostInf();return}
   endCard({near:true,title:t('lostT'),stars:0,tiles:[[nf+'/'+b.series.length,t('tSeries'),'#B563F0'],[clock(G.el),t('tTime'),'#3FB6E0'],[G.hints,t('tHints'),'#F2B92C']],
     msg:nearMsg(false),main:G.ch?t('repBack'):G.kind!=='level'?null:t('retry'),share:G.kind==='daily'&&!G.ch?shareText(0,G.el):null,again:false});
@@ -1305,10 +1389,11 @@ function endCard(o){
   $('endAgain').hidden=!o.again;$('endHome').textContent=t('menu');
   const rp=$('endRep');rp.hidden=!G.ch;if(G.ch){const r=chResult();rp.textContent=r.msg;rp.classList.toggle('lose',r.w<0)}
   const rb=$('endRepB');rb.hidden=!!G.ch;rb.innerHTML='⚔ '+esc(t('rep'))+'<span class="plus">PLUS</span>';
-  openM('mEnd');musicDuck(true);
+  end14();openM('mEnd');musicDuck(true);
 }
 let giantT=0;
-function giant(l,n,c){const g=$('giant');clearTimeout(giantT);giantT=setTimeout(()=>{g.innerHTML=''},1400);g.innerHTML=`<div><div class="gl">${esc(l)}</div><div class="gn">${esc(n)}</div><div class="gc">${esc(c)}</div></div>`}
+function giant(l,n,c,gr){const g=$('giant');clearTimeout(giantT);giantT=setTimeout(()=>{g.innerHTML=''},1500);const p=gr==null?'':t('praise')[gr];
+  g.innerHTML=`<div class="g14 gg${gr??1}">${p?`<div class="gp">${esc(p)}</div>`:''}<div class="gl">${esc(l)}</div><div class="gn">${esc(n)}</div><div class="gc">${esc(c)}</div></div>`}
 function burst(c,col){
   const w=$('wrap'),br=w.getBoundingClientRect(),r=cellsEl[c].getBoundingClientRect();
   for(let k=0;k<9;k++){const p=document.createElement('i');p.className='pt';p.style.background=col;p.style.left=(r.left-br.left+r.width/2-4)+'px';p.style.top=(r.top-br.top+r.height/2-4)+'px';const a=Math.random()*6.28,d=30+Math.random()*50;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');w.appendChild(p);setTimeout(()=>p.remove(),850)}
@@ -1343,7 +1428,7 @@ function finish(){
   if(G.kind==='inf'){nextInf(bonus);return}
   if(G.kind==='level'){if(!G.ch){const k=G.level;S.best[k]=Math.max(S.best[k]||0,st);S.level=Math.min(1000,Math.max(S.level,k+1))}}
   else if(G.kind==='sun'){if(!S.sun[G.day]&&(!G.ch||G.day===today())){S.sun[G.day]={score:G.score,stars:st,time:el};S.gifts+=2;G.sunGift=true}}
-  else if(!G.ch||(G.day===today()&&!S.daily[G.day])){if(!S.daily[G.day])bumpStreak(G.day);S.daily[G.day]={score:G.score,stars:st,time:el};misAdd('daily')}
+  else if(!G.ch||(G.day===today()&&!S.daily[G.day])){if(!S.daily[G.day]){bumpStreak(G.day);G.prize=prize14()}S.daily[G.day]={score:G.score,stars:st,time:el};misAdd('daily')}
   if(!G.hints)misAdd('nohint');if(G.lives===3)misAdd('life3');
   G.res={s:G.score,e:el,b:0,st};
   const nm=G.ch?'':nearMsg(true);save();
@@ -1351,7 +1436,7 @@ function finish(){
     msg:nm||(st===3?t('perfect'):t('fewer')),near:!!nm,main:G.ch?t('repBack'):G.kind!=='level'?null:t('level',{n:Math.min(1000,G.level+1)})+' ›',share:G.kind==='daily'&&!G.ch?shareText(st,el):null,again:G.kind==='level'&&!G.ch});
   if(G.sunGift)setTimeout(()=>{$('endMeta').textContent=t('sunGift');$('endMeta').classList.add('near')},900);
   let v=0;const to=G.score,t0=performance.now()+500;const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/1100));v=to*(1-Math.pow(1-k,3));$('endSc').textContent=fmt(v);if(k<1)requestAnimationFrame(step)};$('endSc').textContent='0';requestAnimationFrame(step);
-  [0,1,2,3,4,5,6].forEach(k=>note(k*2,k*.08,.35,.1,'sine'));
+  jingle14();
 }
 function shareText(st,el){
   const em={1:'🟦',2:'🟩',3:'🟪',4:'🟧'};
@@ -1436,7 +1521,7 @@ $('bInf').onclick=startInf;
 function nextInf(bonus){const n=G.level;let lv=G.lives;
   const life=n%3===0&&lv<3;if(life)lv++;
   giant(t('infNext',{n:n+1}),'+'+fmt(bonus),life?t('infLife')+' ♥':'');countUp();[0,2,4,7].forEach((k,j)=>note(k+5,j*.08,.3,.1,'sine'));
-  const c={run:G.run,score:G.score,lives:lv,el:G.el,ch:G.ch};setTimeout(()=>{if(G&&G.kind==='inf'&&G.level===n&&$('game').classList.contains('on'))startGame('inf',n+1,null,c)},1700)}
+  rec14();const c={run:G.run,score:G.score,lives:lv,el:G.el,ch:G.ch,second:G.second,rec:G.recShown};setTimeout(()=>{if(G&&G.kind==='inf'&&G.level===n&&$('game').classList.contains('on'))startGame('inf',n+1,null,c)},1700)}
 function lostInf(){const n=G.level-1,B=S.infBest,rec=G.score>B.score;
   let msg;if(rec)msg=t('nearInfRec',{n});else if(n<B.boards)msg=t('nearInfB',{n:B.boards-n});else msg=t('nearInfPts',{p:fmt(B.score-G.score)});
   G.res={s:G.score,e:G.el,b:n,st:0};
@@ -1547,10 +1632,260 @@ window.addEventListener('appinstalled',()=>{instEv=null;instDraw()});
 $('bInst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;instDraw()};
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!window.claude)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
+/* ---------- 0.14: unificació amb la família Anur ----------
+   Elogis i esclats com a Sigma, «NOU RÈCORD!» en directe, segona oportunitat al Sense fi, temes del tauler i premis
+   de la ratxa, sintonia de Veta, lligues (disseny de Fibonacci, gestos de Mahjong) i clip per compartir. */
+Object.assign(T.ca,{praise:['Molt bé!','Genial!','Brutal!','Increïble!','Llegendari!'],newRec:'NOU RÈCORD!',
+  secT:'Segona oportunitat',secP:'T’has quedat sense vides. Continua amb una vida més: només un cop per partida.',secAd:'A l’app anirà amb un anunci o amb Plus. Al prototip és gratis.',secYes:'Continua amb ♥',secNo:'No, acaba',
+  skinL:'Aparença del tauler',skins:['Clàssic','Vidre','Neó','Caramel'],skinLock:'{n} dies',skinH:'Els temes s’obren amb la ratxa del tauler del dia: 3, 7 i 14 dies. Als 30, un marc daurat per a la teva fitxa. No es perden si trenques la ratxa. Amb Plus, tots oberts.',
+  frameL:'Marc daurat',frameOn:'Marc daurat: sí',frameOff:'Marc daurat: no',prizeNext:'Premi als {n} dies: {p}',prizeAll:'Tens tots els premis',prizeGot:'Premi nou: {p}!',prizeUse:'Posa’l ara',prizeOn:'Posat!',
+  lgT:'Lligues',lgSub:'Amb els teus',lgPlay:'Juga amb la teva gent',lgCreate:'Crea una lliga',lgInvited:'Si algú t’ha convidat, obre l’enllaç que t’ha enviat.',lgEx:'Així es veu una lliga',lgExP:'Exemple',lgExF:'Guanya qui fa més punts al tauler del dia.',
+  you:'Tu',lgName:'Nom de la lliga',lgNameEx:'Per exemple: Família, Feina, Colla',lgMake:'Crea-la',cancel:'Cancel·la',lgOnly:'Només tu · sense connexió',lgInvite:'Convida a la lliga',
+  lgInvTxt:'Juguem a Anur Veta? Fes el tauler del dia i compara la teva puntuació amb la meva a la lliga «{l}».',lgSoon:'Les lligues amb la gent que convidis arribaran amb l’app. Ara compta el teu tauler del dia.',
+  lgPer:['Avui','Setmana','Sempre'],lgEmpty:'Encara no hi ha cap partida en aquest període. Qui jugui primer anirà al davant!',lgHelp:'Toca una lliga per veure-la. Mantén-la premuda i mou-la per canviar l’ordre; mantén-la i deixa-la anar per treure-la.',
+  lgDelQ:'Segur que vols esborrar la lliga «{l}»?',lgDelP:'Si ho fas, es perdrà el progrés.',lgDel:'Esborra',lgDone:'Has esborrat «{l}»',lgOrd:'Ordre desat',lgAdd:'Afegeix una lliga',lgRm:'Treu «{l}»',lgCopied:'Invitació copiada. Envia-la!',
+  clipT:'El teu clip',clipB:'🎬 Fes un clip',clipMaking:'Preparant el clip…',clipShare:'Comparteix el clip',clipSave:'Desa el clip',clipNo:'Aquest navegador no pot fer vídeos.',clipDone:'Ja el tens: les teves millors sèries en un clip.',
+  boardA:'Tauler. Arrossega el dit per les caselles d’una sèrie.',cellF:'trobada',livesA:'{n} vides de 3',prevW:'Món anterior',nextW:'Món següent',backA:'Enrere'});
+Object.assign(T.es,{praise:['¡Muy bien!','¡Genial!','¡Brutal!','¡Increíble!','¡Legendario!'],newRec:'¡NUEVO RÉCORD!',
+  secT:'Segunda oportunidad',secP:'Te has quedado sin vidas. Sigue con una vida más: solo una vez por partida.',secAd:'En la app irá con un anuncio o con Plus. En el prototipo es gratis.',secYes:'Sigue con ♥',secNo:'No, termina',
+  skinL:'Aspecto del tablero',skins:['Clásico','Vidrio','Neón','Caramelo'],skinLock:'{n} días',skinH:'Los temas se abren con la racha del tablero del día: 3, 7 y 14 días. A los 30, un marco dorado para tu ficha. No se pierden si rompes la racha. Con Plus, todos abiertos.',
+  frameL:'Marco dorado',frameOn:'Marco dorado: sí',frameOff:'Marco dorado: no',prizeNext:'Premio a los {n} días: {p}',prizeAll:'Tienes todos los premios',prizeGot:'¡Premio nuevo: {p}!',prizeUse:'Póntelo ahora',prizeOn:'¡Puesto!',
+  lgT:'Ligas',lgSub:'Con los tuyos',lgPlay:'Juega con tu gente',lgCreate:'Crea una liga',lgInvited:'Si alguien te ha invitado, abre el enlace que te ha enviado.',lgEx:'Así se ve una liga',lgExP:'Ejemplo',lgExF:'Gana quien hace más puntos en el tablero del día.',
+  you:'Tú',lgName:'Nombre de la liga',lgNameEx:'Por ejemplo: Familia, Trabajo, Amigos',lgMake:'Créala',cancel:'Cancela',lgOnly:'Solo tú · sin conexión',lgInvite:'Invita a la liga',
+  lgInvTxt:'¿Jugamos a Anur Veta? Haz el tablero del día y compara tu puntuación con la mía en la liga «{l}».',lgSoon:'Las ligas con la gente que invites llegarán con la app. Ahora cuenta tu tablero del día.',
+  lgPer:['Hoy','Semana','Siempre'],lgEmpty:'Todavía no hay ninguna partida en este periodo. ¡Quien juegue primero irá delante!',lgHelp:'Toca una liga para verla. Mantenla pulsada y muévela para cambiar el orden; mantenla y suéltala para quitarla.',
+  lgDelQ:'¿Seguro que quieres borrar la liga «{l}»?',lgDelP:'Si lo haces, se perderá el progreso.',lgDel:'Borra',lgDone:'Has borrado «{l}»',lgOrd:'Orden guardado',lgAdd:'Añade una liga',lgRm:'Quita «{l}»',lgCopied:'Invitación copiada. ¡Envíala!',
+  clipT:'Tu clip',clipB:'🎬 Haz un clip',clipMaking:'Preparando el clip…',clipShare:'Comparte el clip',clipSave:'Guarda el clip',clipNo:'Este navegador no puede hacer vídeos.',clipDone:'Ya lo tienes: tus mejores series en un clip.',
+  boardA:'Tablero. Arrastra el dedo por las casillas de una serie.',cellF:'encontrada',livesA:'{n} vidas de 3',prevW:'Mundo anterior',nextW:'Mundo siguiente',backA:'Atrás'});
+Object.assign(T.en,{praise:['Nice!','Great!','Awesome!','Incredible!','Legendary!'],newRec:'NEW RECORD!',
+  secT:'Second chance',secP:'You’re out of lives. Keep going with one more life: once per run.',secAd:'In the app it will come with an ad or with Plus. In the prototype it’s free.',secYes:'Continue with ♥',secNo:'No, finish',
+  skinL:'Board look',skins:['Classic','Glass','Neon','Candy'],skinLock:'{n} days',skinH:'Looks unlock with your daily-board streak: 3, 7 and 14 days. At 30, a gold frame for your profile. You keep them if the streak breaks. With Plus, all open.',
+  frameL:'Gold frame',frameOn:'Gold frame: on',frameOff:'Gold frame: off',prizeNext:'Prize at {n} days: {p}',prizeAll:'You have every prize',prizeGot:'New prize: {p}!',prizeUse:'Use it now',prizeOn:'Done!',
+  lgT:'Leagues',lgSub:'With friends',lgPlay:'Play with your people',lgCreate:'Create a league',lgInvited:'If someone invited you, open the link they sent you.',lgEx:'This is a league',lgExP:'Example',lgExF:'Whoever scores most on the daily board wins.',
+  you:'You',lgName:'League name',lgNameEx:'For example: Family, Work, Friends',lgMake:'Create it',cancel:'Cancel',lgOnly:'Just you · offline',lgInvite:'Invite to the league',
+  lgInvTxt:'Fancy some Anur Veta? Play the daily board and compare your score with mine in the “{l}” league.',lgSoon:'Leagues with the people you invite will come with the app. For now your daily board counts.',
+  lgPer:['Today','Week','All time'],lgEmpty:'No games in this period yet. Whoever plays first takes the lead!',lgHelp:'Tap a league to see it. Press and hold, then move it to reorder; press, hold and let go to remove it.',
+  lgDelQ:'Delete the league “{l}”?',lgDelP:'If you do, its progress will be lost.',lgDel:'Delete',lgDone:'You deleted “{l}”',lgOrd:'Order saved',lgAdd:'Add a league',lgRm:'Remove “{l}”',lgCopied:'Invite copied. Send it!',
+  clipT:'Your clip',clipB:'🎬 Make a clip',clipMaking:'Making the clip…',clipShare:'Share the clip',clipSave:'Save the clip',clipNo:'This browser can’t make videos.',clipDone:'Here it is: your best series in one clip.',
+  boardA:'Board. Drag across the squares of a series.',cellF:'found',livesA:'{n} lives of 3',prevW:'Previous world',nextW:'Next world',backA:'Back'});
+if(!S.lg)S.lg=[];if(!S.pz)S.pz={};if(!S.skin)S.skin='classic';
+
+/* ---- 9. grau de cada sèrie (0–4) i esclats com a Sigma: espurnes, esclat, anells, flaix, tremolor i vibració ---- */
+function grade14(s,part,sp){if(part)return 0;let g=0;if(sp>=2.8)g++;if(G.combo>=3)g++;if(G.combo>=5)g++;if(s.tier>=3)g++;if(s.star)g=Math.max(g+1,3);return Math.min(4,g)}
+const FIRE=['#FFD9A0','#FFA24D','#E8735A','#FFF1DC'];
+const FX={cv:null,cx:null,ps:[],rings:[],flash:null,raf:0,last:0,dpr:1};
+function fxInit(){if(FX.cv)return;const c=document.createElement('canvas');c.id='fx14';c.setAttribute('aria-hidden','true');document.body.appendChild(c);FX.cv=c;FX.cx=c.getContext('2d');
+  const sz=()=>{FX.dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*FX.dpr;c.height=innerHeight*FX.dpr};sz();addEventListener('resize',sz)}
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+function fxAdd(p){FX.ps.push(p);fxRun()}
+function sparks(x,y,n,v,cols=FIRE){for(let i=0;i<n;i++){const a=-Math.PI/2+rnd(-1.1,1.1),s=v*rnd(.5,1.2);fxAdd({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:600,life:rnd(.5,1),age:0,size:rnd(1.5,3.5),c:pick(cols),add:1})}}
+function burst14(x,y,n,v,k=1,cols=FIRE){for(let i=0;i<n;i++){const a=rnd(0,6.283),s=v*rnd(.3,1.2)*k;fxAdd({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:380,life:rnd(.6,1.5),age:0,size:1.5+rnd(0,3)*k,c:pick(cols),add:1})}}
+function dust(x,y,n,sp=30){for(let i=0;i<n;i++)fxAdd({x:x+rnd(-sp,sp)/2,y:y+rnd(-sp,sp)/4,vx:rnd(-20,20),vy:rnd(-40,-10),g:-10,life:rnd(1,2),age:0,size:rnd(3,8),c:'#8F877B',add:0,a:.5})}
+function shards(x,y,n,k=1,c='#B9B2A6'){for(let i=0;i<n;i++){const a=-Math.PI/2+rnd(-1.5,1.5),s=260*rnd(.4,1.4)*k;fxAdd({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:900,life:rnd(.9,1.5),age:0,size:2.5+rnd(0,3.5)*k,c,add:0,sq:1})}}
+function ring(x,y,r0,v){FX.rings.push({x,y,r0,v,age:0,life:.55});fxRun()}
+function flash14(){FX.flash={age:0,life:.26};fxRun()}
+function fxRun(){if(FX.raf)return;FX.last=performance.now();FX.raf=requestAnimationFrame(fxTick)}
+function fxTick(now){const dt=Math.min(.05,(now-FX.last)/1000);FX.last=now;const c=FX.cx,d=FX.dpr;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,innerWidth,innerHeight);
+  if(FX.flash){const f=FX.flash;f.age+=dt;const k=f.age/f.life;if(k>=1)FX.flash=null;else{c.globalCompositeOperation='source-over';c.fillStyle=k<.23?`rgba(255,246,228,${.9*(1-k)})`:`rgba(255,150,80,${.55*(1-k)})`;c.fillRect(0,0,innerWidth,innerHeight)}}
+  FX.ps=FX.ps.filter(p=>{p.age+=dt;if(p.age>=p.life)return false;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=1-p.age/p.life,r=p.size*(.5+.5*k);
+    c.globalCompositeOperation=p.add?'lighter':'source-over';c.globalAlpha=k*(p.a||1);c.fillStyle=p.c;
+    if(p.sq){c.fillRect(p.x-r,p.y-r,r*2,r*2)}else{c.beginPath();c.arc(p.x,p.y,r,0,6.283);c.fill()}return true});
+  c.globalCompositeOperation='source-over';
+  FX.rings=FX.rings.filter(g=>{g.age+=dt;if(g.age>=g.life)return false;const k=1-g.age/g.life;c.globalAlpha=.8*k;c.strokeStyle='#FFC896';c.lineWidth=3*k;c.beginPath();c.arc(g.x,g.y,g.r0+g.v*g.age,0,6.283);c.stroke();return true});
+  c.globalAlpha=1;
+  if(FX.ps.length||FX.rings.length||FX.flash)FX.raf=requestAnimationFrame(fxTick);else{FX.raf=0;c.clearRect(0,0,innerWidth,innerHeight)}}
+let shk14=0;
+function shake14(g){const A=[0,0,2,4,13][g],D=[1,1,160,240,750][g];if(!A)return;const w=$('wrap'),t0=performance.now();cancelAnimationFrame(shk14);
+  const st=now=>{const dd=now-t0,t=dd/D;if(t>=1){w.style.transform='';return}const k=g===4?Math.exp(-dd/210):1-t;w.style.transform=`translate(${(Math.sin(dd*.21)*A*k).toFixed(2)}px,${(Math.cos(dd*.27)*A*.7*k).toFixed(2)}px)`;shk14=requestAnimationFrame(st)};shk14=requestAnimationFrame(st)}
+function boom14(cells,g,col){buzz([[10],[15],[25],[40],[40,80,40]][g]);if(RM())return;fxInit();
+  let x=0,y=0;cells.forEach(c=>{const r=cellsEl[c].getBoundingClientRect();x+=r.left+r.width/2;y+=r.top+r.height/2});x/=cells.length;y/=cells.length;
+  const w=Math.min(innerWidth,375),mine=[col,'#ffffff',color14(col)];
+  if(g===0){dust(x,y,2);sparks(x,y,6,150,mine)}
+  else if(g===1)sparks(x,y-30,10,170,mine.concat(FIRE));
+  else if(g===2){sparks(x,y,14,230);ring(x,y,18,340)}
+  else if(g===3){burst14(x,y,56,w);dust(x,y,10,220);shards(x,y,12);ring(x,y,24,400)}
+  else{burst14(x,y,150,w,1.5);ring(x,y,40,1040);dust(x,y,22,340);shards(x,y,38,1.5);setTimeout(()=>{burst14(x,y,80,w,1.1);shards(x,y,14,1.1,'#6B645C')},120);flash14()}
+  shake14(g)}
+const color14=c=>/^#/.test(c)?c:'#F2B92C';
+
+/* ---- 10. «NOU RÈCORD!» en directe: Sense fi i nivells (contra el teu millor) ---- */
+function rec14(){if(!G||G.ch||G.recShown)return;const prev=G.kind==='inf'?S.infBest.score:G.kind==='level'?(S.bestSc[G.level]||0):0;if(!prev||G.score<=prev)return;
+  G.recShown=true;const sc=$('score');sc.classList.add('rec');const w=$('wrap'),b=document.createElement('div');b.className='recb';b.textContent=t('newRec');w.appendChild(b);setTimeout(()=>b.remove(),2300);
+  [0,2,4,5,7].forEach((k,j)=>note(7+k,.1+j*.07,.35,.1,'sine'));buzz([20,30,20]);
+  if(!RM()){fxInit();const r=sc.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2,24,260,['#F7D774','#F2B92C','#FFF1DC']);const r2=w.getBoundingClientRect();burst14(r2.left+r2.width/2,r2.top+14,40,220,1,['#F7D774','#F2B92C','#FFF1DC'])}}
+
+/* ---- 15. segona oportunitat al Sense fi (un cop per partida; no n'hi ha al tauler del dia ni als reptes) ---- */
+function offerSecond14(){if(!G)return;$('secYes').textContent=t('secYes');openM('mSec');musicDuck(true)}
+$('secYes').onclick=()=>{closeM('mSec');musicDuck(false);if(!G)return;G.second=true;G.lives=1;G.over=false;G.paused=false;refresh();toast(t('secYes'),'good');[0,2,4].forEach((k,j)=>note(5+k,j*.08,.3,.1,'sine'))};
+$('secNo').onclick=()=>{closeM('mSec');if(!G)return;G.paused=false;G.failed=true;lost()};
+
+/* ---- 11. temes del tauler i premis de la ratxa del dia (3 Vidre, 7 Neó, 14 Caramel, 30 marc daurat) ---- */
+const SKINS=['classic','vidre','neo','caramel'],PRIZES=[[3,'vidre'],[7,'neo'],[14,'caramel'],[30,'gold']];
+const pzName=id=>id==='gold'?t('frameL'):t('skins')[SKINS.indexOf(id)];
+function prize14(){for(const [n,id] of PRIZES)if(S.streak>=n&&!S.pz[id]){S.pz[id]=1;save();return id}return null}
+function setSkin(id){S.skin=id;save();document.body.dataset.skin=id;drawSkins()}
+function drawSkins(){$('skins').innerHTML=SKINS.map((id,i)=>{const n=(PRIZES.find(p=>p[1]===id)||[0])[0],open=!n||S.pz[id];
+    return `<button data-v="${id}" aria-pressed="${S.skin===id}"${open?'':' disabled'}><span class="sk ${id}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t('skins')[i])}${open?'':`<small>🔒 ${esc(t('skinLock',{n}))}</small>`}</button>`}).join('');
+  const fb=$('bFrame');fb.hidden=!S.pz.gold;fb.textContent=S.me.frame===false?t('frameOff'):t('frameOn')}
+$('skins').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;setSkin(b.dataset.v);note(7,0,.2,.1,'sine')};
+$('bFrame').onclick=()=>{S.me.frame=S.me.frame===false;save();drawSkins();drawMe()};
+document.body.dataset.skin=S.skin;
+const myGold=()=>!!S.pz.gold&&S.me.frame!==false;
+const _avH=avH;avH=function(name,a,px,gold){const h=_avH(name,a,px);return gold?h.replace('class="av"','class="av gold"'):h};
+drawMe=function(){$('setAv').innerHTML=avH(myName(),S.me.av,44,myGold());$('setName').textContent=myName()};
+function nextPrize(){const sk=S.streak;for(const [n,id] of PRIZES)if(!S.pz[id])return t('prizeNext',{n,p:pzName(id)});return t('prizeAll')}
+/* final: si la partida del dia t'ha donat un premi, s'anuncia i el pots posar ara mateix */
+function end14(){const id=G&&G.prize,box=$('endPz');box.hidden=!id;
+  if(id){$('endPzT').textContent=t('prizeGot',{p:pzName(id)});const b=$('endPzB');b.textContent=t('prizeUse');b.disabled=false;
+    b.onclick=()=>{if(id==='gold'){S.me.frame=true;save();drawMe()}else setSkin(id);b.textContent=t('prizeOn');b.disabled=true};
+    setTimeout(()=>{[0,4,7,9].forEach((k,j)=>note(9+k,j*.09,.4,.1,'sine'));if(!RM()){fxInit();const r=box.getBoundingClientRect();burst14(r.left+30,r.top+r.height/2,40,200,1,['#F7D774','#F2B92C','#FFF1DC'])}},1300);G.prize=null}
+  const cb=$('endClip');cb.hidden=!(G&&G.order&&G.order.some(o=>o.cells))||!clipOK();cb.textContent=t('clipB');cb.onclick=makeClip}
+
+/* ---- 12. sintonia: el motiu de Veta (re-fa#-la-re) curt i brillant, la icona sonora del joc ---- */
+function jingle14(){if(!sfxOn())return;const g=AU.g,t0=AC.currentTime+.03;
+  [[74,0],[78,.11],[81,.22]].forEach(([m,d])=>{vBell(g,g.sfx,t0+d,m,.7,.11);vGlass(g,g.sfx,t0+d,m+12,.3,.035)});
+  [86,81,78,74].forEach((m,j)=>vBell(g,g.sfx,t0+.38,m,1.8-j*.2,[.14,.07,.06,.05][j]));vBell(g,g.sfx,t0+.38,50,1.4,.06);
+  vGlass(g,g.sfx,t0+.46,98,.9,.04);vGlass(g,g.sfx,t0+.56,93,.8,.03)}
+
+/* ---- 7. accessibilitat: el tauler i els botons d'icona tenen nom, en l'idioma triat ---- */
+function a11y14(){if(!G)return;boardEl.setAttribute('role','group');boardEl.setAttribute('aria-label',t('boardA'));
+  cellsEl.forEach((el,i)=>{const pc=G.pieces[pieceOf(i)];el.setAttribute('role','img');el.setAttribute('aria-label',G.board.grid[i]+(pc.found?', '+t('cellF'):''))});
+  $('lives').setAttribute('aria-label',t('livesA',{n:G.lives}))}
+function home14(){const L=(id,k)=>{const e=$(id);if(e)e.setAttribute('aria-label',t(k))};
+  L('bSet','settings');L('bEmb','album');L('bBack','home');L('bHow2','how');L('wPrev','prevW');L('wNext','nextW');L('tPrev','backA');
+  $('pzNext').textContent=nextPrize();drawSkins();drawMe()}
+
+/* ---- 14. lligues: disseny de Fibonacci, gestos de Mahjong. Toca per triar; mantén i mou per ordenar;
+   mantén i deixa anar perquè surti el «−». Sense lligues, una d'exemple. Al prototip no hi ha servidor: compta el teu tauler del dia. ---- */
+let lgPer=0,lgMinus=null,lgMode=null,lgToastT=0;
+function lgToast(m){const e=$('lgToast');e.textContent=m;clearTimeout(lgToastT);lgToastT=setTimeout(()=>e.textContent='',2600)}
+function lgScore(per){const d=today(),days=Object.keys(S.daily);let w=[];if(per===0)w=[d];else if(per===1){let k=d;for(let i=0;i<7;i++){w.push(k);k=prevDay(k)}}else w=days;
+  return w.reduce((a,k)=>a+(S.daily[k]&&!S.daily[k].failed?S.daily[k].score:0),0)}
+function lgRows(rows){rows.sort((a,b)=>b.s-a.s);return `<div class="lgrows">${rows.map((r,i)=>`<div class="lgrow${r.me?' me':''}${i===0&&r.s>0?' first':''}"><span class="rk">${r.s>0?i+1:'–'}</span>${avH(r.n,r.a,34,r.me&&myGold())}<span class="nm">${esc(r.n)}</span><span class="ps">${fmt(r.s)}</span></div>`).join('')}</div>`}
+function openLg(){lgMinus=null;lgMode=null;drawLg();openM('mLg')}
+function drawLg(){const ch=$('lgChips'),bd=$('lgBody');
+  if(!S.lg.length&&lgMode!=='new'){ch.hidden=true;
+    const mine=lgScore(0)||2640;
+    bd.innerHTML=`<div class="lgbox"><h3>${esc(t('lgPlay'))}</h3><button class="play1" id="lgNew">${esc(t('lgCreate'))}</button><p class="lab">${esc(t('lgInvited'))}</p></div>
+    <div class="lgbox"><div class="lghead"><span class="lgic" aria-hidden="true">🏆</span><div><b>${esc(t('lgEx'))}</b></div><span class="lgpill">${esc(t('lgExP'))}</span></div>
+    ${lgRows([{n:'Marta',s:3420,a:{c:'#EC5FA8'}},{n:'Jordi',s:2980,a:{c:'#3FB6E0'}},{n:t('you'),s:mine,me:1,a:S.me.av},{n:'Pere',s:1910,a:{c:'#19C3A6'}}])}<p class="lab">${esc(t('lgExF'))}</p></div>`;
+    $('lgNew').onclick=()=>{lgMode='new';drawLg()};return}
+  ch.hidden=false;if(!S.lg.some(l=>l.id===S.lgSel))S.lgSel=S.lg[0]&&S.lg[0].id;
+  ch.innerHTML=S.lg.map(l=>`<button class="lgchip" data-id="${l.id}" aria-pressed="${l.id===S.lgSel}" title="${esc(t('lgHelp'))}"><span>${esc(l.name)}</span>${lgMinus===l.id?`<i class="lgx" role="button" tabindex="0" aria-label="${esc(t('lgRm',{l:l.name}))}">−</i>`:''}</button>`).join('')+`<button class="lgchip lgadd" id="lgAddB" aria-label="${esc(t('lgAdd'))}">＋</button>`;
+  if(lgMode==='new'){bd.innerHTML=`<div class="lgbox"><small class="k">${esc(t('lgName'))}</small><input class="inp" id="lgIn" maxlength="24" placeholder="${esc(t('lgNameEx'))}" enterkeyhint="done"><div class="sec"><button class="btn2" id="lgCan">${esc(t('cancel'))}</button><button class="play1" id="lgOk">${esc(t('lgMake'))}</button></div></div>`;
+    const mk=()=>{const n=$('lgIn').value.replace(/\s+/g,' ').trim();if(!n){$('lgIn').focus();return}const l={id:Math.random().toString(36).slice(2,9),name:n.slice(0,24)};S.lg.push(l);S.lgSel=l.id;save();lgMode=null;drawLg();note(7,0,.25,.1,'sine')};
+    $('lgOk').onclick=mk;$('lgIn').onkeydown=e=>{if(e.key==='Enter')mk()};$('lgCan').onclick=()=>{lgMode=null;drawLg()};setTimeout(()=>$('lgIn').focus(),50);return}
+  if(lgMode&&lgMode.del){const l=S.lg.find(x=>x.id===lgMode.del);
+    bd.innerHTML=`<div class="lgq"><b>${esc(t('lgDelQ',{l:l.name}))}</b><p class="lab">${esc(t('lgDelP'))}</p><div class="sec"><button class="btn2" id="lgCan">${esc(t('cancel'))}</button><button class="btn2 del" id="lgDelB">${esc(t('lgDel'))}</button></div></div>`;
+    $('lgCan').onclick=()=>{lgMode=null;lgMinus=null;drawLg()};$('lgDelB').onclick=()=>{S.lg=S.lg.filter(x=>x.id!==l.id);save();lgMode=null;lgMinus=null;drawLg();lgToast(t('lgDone',{l:l.name}))};$('lgDelB').focus();return}
+  const l=S.lg.find(x=>x.id===S.lgSel),s=lgScore(lgPer);
+  bd.innerHTML=`<div class="lgbox"><div class="lghead"><span class="lgic" aria-hidden="true">🏆</span><div><b>${esc(l.name)}</b><small>${esc(t('lgOnly'))}</small></div></div>
+    <div class="seg" id="lgPerS">${t('lgPer').map((p,i)=>`<button data-v="${i}" aria-pressed="${i===lgPer}">${esc(p)}</button>`).join('')}</div>
+    ${s>0?lgRows([{n:myName(),s,me:1,a:S.me.av}]):`<p class="lab">${esc(t('lgEmpty'))}</p>`}
+    <button class="play1" id="lgInv">${esc(t('lgInvite'))}</button><p class="lab">${esc(t('lgSoon'))}</p><p class="lab">${esc(t('lgHelp'))}</p></div>`;
+  $('lgPerS').onclick=e=>{const b=e.target.closest('button');if(!b)return;lgPer=+b.dataset.v;drawLg()};
+  $('lgInv').onclick=async()=>{const txt=t('lgInvTxt',{l:l.name})+'\n'+location.href.split(/[?#]/)[0];try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(txt);lgToast(t('lgCopied'))}catch(e){lgToast(txt)}}}
+/* gestos dels xips: 500 ms per agafar; si el dit es mou 10 px abans, no compta (és un gest normal) */
+{const ch=$('lgChips');let lp=null;
+  ch.addEventListener('pointerdown',e=>{if(e.target.closest('.lgx'))return;const b=e.target.closest('.lgchip:not(.lgadd)');if(!b)return;
+    lp={b,id:b.dataset.id,x:e.clientX,y:e.clientY,held:false,moved:false,pid:e.pointerId};
+    lp.tm=setTimeout(()=>{if(!lp)return;lp.held=true;b.classList.add('lift');buzz(15);try{ch.setPointerCapture(lp.pid)}catch(err){}},500)});
+  ch.addEventListener('pointermove',e=>{if(!lp)return;const dx=e.clientX-lp.x,dy=e.clientY-lp.y;
+    if(!lp.held){if(Math.hypot(dx,dy)>10){clearTimeout(lp.tm);lp=null}return}
+    if(Math.hypot(dx,dy)>8)lp.moved=true;if(!lp.moved)return;
+    const o=[...ch.querySelectorAll('.lgchip:not(.lgadd)')].find(c=>{if(c===lp.b)return false;const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6});
+    if(o){const r=o.getBoundingClientRect(),after=lp.b.compareDocumentPosition(o)&Node.DOCUMENT_POSITION_FOLLOWING;ch.insertBefore(lp.b,after?o.nextSibling:o);buzz(8)}});
+  const up=e=>{if(!lp)return;clearTimeout(lp.tm);const p=lp;lp=null;p.b.classList.remove('lift');
+    if(!p.held){if(e.type==='pointercancel')return;S.lgSel=p.id;lgMinus=null;lgMode=null;save();drawLg();return}
+    if(p.moved){const ids=[...ch.querySelectorAll('.lgchip:not(.lgadd)')].map(c=>c.dataset.id);S.lg.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));save();lgToast(t('lgOrd'));drawLg();return}
+    lgMinus=lgMinus===p.id?null:p.id;drawLg()};
+  ch.addEventListener('pointerup',up);ch.addEventListener('pointercancel',up);
+  ch.addEventListener('click',e=>{const x=e.target.closest('.lgx');if(x){lgMode={del:x.closest('.lgchip').dataset.id};drawLg();return}if(e.target.closest('#lgAddB')){lgMode='new';lgMinus=null;drawLg();return}
+    // teclat: Intro tria (el clic del ratolí ja ho ha fet al pointerup)
+    if(e.detail===0){const b=e.target.closest('.lgchip:not(.lgadd)');if(b){S.lgSel=b.dataset.id;save();drawLg()}}});
+  ch.addEventListener('keydown',e=>{const b=e.target.closest('.lgchip:not(.lgadd)');if(!b)return;const i=S.lg.findIndex(l=>l.id===b.dataset.id);
+    if(e.altKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const j=i+(e.key==='ArrowLeft'?-1:1);if(j<0||j>=S.lg.length)return;e.preventDefault();[S.lg[i],S.lg[j]]=[S.lg[j],S.lg[i]];save();drawLg();lgToast(t('lgOrd'));$('lgChips').querySelector(`[data-id="${b.dataset.id}"]`).focus()}
+    else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();lgMode={del:b.dataset.id};drawLg()}})}
+$('bLg').onclick=openLg;
+
+/* ---- 13. clip per compartir: 7–8 s, les 6 sèries que han sumat més, punts que volen al marcador, confeti, nom i data ---- */
+function clipOK(){const c=document.createElement('canvas');return !!(window.MediaRecorder&&c.captureStream)}
+function clipMime(){for(const m of ['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}return ''}
+function makeClip(){if(!G||!clipOK()){toast(t('clipNo'),'bad');return}
+  const g0=G,b=g0.board,W=720,H=1280,FPS=30,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const wc=getComputedStyle(document.documentElement).getPropertyValue('--wc').trim()||'#B563F0';
+  const finds=g0.order.filter(o=>o.cells),top=finds.slice().sort((a,z)=>z.pts-a.pts).slice(0,6).sort((a,z)=>a.at-z.at);
+  const colFor=o=>b.series[o].star?'#E3A72F':COLS[o%COLS.length];
+  const bw=620,cs=(bw-(b.W-1)*10)/b.W,bx=(W-bw)/2,by=360;
+  const cellXY=i=>[bx+(i%b.W)*(cs+10),by+Math.floor(i/b.W)*(cs+10)];
+  const lit=new Map(),coins=[],conf=[];let shown=0,shake=0;const T0=.7,STEP=.72,TEND=T0+top.length*STEP,TOT=TEND+2.6;
+  const total=g0.kind==='inf'?g0.score:g0.res?g0.res.s:g0.score,stars=g0.res&&g0.kind!=='inf'?g0.res.st:-1;
+  const sumTop=top.reduce((a,o)=>a+o.pts,0)||1;
+  const words=t('praise'),kind=g0.kind==='sun'?t('sun'):g0.kind==='daily'?t('dailyK',{n:dayNum(g0.day)}):g0.kind==='inf'?t('inf'):t('level',{n:g0.level});
+  const loc={ca:'ca-ES',es:'es-ES',en:'en-GB'}[S.lang],date=new Date().toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'});
+  const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)};
+  let word=null;
+  function frame(tm){c.setTransform(1,0,0,1,0,0);const sx=shake>0?Math.sin(tm*60)*shake:0,sy=shake>0?Math.cos(tm*53)*shake*.7:0;shake*=.9;
+    c.fillStyle='#0F1218';c.fillRect(0,0,W,H);
+    const pulse=.32+.08*Math.sin(tm*6);const gr=c.createRadialGradient(W/2,-80,40,W/2,-80,900);gr.addColorStop(0,wc);gr.addColorStop(1,'rgba(15,18,24,0)');c.globalAlpha=pulse;c.fillStyle=gr;c.fillRect(0,0,W,H);c.globalAlpha=1;
+    // blocs que suren al fons
+    for(let i=0;i<10;i++){const x=(i*173+tm*18*(i%3+1))%(W+120)-60,y=H-((i*241+tm*40*(i%2+1))%(H+120));c.globalAlpha=.07;c.fillStyle=wc;rr(x,y,64,64,14);c.fill()}c.globalAlpha=1;
+    c.translate(sx,sy);
+    c.textAlign='center';c.fillStyle='#fff';c.font='900 40px Fraunces, Georgia, serif';c.fillText('ANUR VETA',W/2,110);
+    c.fillStyle=wc;c.font='800 26px "Schibsted Grotesk", system-ui, sans-serif';c.fillText(kind.toUpperCase()+' · '+t(g0.mode).toUpperCase(),W/2,156);
+    c.fillStyle='#F3D48A';c.font='900 120px Fraunces, Georgia, serif';c.fillText(fmt(shown),W/2,300);
+    // tauler
+    c.fillStyle='#161B24';rr(bx-14,by-14,bw+28,b.H*(cs+10)-10+28,26);c.fill();
+    b.grid.forEach((v,i)=>{const [x,y]=cellXY(i),L=lit.get(i);let s=1;if(L){const k=Math.min(1,(tm-L.t)/.35);s=1+.18*Math.sin(k*Math.PI)}
+      c.save();c.translate(x+cs/2,y+cs/2);c.scale(s,s);c.fillStyle=L?L.c:'#262C38';rr(-cs/2,-cs/2,cs,cs,16);c.fill();c.fillStyle='rgba(0,0,0,.28)';rr(-cs/2,cs/2-8,cs,8,6);c.fill();
+      c.fillStyle=L?'#fff':'#E9E6EF';c.font=`900 ${Math.round(cs*(String(v).length>2?.36:.44))}px Fraunces, Georgia, serif`;c.textBaseline='middle';c.fillText(v,0,4);c.restore()});
+    c.textBaseline='alphabetic';
+    // paraula de la jugada
+    if(word&&tm-word.t<.7){const k=(tm-word.t)/.7;c.save();c.translate(W/2,by-40);c.rotate(-.1);c.scale(.6+.5*Math.min(1,k*4),.6+.5*Math.min(1,k*4));c.globalAlpha=1-Math.max(0,k-.6)/.4;c.fillStyle=word.c;c.font='900 64px Fraunces, Georgia, serif';c.fillText(word.w,0,0);c.restore()}
+    // monedes que volen al marcador
+    for(const m of coins){const k=(tm-m.t)/.55;if(k<0||k>1)continue;const x=m.x+(W/2-m.x)*k,y=m.y+(250-m.y)*k-Math.sin(k*Math.PI)*160;c.fillStyle='#F2B92C';c.beginPath();c.arc(x,y,14,0,6.283);c.fill();c.fillStyle='#FFE9A8';c.beginPath();c.arc(x-4,y-4,5,0,6.283);c.fill()}
+    // final: total gegant, estrelles i confeti
+    if(tm>TEND+.25){const k=Math.min(1,(tm-TEND-.25)/.4);c.fillStyle=`rgba(15,18,24,${.78*k})`;c.fillRect(0,0,W,H);c.save();c.translate(W/2,660);const s=1+.6*(1-k)*Math.sin(k*9);c.scale(s,s);c.globalAlpha=k;
+      c.fillStyle='#F3D48A';c.font='900 190px Fraunces, Georgia, serif';c.fillText(fmt(total),0,0);c.fillStyle='#C9C2B7';c.font='800 34px "Schibsted Grotesk", system-ui, sans-serif';c.fillText(t('pts').toUpperCase(),0,60);
+      if(stars>=0){c.font='900 90px system-ui';for(let j=0;j<3;j++){c.fillStyle=j<stars?'#F2B92C':'rgba(255,255,255,.15)';c.fillText('★',(j-1)*110,-210)}}c.restore()}
+    for(const p of conf){const d=tm-p.t;if(d<0)continue;const x=p.x+p.vx*d,y=p.y+p.vy*d+500*d*d;c.save();c.translate(x,y);c.rotate(p.r+d*p.vr);c.fillStyle=p.c;c.fillRect(-7,-4,14,8);c.restore()}
+    // qui i quan
+    c.setTransform(1,0,0,1,0,0);const nm=myName(),av=S.me.av||{},ini=(av.t==='num'&&av.v?String(av.v):(nm.trim()[0]||'?')).toUpperCase();
+    c.font='800 30px "Schibsted Grotesk", system-ui, sans-serif';const tw=c.measureText(nm).width,x0=W/2-(tw+76)/2;
+    if(myGold()){c.fillStyle='#F2B92C';rr(x0-4,H-150,64,64,18);c.fill()}c.fillStyle=av.c||'#B563F0';rr(x0,H-146,56,56,15);c.fill();c.fillStyle='#fff';c.textAlign='center';c.font='900 28px Fraunces, Georgia, serif';c.fillText(ini,x0+28,H-108);
+    c.textAlign='left';c.fillStyle='#F2EEE8';c.font='800 30px "Schibsted Grotesk", system-ui, sans-serif';c.fillText(nm,x0+76,H-108);
+    c.textAlign='center';c.fillStyle='#9AA0AB';c.font='700 24px "Schibsted Grotesk", system-ui, sans-serif';c.fillText(date,W/2,H-50)}
+  // els esdeveniments del clip
+  const ev=[];let acc=0;
+  top.forEach((o,j)=>{const t1=T0+j*STEP,col=colFor(o.o);o.cells.forEach((ci,k)=>ev.push([t1+k*.05,()=>{lit.set(ci,{c:col,t:t1+k*.05});note(k+2,0,.2,.12)}]));
+    const gr=Math.min(4,Math.floor(o.pts/sumTop*top.length*1.6));ev.push([t1+.1,()=>{word={w:words[Math.min(4,j>=top.length-1?Math.max(gr,3):gr)],c:['#3FD6B0','#3FD6B0','#FFC94A','#FF8A3D','#FF5D8F'][gr],t:t1+.1};shake=gr*3}]);
+    o.cells.forEach((ci,k)=>{const [x,y]=cellXY(ci);coins.push({x:x+cs/2,y:y+cs/2,t:t1+.25+k*.04})});
+    o.cells.forEach((ci,k)=>ev.push([t1+.8+k*.04,()=>{acc+=o.pts/o.cells.length;shown=Math.min(total,acc);note(8+k,0,.15,.08,'sine')}]))});
+  ev.push([TEND,()=>{b.grid.forEach((v,i)=>{if(!lit.has(i)){const pi=pieceOf(i),pc=g0.pieces[pi];if(pc&&pc.found)lit.set(i,{c:colFor(pc.orig),t:TEND})}})}]);
+  ev.push([TEND+.25,()=>{shown=total;jingle14();for(let i=0;i<120;i++)conf.push({x:W/2+rnd(-60,60),y:640,vx:rnd(-520,520),vy:rnd(-1100,-300),r:rnd(0,6),vr:rnd(-8,8),c:pick(['#F2B92C','#EC5FA8','#3FB6E0','#19C3A6','#B563F0','#fff']),t:TEND+.25})}]);
+  ev.sort((a,z)=>a[0]-z[0]);
+  // gravar: la imatge del llenç i el so del joc
+  const mime=clipMime(),vs=cv.captureStream(FPS),tracks=[...vs.getVideoTracks()];let dst=null;
+  try{if(ac()&&AU){dst=AC.createMediaStreamDestination();AU.g.master.connect(dst);tracks.push(...dst.stream.getAudioTracks())}}catch(e){dst=null}
+  let rec;try{rec=new MediaRecorder(new MediaStream(tracks),mime?{mimeType:mime,videoBitsPerSecond:4e6}:{})}catch(e){toast(t('clipNo'),'bad');return}
+  const parts=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+  $('clipV').innerHTML='';cv.style.cssText='';$('clipV').appendChild(cv);$('clipMsg').textContent=t('clipMaking');$('clipBtns').innerHTML='';openM('mClip');musicDuck(true);
+  rec.onstop=()=>{try{if(dst)AU.g.master.disconnect(dst)}catch(e){}const type=(rec.mimeType||mime||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm';
+    const blob=new Blob(parts,{type}),url=URL.createObjectURL(blob),name='anur-veta-'+today()+'.'+ext;
+    $('clipV').innerHTML=`<video src="${url}" autoplay loop muted playsinline controls></video>`;$('clipMsg').textContent=t('clipDone');
+    const file=new File([blob],name,{type}),canSh=navigator.canShare&&navigator.canShare({files:[file]});
+    $('clipBtns').innerHTML=(canSh?`<button class="play1" id="clipSh">${esc(t('clipShare'))}</button>`:'')+`<a class="btn2" id="clipDl" href="${url}" download="${name}" style="display:grid;place-items:center;text-decoration:none">${esc(t('clipSave'))}</a><button class="btn2" id="clipX">${esc(t('close'))}</button>`;
+    if(canSh)$('clipSh').onclick=()=>navigator.share({files:[file],title:'Anur Veta'}).catch(()=>{});
+    $('clipX').onclick=()=>{closeM('mClip');URL.revokeObjectURL(url)}};
+  rec.start(250);const t0=performance.now();let ei=0;
+  const loop=now=>{const tm=(now-t0)/1000;while(ei<ev.length&&ev[ei][0]<=tm){try{ev[ei][1]()}catch(e){}ei++}frame(tm);if(tm<TOT)requestAnimationFrame(loop);else setTimeout(()=>rec.state!=='inactive'&&rec.stop(),120)};
+  requestAnimationFrame(loop)}
+
 /* ---------- pantalles ---------- */
 function openM(id){$(id).classList.add('on')}function closeM(id){$(id).classList.remove('on')}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='mEnd')m.classList.remove('on')}));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='mEnd'&&m.id!=='mSec')m.classList.remove('on')}));
 $('bBack').onclick=()=>{G=null;home()};
 function home(){
   show('home');
@@ -1577,7 +1912,7 @@ function home(){
   const nA=E.FAM.filter(f=>S.album[f.id]).length;$('albN').innerHTML=`${nA}/${E.FAM.length}<small>${esc(t('patL'))}</small>`;
   $('ver').textContent='v'+VERSION+' · prototip';
   $('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');
-  drawMe();instDraw();
+  drawMe();instDraw();home14();
   mini();
 }
 /* l'aparador: el tauler del nivell 1 es resol sol, una sèrie cada cop */
@@ -1602,7 +1937,7 @@ function tGrid(st,cols,nums){const g=document.createElement('div');g.className='
   g.innerHTML=nums.map(v=>`<span>${v}</span>`).join('')+`<b class="hnum">${tutI+1}</b><i class="tf"></i>`;st.appendChild(g);return {g,cols,c:[...g.querySelectorAll('span')],f:g.querySelector('.tf'),idle:0}}
 function tAt(T,i){const c=T.c[i];T.f.style.left=(c.offsetLeft+c.offsetWidth/2)+'px';T.f.style.top=(c.offsetTop+c.offsetHeight/2)+'px'}
 function tEl(st,cls,html){const e=document.createElement('div');e.className=cls;e.innerHTML=html||'';st.appendChild(e);return e}
-const tChip=(box,txt,cls)=>box.insertAdjacentHTML('beforeend',`<span class="tchip ${cls||''}">${esc(txt)}</span>`);
+const tChip=(box,txt,cls,col)=>box.insertAdjacentHTML('beforeend',`<span class="tchip ${cls||''}"${col?` style="background:${col}"`:''}>${esc(txt)}</span>`);
 const tLives=(el,n)=>{el.innerHTML=[0,1,2].map(i=>i<n?'♥':'<span class="off">♥</span>').join('')};
 const tStars=(el,n)=>{el.innerHTML=[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('')};
 const tSame=(p,q)=>p.length===q.length&&(p.every((v,k)=>v===q[k])||p.every((v,k)=>v===q[q.length-1-k]));
@@ -1651,10 +1986,10 @@ const TUT=[
  st=>{ /* 1. objectiu: el tauler és fet de sèries; ara en trobes una tu */
   const i=0,T=tGrid(st,4,[3,6,9,12,16,8,4,2,1,4,9,16,2,3,5,7]),ch=tEl(st,'tchips');
   const rows=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15]],demo=[[500,()=>{}]];
-  rows.forEach((r,k)=>demo.push([k?750:300,()=>{tPaint(T,r,TC[k]);tChip(ch,N(k))}]));demo.push([1400,()=>{}]);
+  rows.forEach((r,k)=>demo.push([k?750:300,()=>{tPaint(T,r,TC[k]);tChip(ch,N(k),'',TC[k])}]));demo.push([1400,()=>{}]);
   const turn=()=>{tClear(T);ch.innerHTML='';T.done=false;tGhost(T,rows[0])};
   tPlay(T,p=>{const k=rows.findIndex(r=>tSame(p,r));if(k<0){tRes(i,false);return}
-    tPaint(T,rows[k],TC[k]);tChip(ch,N(k));T.done=true;tRes(i,true)});
+    tPaint(T,rows[k],TC[k]);tChip(ch,N(k),'',TC[k]);T.done=true;tRes(i,true)});
   tStep(T,demo,turn)},
  st=>{ /* 2. arrossega: un camí que gira i va en diagonal */
   const i=1,T=tGrid(st,4,[5,7,1,9,3,10,15,4,8,6,12,20,11,2,25,13]),ch=tEl(st,'tchips'),P=[0,5,6,11,14];
@@ -1787,7 +2122,7 @@ function word(text,cx,y,h,gap,col,sw){ // paraula centrada; com word_svg de marc
 function logo(px){ // capçalera de la família: VETA (alçada 15, separació 7, traç 7) i ANUR (8, 5, traç 9), 7 de buit
   const w=Math.max(word('VETA',0,0,15,7,'',7)[2],word('ANUR',0,0,8,5,'',9)[2])+4;
   const [d1,b1]=word('VETA',w/2,1,15,7,'currentColor',7),[d2,b2]=word('ANUR',w/2,23,8,5,'var(--acc)',9);
-  return `<svg viewBox="0 0 ${w.toFixed(1)} 32" height="${px*32/15}" role="img" aria-label="AnurVeta"><defs>${d1}${d2}</defs>${b1}${b2}</svg>`;
+  return `<svg viewBox="0 0 ${w.toFixed(1)} 32" height="${px*32/15}" role="img" aria-label="Anur Veta"><defs>${d1}${d2}</defs>${b1}${b2}</svg>`;
 }
 const XL=[[112,147,376,329,376,455],[912,147,648,329,648,455],[112,877,376,695,376,569],[912,877,648,695,648,569]];
 const XS=[[112,147,376,455,344,476,180,388],[912,147,648,455,680,476,844,388],[112,877,376,569,344,548,180,636],[912,877,648,569,680,548,844,636]];
@@ -1797,14 +2132,14 @@ const VEIN=[[0,48],[26,24],[52,24],[78,0]];
 function vein(cx,cy,w,h,col,sw){const k=Math.min(w/78,h/48),P=VEIN.map(([x,y])=>[cx+(x-39)*k,cy+(y-24)*k]);
   return `<path d="M${P.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' L')}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`+P.map(p=>`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${(sw*1.55).toFixed(2)}" fill="${col}"/>`).join('')}
 function splash(){const [d1,b1]=word('VETA',220,295,26,13,'#FFFFFF',7),[d2,b2]=word('ANUR',220,352,13,12,'#B58CF0',10);
-  return `<svg viewBox="0 0 440 560" role="img" aria-label="AnurVeta"><defs>${d1}${d2}</defs>${xMark(220,170,150)}${b1}${b2}${vein(220,435,78,48,'#B58CF0',2.6)}</svg>`}
+  return `<svg viewBox="0 0 440 560" role="img" aria-label="Anur Veta"><defs>${d1}${d2}</defs>${xMark(220,170,150)}${b1}${b2}${vein(220,435,78,48,'#B58CF0',2.6)}</svg>`}
 document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=logo(+el.dataset.logo));
 document.querySelectorAll('[data-emb]').forEach(el=>el.innerHTML=`<svg viewBox="0 0 34 22" aria-hidden="true">${vein(17,11,32,20,'var(--acc)',1.5)}</svg>`);
 document.querySelectorAll('[data-emb2]').forEach(el=>el.innerHTML=`<svg viewBox="0 0 34 22" aria-hidden="true">${vein(17,11,30,18,'#fff',1.8)}</svg>`);
 document.querySelectorAll('[data-seal]').forEach(el=>el.innerHTML=`<svg viewBox="0 0 44 44" aria-hidden="true">${xMark(22,22,28)}</svg>`);
 /* pantalla d'inici: 2,0 s i 0,8 s de fosa; tocar-la la salta; només en obrir en fred (no en recàrregues en calent) */
 (()=>{const sp=$('splash');if(window.claude?.hot?.data?.cur!==undefined){sp.remove();return}
-  sp.innerHTML=splash();const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),850)};const tm=setTimeout(go,2000);sp.onclick=()=>{clearTimeout(tm);go()}})();
+  sp.innerHTML=splash();const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),850)};const tm=setTimeout(go,2000);sp.onclick=()=>{clearTimeout(tm);jingle14();go()}})();
 /* primera vegada: el «Com es juga» guiat s'obre sol */
 if(!S.seenHow&&window.claude?.hot?.data?.cur===undefined)setTimeout(()=>{if($('home').classList.contains('on')&&!document.querySelector('.modal.on'))openTut(0)},2900);
 
