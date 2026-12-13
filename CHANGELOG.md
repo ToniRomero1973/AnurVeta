@@ -2,6 +2,13 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.7.1 · 13 de desembre de 2026
+Petició d'en Toni: revisar l'àlbum, que no li agradava (era clar mentre la resta és fosca, un mur de text, i no s'hi veia cap número).
+- **Àlbum fosc com la resta del joc**, amb la llum del món, el recompte en gran (9 / 22) i una barra que s'omple.
+- **Cromos per dificultat:** «Per començar», «Salts», «Que creixen» i «Especials», cadascun amb el seu color i quants n'has trobat (3 de 5).
+- **Cada cromo mostra la sèrie en blocs** (1 2 3 4, 2 3 5 8…) i el nom; els tapats són blocs grisos i «?». Els que acabes de trobar duen l'etiqueta «Nou».
+- **Fitxa de cada patró:** en tocar un cromo, els números surten en blocs grossos, amb la dificultat, el nom i la curiositat; amb ‹ › passes al següent. Dels tapats diu a quina dificultat surten.
+
 ## 0.7.0 · 13 de desembre de 2026
 Petició d'en Toni: revisar el «Com es juga» i fer-lo visual, amb pantalles que et vagin guiant.
 - **Sis pantalles guiades**, cadascuna amb un tauler petit que es juga sol i un dit que arrossega:
