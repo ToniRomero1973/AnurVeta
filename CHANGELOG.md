@@ -2,6 +2,11 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.6.1 · 13 de desembre de 2026
+Petició d'en Toni: posar la icona al joc.
+- **Icona del joc** (la X de la família i la veta ametista sobre negre) a la pestanya del navegador i a la pantalla d'inici del mòbil quan s'hi afegeix el joc (iPhone i Android).
+- Carpeta `icona/` amb les mides 32, 180, 192 i 512, i `manifest.webmanifest`; surten de `04_Art_i_So/marca/icona/icon_1024.png`.
+
 ## 0.6.0 · 12 de desembre de 2026
 Petició d'en Toni: seguir la línia visual d'Anur Blocks perquè es vegi que són de la mateixa família.
 - **Un color per món** (els mateixos tons que els mons de Blocks, amb nom de mineral): ametista, turquesa, or, maragda, rodocrosita, lapislàtzuli, jaspi i fluorita, i es repeteixen. El tauler del dia és verd, com a Blocks.
