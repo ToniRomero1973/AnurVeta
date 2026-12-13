@@ -2,6 +2,16 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.12.0 · 13 de desembre de 2026
+Petició d'en Toni: «La música és massa tranquil·la, fes-la més alegre», i després «o millor fes tres tipus: pop, rock i jazz».
+- **Tres estils per triar a Ajustos › Música i so,** tots alegres i en re major, i oberts pel motiu de Veta (re-fa#-la-re):
+  - **Pop** (per defecte, 118 per minut);
+  - **Rock** (136 per minut, amb guitarra distorsionada);
+  - **Jazz** (swing a 140 per minut, amb contrabaix que camina i vibràfon).
+- L'estil sona a tot el joc: més fluix a la portada, sencer a la partida, i al Sense fi més ràpid a cada tauler.
+- Els efectes passen a la pentatònica de re major, perquè lliguin amb la música.
+- Fora els tres temes de la 0.11 (Geoda, Veta i Filó).
+
 ## 0.11.0 · 13 de desembre de 2026
 Petició d'en Toni: música i sons propis. Detalls a `04_Art_i_So/so.md`.
 - **Tres músiques originals,** totes en re dòric i obertes pel motiu de Veta (re-fa-la-do, una sèrie que puja a salts iguals):
