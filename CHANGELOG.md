@@ -2,6 +2,15 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.10.0 · 13 de desembre de 2026
+Petició d'en Toni: el disseny del compte i dels reptes (`01_Disseny/compte-i-reptes.md`). Aquesta versió és la fase A, sense servidor.
+- **La teva fitxa:** nom (16 lletres com a màxim) i avatar en forma de bloc del tauler, amb la inicial o un número de l'1 al 99, i el color d'un dels mons on has arribat. Es demana el primer cop que reptes algú («Ara no» posa «Jugador»). Es canvia a Ajustos › La teva fitxa.
+- **Ajustos › El teu compte:** «El progrés es desa només en aquest mòbil» i els botons d'Apple i Google, apagats, fins que arribi l'app.
+- **«Repta algú»** a la targeta del final (nivell, tauler del dia i Sense fi). Comparteix un text amb la puntuació i un enllaç que porta el repte a dins: el mateix tauler, el mateix mode i la puntuació a superar.
+- **Rebre un repte:** en obrir l'enllaç surt la targeta «Lidia et repta», amb els punts a superar i «Jugar». Durant la partida, una línia diu «Repte de Lidia: supera 1.500» i es posa verda quan la superes. Al final, «Has guanyat el repte de Lidia!», «Lidia guanya per N punts» o «Empat exacte!», i «Torna-li el repte».
+- Només compta el primer intent. Un repte de nivell no t'avança els nivells, i el tauler del dia d'un altre dia no compta per a la ratxa.
+- Si obres un repte teu: «Aquest repte és teu. Envia'l a algú.» Si l'enllaç està malmès: «Aquest enllaç de repte no funciona.»
+
 ## 0.9.0 · 13 de desembre de 2026
 Petició d'en Toni: fer el joc més addictiu, amb les sis idees en l'ordre proposat.
 1. **Ratxa:** si trobes sèries seguides (menys de 15 s entre una i l'altra), surt la pastilla «Ratxa ×N» amb una barra que es buida, i el tauler brilla més a cada pas. Cada sèrie de la ratxa puntua un 10% més, fins a un 50%. L'acord final puja de to amb la ratxa. Una errada la trenca, i si passen els 15 s surt «Ratxa trencada».
