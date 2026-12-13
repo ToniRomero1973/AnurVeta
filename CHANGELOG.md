@@ -2,6 +2,20 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.7.0 · 13 de desembre de 2026
+Petició d'en Toni: revisar el «Com es juga» i fer-lo visual, amb pantalles que et vagin guiant.
+- **Sis pantalles guiades**, cadascuna amb un tauler petit que es juga sol i un dit que arrossega:
+  1. *Troba les sèries amagades:* quatre sèries s'encenen d'una en una amb el seu nom (de 3 en 3, dobles, quadrats, primers).
+  2. *Arrossega el dit:* un camí que va en diagonal i gira (5 10 15 20 25).
+  3. *Compte amb els esquers:* el dit marca 4 6 8 10, es posa vermell i es perd una vida; després surten les dues sèries de veritat (2 4 6 8 i 25 20 15 10).
+  4. *La sèrie estrella:* 1 1 2 3 5 creua el tauler, daurada i amb un ×2.
+  5. *Com més ràpid, més punts:* el crono corre i el multiplicador baixa de ×3 a ×1.
+  6. *Si t'encalles, pistes:* «Tipus» i «Inici», i cada pista apaga una estrella.
+- Barra de progrés a dalt, «Salta», fletxa enrere i botó gros «Següent ›»; a l'última, «A jugar!» (des de la portada, comença el nivell). També es passa lliscant el dit o amb les fletxes del teclat.
+- «Totes les regles» encara mostra la llista sencera.
+- **La primera vegada que s'obre el joc**, el «Com es juga» surt sol després de la pantalla d'inici.
+- En català, castellà i anglès. Amb «reduir el moviment» activat, cada pantalla es mostra ja resolta, sense animació.
+
 ## 0.6.2 · 13 de desembre de 2026
 Petició d'en Toni: posar la icona també a la pantalla d'inici del joc.
 - A la portada, a dalt a la dreta, hi ha la icona del joc (un quadrat arrodonit com al mòbil) en lloc de l'emblema; tocar-la obre l'Àlbum, com abans.

@@ -197,6 +197,45 @@ ol.rules{margin:0;padding-left:20px;display:grid;gap:6px}
 .endc .sec{width:100%}
 pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);font:15px/1.5 ui-monospace,monospace;white-space:pre-wrap;text-align:left}
 
+/* com es juga: pantalles guiades */
+.tutc{position:relative;overflow:hidden;background:#0F1218;color:#F2EEE8;color-scheme:dark;gap:12px;padding:16px 16px 18px;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
+.tutc::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 0%,var(--wc),transparent 70%);opacity:.32;pointer-events:none}
+.tutc>*{position:relative}
+.tuth{display:flex;align-items:center;gap:10px}
+.tdots{display:flex;gap:6px;flex:1}.tdots i{height:6px;flex:1;border-radius:3px;background:rgba(255,255,255,.14);transition:background .3s}.tdots i.on{background:var(--wc)}
+.tskip{color:#9AA0AB;font-weight:800;font-size:14px;padding:8px 4px;min-height:40px}
+.tstage{height:276px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;touch-action:pan-y}
+.tg{position:relative;display:grid;gap:5px;padding:6px;border-radius:16px;background:#161B24;border:1px solid color-mix(in srgb,var(--wc) 50%,transparent)}
+.tg span{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#262C38;color:#E9E6EF;font:900 18px/1 var(--num);font-variant-numeric:tabular-nums;box-shadow:inset 0 2px 0 rgba(255,255,255,.07),inset 0 -4px 0 rgba(0,0,0,.35);transition:background .3s,color .3s,transform .15s,opacity .3s}
+.tg span.sel{background:var(--wc);color:#fff;transform:scale(1.06)}
+.tg span.f{color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.25);animation:lit .5s ease-out}
+.tg span.bad{background:#E5484D;color:#fff;animation:shake .4s}
+.tg span.ht::before{content:"";position:absolute;inset:3px;border-radius:8px;border:2px dashed #fff}
+.tg span.hs::after{content:"";position:absolute;inset:-3px;border-radius:12px;border:3px solid var(--gold);animation:pulse 1.1s infinite}
+.tf{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 7px rgba(255,255,255,.22),0 4px 12px rgba(0,0,0,.5);transition:left .34s ease,top .34s ease,opacity .25s,transform .2s;opacity:0;pointer-events:none;z-index:3}
+.tf.on{opacity:1}.tf.dn{transform:scale(.82)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:28px;max-width:300px}
+.tchip{padding:5px 11px;border-radius:99px;font-size:13px;font-weight:800;line-height:1.3;color:#fff;background:rgba(255,255,255,.1);animation:spop .3s ease-out both}
+.tchip.gold{background:var(--gold);color:#2a1d00}.tchip.red{background:#E5484D}
+.tlv{font-size:26px;letter-spacing:5px;color:#FF6B5A;line-height:1;min-height:28px}.tlv .off{color:rgba(255,255,255,.2)}.tlv.hurt{animation:shake .4s}
+.tst{font-size:24px;letter-spacing:4px;color:var(--gold);line-height:1}.tst .off{color:rgba(255,255,255,.2)}
+.tbadge{position:absolute;right:-14px;top:-16px;padding:6px 10px;border-radius:12px;background:var(--gold);color:#2a1d00;font:900 22px/1 var(--num);box-shadow:0 4px 0 #9a6f10;animation:spop .35s ease-out both}
+.tspd{display:flex;align-items:center;gap:14px}
+.tspd .clock{font:900 22px/1 var(--num);padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.08)}
+.tmul{font:900 54px/1 var(--num);color:var(--wc);min-width:3.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.tbar{width:210px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.tbar u{display:block;height:100%;border-radius:4px;background:var(--wc);transition:width .12s linear}
+.ttools{display:flex;gap:8px;align-items:center}.ttools .tst{margin-left:6px}.ttools b{padding:7px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-size:14px;transition:background .2s}.ttools b.on{background:var(--wc);color:#fff}
+.ttxt{display:grid;gap:6px;text-align:center}
+.ttxt h2{color:#fff;font:900 25px/1.1 var(--num)}
+.ttxt p{color:#C9CDD6;font-size:15.5px;line-height:1.4;min-height:4.2em;text-wrap:pretty}
+.tnav{display:flex;gap:10px}
+.tnav .ib{background:rgba(255,255,255,.08);color:#fff;width:52px;height:52px;font-size:24px;box-shadow:none}
+.tnav .ib[disabled]{opacity:.25}
+.tnext{flex:1;min-height:52px;border-radius:16px;background:var(--wc);color:#fff;font:900 19px/1 var(--num);box-shadow:0 5px 0 color-mix(in srgb,var(--wc) 45%,#000);transition:transform .08s}
+.tnext:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--wc) 45%,#000)}
+.tall{justify-self:center;color:#9AA0AB;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.tutc .rules{color:#C9CDD6;font-size:14.5px;margin:0;padding-left:20px;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.tf,.tg span{transition:none}.tchip,.tbadge,.tg span.f{animation:none}}
 @keyframes pulse{50%{opacity:.25}}
 @keyframes lit{0%{transform:scale(1)}40%{transform:scale(1.18);filter:brightness(1.4)}100%{transform:scale(1)}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -247,7 +286,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 <div class="modal" id="mEnd"><div class="card endc" id="endCard"><div class="k ek" id="endK"></div><h2 id="endT"></h2><div class="st" id="endSt"></div><div class="sc num" id="endSc">0</div><small class="k scl" data-t="pts">punts</small><div class="tiles" id="endTiles"></div><p class="er" id="endMeta"></p><pre class="share" id="share" hidden></pre><button class="play1" id="endMain"></button><button class="play1" id="endCopy" hidden data-t="copy">Copia el resultat</button><div class="sec"><button class="btn2" id="endAgain" data-t="again2">Torna-hi</button><button class="btn2" id="endHome" data-t="menu">Menú</button></div></div></div>
 <div class="modal" id="mLevels"><div class="card"><div class="wh" id="wHead"><button class="ib" id="wPrev" aria-label="‹">‹</button><div><small class="k" id="wK"></small><b id="wT"></b></div><button class="ib" id="wNext" aria-label="›">›</button></div><div class="lv" id="lvGrid"></div><p class="lab" id="wInfo"></p><p class="lab" data-t="protoAll"></p><button class="btn2" data-close data-t="close">Tanca</button></div></div>
 <div class="modal" id="mAlbum"><div class="card"><h2 data-t="album">Àlbum</h2><div class="albh"><b class="num" id="albCountN"></b><span class="pb"><u id="albBar"></u></span></div><p id="albCount" class="lab"></p><div class="alb" id="albGrid"></div><button class="btn2" data-close data-t="close">Tanca</button></div></div>
-<div class="modal" id="mHow"><div class="card"><h2 data-t="how">Com es juga</h2><ol class="rules" id="rules"></ol><button class="btn2" data-close data-t="close">Tanca</button></div></div>
+<div class="modal" id="mHow"><div class="card tutc" role="dialog" aria-modal="true" aria-labelledby="tutT"><div class="tuth"><div class="tdots" id="tDots"></div><button class="tskip" id="tSkip" data-t="tSkip">Salta</button></div><div class="tstage" id="tStage" aria-hidden="true"></div><div class="ttxt" aria-live="polite"><h2 id="tutT"></h2><p id="tutP"></p></div><ol class="rules" id="rules" hidden></ol><div class="tnav"><button class="ib" id="tPrev" aria-label="‹">‹</button><button class="tnext" id="tNext"></button></div><button class="tall" id="tAll" data-t="tAll">Totes les regles</button></div></div>
 <div class="modal" id="mSet"><div class="card"><h2 data-t="settings">Ajustos</h2>
   <div class="grp"><small class="k" data-t="modeL">Mode</small><div class="seg" id="segMode"><button data-v="easy"></button><button data-v="normal"></button><button data-v="expert"></button></div><p class="lab" id="modeHelp"></p></div>
   <div class="grp"><small class="k" data-t="langL">Idioma</small><div class="seg" id="segLang"><button data-v="ca">Català</button><button data-v="es">Castellano</button><button data-v="en">English</button></div></div>
@@ -674,13 +713,13 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.6.2';
+const VERSION='0.7.0';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
 /* ---------- textos ---------- */
 const T={
-ca:{tagline:'Troba les sèries amagades.',play:'Juga',albSub:'Els patrons que has trobat',pts:'punts',hintsL:'Pistes',menu:'Menú',settings:'Ajustos',general:'General',seriesL:'sèries',foundL:'trobades',patL:'patrons',newDay:'Tauler nou avui',albHow:'Troba aquesta sèrie en un tauler.',tBonus:'bonus final',tTime:'temps',tLives:'vides',tHints:'pistes',tSeries:'sèries',perfect:'Perfecte: totes les estrelles!',fewer:'Sense pistes, tindràs les tres estrelles.',lostMsg:'Una casella que no és de cap sèrie costa una vida.',winT:'Resolt!',lostT:'Sense vides',dailyK:'Tauler del dia #{n}',daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',modeL:'Mode',langL:'Idioma',hType:'Tipus',hStart:'Inici',restart:'Torna a començar',copy:'Copia el resultat',home:'Inici',close:'Tanca',
+ca:{tSkip:"Salta",tAll:"Totes les regles",tNextB:"Següent",tGo:"A jugar!",tut:[["Troba les sèries amagades", "El tauler està fet de sèries de 4 números o més. Cada casella és d’una sola sèrie. Troba-les totes!"], ["Arrossega el dit", "De casella en casella: amunt, avall, als costats o en diagonal, girant quan vulguis. Es llegeix en tots dos sentits."], ["Compte amb els esquers", "Un esquer sembla una sèrie, però no és de les amagades: costa una vida, i en tens 3. Dues sèries que es toquen no en fan una de més llarga."], ["La sèrie estrella", "Creua el tauler d’una vora a l’altra i val el doble."], ["Com més ràpid, més punts", "Si trobes la sèrie següent en menys de 8 segons, puntua ×3. Després baixa a poc a poc fins a ×1."], ["Si t’encalles, pistes", "«Tipus» et diu de quina sèrie és una casella i «Inici» et mostra on en comença una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "quadrats", "primers", "de 5 en 5", "esquer", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipus: quadrats", "Inici"],tagline:'Troba les sèries amagades.',play:'Juga',albSub:'Els patrons que has trobat',pts:'punts',hintsL:'Pistes',menu:'Menú',settings:'Ajustos',general:'General',seriesL:'sèries',foundL:'trobades',patL:'patrons',newDay:'Tauler nou avui',albHow:'Troba aquesta sèrie en un tauler.',tBonus:'bonus final',tTime:'temps',tLives:'vides',tHints:'pistes',tSeries:'sèries',perfect:'Perfecte: totes les estrelles!',fewer:'Sense pistes, tindràs les tres estrelles.',lostMsg:'Una casella que no és de cap sèrie costa una vida.',winT:'Resolt!',lostT:'Sense vides',dailyK:'Tauler del dia #{n}',daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',modeL:'Mode',langL:'Idioma',hType:'Tipus',hStart:'Inici',restart:'Torna a començar',copy:'Copia el resultat',home:'Inici',close:'Tanca',
  easy:'Fàcil',normal:'Normal',expert:'Expert',
  helpEasy:'Et diem quines sèries hi ha.',helpNormal:'Et diem quantes sèries hi ha.',helpExpert:'No et diem res, ni si vas bé. Puntua el doble.',
  soundOn:'So: sí',soundOff:'So: no',
@@ -695,7 +734,7 @@ ca:{tagline:'Troba les sèries amagades.',play:'Juga',albSub:'Els patrons que ha
  albCount:'{a} de {b} patrons descoberts. Cada sèrie nova que trobes s’hi afegeix.',albLock:'Encara no l’has trobat.',newAlb:'Nou a l’àlbum: {f}',
  rules:['El tauler està partit en sèries amagades de 4 números o més. Cada casella és d’una sola sèrie.','Arrossega el dit de casella en casella: amunt, avall, als costats o en diagonal, canviant de direcció quan vulguis. Es pot llegir en qualsevol sentit.','Les sèries amagades són senceres: dues sèries que es toquen mai no en formen una de més llarga.','Si marques només un tros de 4 o més d’una sèrie, també val, però puntua menys. Les caselles que en sobren s’encenen soles si ja no poden formar cap sèrie.','Una sèrie estrella creua el tauler d’una vora a l’altra i val el doble.','Pistes: «Tipus» et diu de quina sèrie és una casella i «Inici» et mostra on en comença una. Cada pista resta una estrella.','Com més ràpid trobes cada sèrie, més puntua: fins a ×3 si tardes menys de 8 segons des de l’anterior.','Tens 3 vides. Marcar una cosa que no és cap sèrie del tauler en costa una. Sense vides, el tauler s’acaba.'],
  shareH:'AnurVeta · Tauler del dia #{n}'},
-es:{tagline:'Encuentra las series escondidas.',play:'Jugar',albSub:'Los patrones que has encontrado',pts:'puntos',hintsL:'Pistas',menu:'Menú',settings:'Ajustes',general:'General',seriesL:'series',foundL:'encontradas',patL:'patrones',newDay:'Tablero nuevo hoy',albHow:'Encuentra esta serie en un tablero.',tBonus:'bonus final',tTime:'tiempo',tLives:'vidas',tHints:'pistas',tSeries:'series',perfect:'¡Perfecto: todas las estrellas!',fewer:'Sin pistas, tendrás las tres estrellas.',lostMsg:'Una casilla que no es de ninguna serie cuesta una vida.',winT:'¡Resuelto!',lostT:'Sin vidas',dailyK:'Tablero del día #{n}',daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega',modeL:'Modo',langL:'Idioma',hType:'Tipo',hStart:'Inicio',restart:'Empezar de nuevo',copy:'Copiar el resultado',home:'Inicio',close:'Cerrar',
+es:{tSkip:"Saltar",tAll:"Todas las reglas",tNextB:"Siguiente",tGo:"¡A jugar!",tut:[["Encuentra las series escondidas", "El tablero está hecho de series de 4 números o más. Cada casilla es de una sola serie. ¡Encuéntralas todas!"], ["Arrastra el dedo", "De casilla en casilla: arriba, abajo, a los lados o en diagonal, girando cuando quieras. Se lee en los dos sentidos."], ["Cuidado con los cebos", "Un cebo parece una serie, pero no es de las escondidas: cuesta una vida, y tienes 3. Dos series que se tocan no forman una más larga."], ["La serie estrella", "Cruza el tablero de un borde al otro y vale el doble."], ["Cuanto más rápido, más puntos", "Si encuentras la siguiente serie en menos de 8 segundos, puntúa ×3. Después baja poco a poco hasta ×1."], ["Si te atascas, pistas", "«Tipo» te dice de qué serie es una casilla e «Inicio» te muestra dónde empieza una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "cuadrados", "primos", "de 5 en 5", "cebo", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipo: cuadrados", "Inicio"],tagline:'Encuentra las series escondidas.',play:'Jugar',albSub:'Los patrones que has encontrado',pts:'puntos',hintsL:'Pistas',menu:'Menú',settings:'Ajustes',general:'General',seriesL:'series',foundL:'encontradas',patL:'patrones',newDay:'Tablero nuevo hoy',albHow:'Encuentra esta serie en un tablero.',tBonus:'bonus final',tTime:'tiempo',tLives:'vidas',tHints:'pistas',tSeries:'series',perfect:'¡Perfecto: todas las estrellas!',fewer:'Sin pistas, tendrás las tres estrellas.',lostMsg:'Una casilla que no es de ninguna serie cuesta una vida.',winT:'¡Resuelto!',lostT:'Sin vidas',dailyK:'Tablero del día #{n}',daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega',modeL:'Modo',langL:'Idioma',hType:'Tipo',hStart:'Inicio',restart:'Empezar de nuevo',copy:'Copiar el resultado',home:'Inicio',close:'Cerrar',
  easy:'Fácil',normal:'Normal',expert:'Experto',
  helpEasy:'Te decimos qué series hay.',helpNormal:'Te decimos cuántas series hay.',helpExpert:'No te decimos nada, ni si vas bien. Puntúa el doble.',
  soundOn:'Sonido: sí',soundOff:'Sonido: no',
@@ -710,7 +749,7 @@ es:{tagline:'Encuentra las series escondidas.',play:'Jugar',albSub:'Los patrones
  albCount:'{a} de {b} patrones descubiertos. Cada serie nueva que encuentras se añade aquí.',albLock:'Aún no lo has encontrado.',newAlb:'Nuevo en el álbum: {f}',
  rules:['El tablero está partido en series escondidas de 4 números o más. Cada casilla es de una sola serie.','Arrastra el dedo de casilla en casilla: arriba, abajo, a los lados o en diagonal, cambiando de dirección cuando quieras. Se puede leer en cualquier sentido.','Las series escondidas están enteras: dos series que se tocan nunca forman una más larga.','Si marcas solo un trozo de 4 o más de una serie, también vale, pero puntúa menos. Las casillas que sobran se encienden solas si ya no pueden formar ninguna serie.','Una serie estrella cruza el tablero de un borde al otro y vale el doble.','Pistas: «Tipo» te dice de qué serie es una casilla e «Inicio» te muestra dónde empieza una. Cada pista resta una estrella.','Cuanto más rápido encuentras cada serie, más puntúa: hasta ×3 si tardas menos de 8 segundos desde la anterior.','Tienes 3 vidas. Marcar algo que no es una serie del tablero cuesta una. Sin vidas, el tablero se acaba.'],
  shareH:'AnurVeta · Tablero del día #{n}'},
-en:{tagline:'Find the hidden series.',play:'Play',albSub:'The patterns you’ve found',pts:'points',hintsL:'Hints',menu:'Menu',settings:'Settings',general:'General',seriesL:'series',foundL:'found',patL:'patterns',newDay:'New board today',albHow:'Find this series on a board.',tBonus:'end bonus',tTime:'time',tLives:'lives',tHints:'hints',tSeries:'series',perfect:'Perfect: all the stars!',fewer:'Without hints you get all three stars.',lostMsg:'Marking something that isn’t a series costs a life.',winT:'Solved!',lostT:'Out of lives',dailyK:'Daily board #{n}',daily:'Daily board',levels:'Levels',album:'Album',how:'How to play',modeL:'Mode',langL:'Language',hType:'Type',hStart:'Start',restart:'Start over',copy:'Copy result',home:'Home',close:'Close',
+en:{tSkip:"Skip",tAll:"All the rules",tNextB:"Next",tGo:"Let’s play!",tut:[["Find the hidden series", "The board is made of number series, 4 or more long. Every cell belongs to just one. Find them all!"], ["Drag your finger", "Cell to cell: up, down, sideways or diagonally, turning whenever you like. It reads either way."], ["Watch out for decoys", "A decoy looks like a series but isn’t one of the hidden ones: it costs a life, and you have 3. Two series that touch never make a longer one."], ["The star series", "It crosses the board edge to edge and scores double."], ["Faster means more points", "Find the next series within 8 seconds and it scores ×3. Then it slowly drops to ×1."], ["Stuck? Hints", "“Type” tells you which series a cell belongs to, “Start” shows where one begins. Each hint costs a star."]],tutN:["by 3s", "doubles", "squares", "primes", "by 5s", "decoy", "Fibonacci", "by 4s", "by 7s", "Type: squares", "Start"],tagline:'Find the hidden series.',play:'Play',albSub:'The patterns you’ve found',pts:'points',hintsL:'Hints',menu:'Menu',settings:'Settings',general:'General',seriesL:'series',foundL:'found',patL:'patterns',newDay:'New board today',albHow:'Find this series on a board.',tBonus:'end bonus',tTime:'time',tLives:'lives',tHints:'hints',tSeries:'series',perfect:'Perfect: all the stars!',fewer:'Without hints you get all three stars.',lostMsg:'Marking something that isn’t a series costs a life.',winT:'Solved!',lostT:'Out of lives',dailyK:'Daily board #{n}',daily:'Daily board',levels:'Levels',album:'Album',how:'How to play',modeL:'Mode',langL:'Language',hType:'Type',hStart:'Start',restart:'Start over',copy:'Copy result',home:'Home',close:'Close',
  easy:'Easy',normal:'Normal',expert:'Expert',
  helpEasy:'We tell you which series are hidden.',helpNormal:'We tell you how many series there are.',helpExpert:'We tell you nothing, not even if you’re close. Double points.',
  soundOn:'Sound: on',soundOff:'Sound: off',
@@ -1051,6 +1090,75 @@ function mini(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){stepM();return}
   stepM();miniT=setInterval(()=>{if($('home').classList.contains('on')&&!document.hidden)stepM()},1300);
 }
+/* com es juga: pantalles guiades, cadascuna amb un tauler petit que es juga sol */
+let tutI=0,tutTok=0,tutTm=0;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TC=['#19C3A6','#4C86FF','#EC5FA8','#E3A72F','#3FB6E0','#7A6FE0'];
+function tGrid(st,cols,nums){const g=document.createElement('div');g.className='tg';g.style.gridTemplateColumns=`repeat(${cols},44px)`;
+  g.innerHTML=nums.map(v=>`<span>${v}</span>`).join('')+'<i class="tf"></i>';st.appendChild(g);return {g,c:[...g.querySelectorAll('span')],f:g.querySelector('.tf')}}
+function tAt(T,i){const c=T.c[i];T.f.style.left=(c.offsetLeft+c.offsetWidth/2)+'px';T.f.style.top=(c.offsetTop+c.offsetHeight/2)+'px'}
+function tEl(st,cls,html){const e=document.createElement('div');e.className=cls;e.innerHTML=html||'';st.appendChild(e);return e}
+const tChip=(box,txt,cls)=>box.insertAdjacentHTML('beforeend',`<span class="tchip ${cls||''}">${esc(txt)}</span>`);
+const tLives=(el,n)=>{el.innerHTML=[0,1,2].map(i=>i<n?'♥':'<span class="off">♥</span>').join('')};
+const tStars=(el,n)=>{el.innerHTML=[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('')};
+/* un pas = [espera ms, funció]; es repeteix en bucle mentre la pantalla és oberta */
+function tRun(list){const my=++tutTok;clearTimeout(tutTm);
+  if(RM()){list.forEach(([,f])=>f());return}
+  let i=0;const nx=()=>{if(my!==tutTok)return;if(i>=list.length)i=0;const [d,f]=list[i++];tutTm=setTimeout(()=>{if(my!==tutTok||!$('mHow').classList.contains('on'))return;f();nx()},d)};nx()}
+/* el dit fa un camí: es posa, arrossega i deixa anar */
+function tDrag(T,path,step,onEnd){const L=[[0,()=>{T.c.forEach(c=>c.classList.remove('sel'));tAt(T,path[0]);T.f.classList.add('on','dn')}]];
+  path.forEach((p,k)=>L.push([k?step:300,()=>{tAt(T,p);T.c[p].classList.add('sel')}]));
+  L.push([420,()=>{T.f.classList.remove('dn');onEnd()}],[260,()=>T.f.classList.remove('on')]);return L}
+const N=k=>t('tutN')[k];
+const TUT=[
+ st=>{ /* 1. objectiu: quatre sèries que s'encenen d'una en una */
+  const T=tGrid(st,4,[3,6,9,12,16,8,4,2,1,4,9,16,2,3,5,7]),ch=tEl(st,'tchips');
+  const rows=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15]],L=[[500,()=>{T.c.forEach(c=>{c.className='';c.style.background=''});ch.innerHTML=''}]];
+  rows.forEach((r,k)=>L.push([k?850:400,()=>{r.forEach(i=>{T.c[i].classList.add('f');T.c[i].style.background=TC[k]});tChip(ch,N(k))}]));
+  L.push([2200,()=>{}]);tRun(L)},
+ st=>{ /* 2. arrossega: un camí que gira i va en diagonal */
+  const T=tGrid(st,4,[5,7,1,9,3,10,15,4,8,6,12,20,11,2,25,13]),ch=tEl(st,'tchips');const P=[0,5,6,11,14];
+  tRun([[600,()=>{T.c.forEach(c=>{c.className='';c.style.background=''});ch.innerHTML=''}],
+    ...tDrag(T,P,360,()=>{P.forEach(i=>{T.c[i].classList.remove('sel');T.c[i].classList.add('f');T.c[i].style.background=TC[0]});tChip(ch,N(4)+' ✓')}),[2000,()=>{}]])},
+ st=>{ /* 3. esquer: 4 6 8 10 sembla una sèrie però creua dues sèries amagades */
+  const T=tGrid(st,4,[2,4,6,8,25,20,15,10]),lv=tEl(st,'tlv'),ch=tEl(st,'tchips');const P=[1,2,3,7];
+  tRun([[500,()=>{T.c.forEach(c=>{c.className='';c.style.background=''});ch.innerHTML='';tLives(lv,3)}],
+    ...tDrag(T,P,380,()=>{P.forEach(i=>{T.c[i].classList.remove('sel');T.c[i].classList.add('bad')});tChip(ch,N(5)+' · 4 6 8 10','red');tLives(lv,2);lv.classList.remove('hurt');void lv.offsetWidth;lv.classList.add('hurt')}),
+    [1300,()=>{T.c.forEach(c=>c.classList.remove('bad'));ch.innerHTML=''}],
+    [500,()=>{[0,1,2,3].forEach(i=>{T.c[i].classList.add('f');T.c[i].style.background=TC[0]});tChip(ch,'2 4 6 8 ✓')}],
+    [700,()=>{[4,5,6,7].forEach(i=>{T.c[i].classList.add('f');T.c[i].style.background=TC[1]});tChip(ch,'25 20 15 10 ✓')}],[2200,()=>{}]])},
+ st=>{ /* 4. sèrie estrella: d'una vora a l'altra */
+  const T=tGrid(st,5,[9,14,4,22,6,1,1,2,3,5,17,10,26,7,12]),ch=tEl(st,'tchips');const P=[5,6,7,8,9];let bd=null;
+  tRun([[500,()=>{T.c.forEach(c=>{c.className='';c.style.background=''});ch.innerHTML='';bd&&bd.remove()}],
+    ...tDrag(T,P,330,()=>{P.forEach(i=>{T.c[i].classList.remove('sel');T.c[i].classList.add('f');T.c[i].style.background='linear-gradient(135deg,#f0c14b,#c98a1c)'});tChip(ch,N(6)+' ★','gold');bd=document.createElement('b');bd.className='tbadge';bd.textContent='×2';T.g.appendChild(bd)}),[2200,()=>{}]])},
+ st=>{ /* 5. rapidesa: el multiplicador baixa amb el temps des de l'última sèrie */
+  const T=tGrid(st,4,[4,8,12,16,7,14,21,28]),sp=tEl(st,'tspd','<span class="clock">0:00</span><span class="tmul">×3</span>'),bar=tEl(st,'tbar','<u></u>'),ch=tEl(st,'tchips');
+  const ck=sp.querySelector('.clock'),mu=sp.querySelector('.tmul'),u=bar.querySelector('u');let tot=0,last=0;
+  const draw=()=>{const m=speed(tot-last);ck.textContent=`0:${String(tot).padStart(2,'0')}`;mu.textContent='×'+(Math.round(m*10)/10).toString().replace('.',S.lang==='en'?'.':',');u.style.width=((m-1)/2*100)+'%'};
+  const tick=n=>Array.from({length:n},()=>[110,()=>{tot++;draw()}]);
+  const lite=(r,k)=>()=>{const m=speed(tot-last);r.forEach(i=>{T.c[i].classList.add('f');T.c[i].style.background=TC[k]});tChip(ch,N(7+k)+' ×'+(Math.round(m*10)/10).toString().replace('.',S.lang==='en'?'.':','),k?'':'gold');last=tot;draw()};
+  tRun([[400,()=>{tot=0;last=0;T.c.forEach(c=>{c.className='';c.style.background=''});ch.innerHTML='';draw()}],...tick(5),[300,lite([0,1,2,3],0)],...tick(34),[300,lite([4,5,6,7],1)],...tick(12),[1800,()=>{}]])},
+ st=>{ /* 6. pistes: Tipus marca una casella, Inici on comença una sèrie; cada una resta una estrella */
+  const tl=tEl(st,'ttools',`<b>${esc(t('hType'))}</b><b>${esc(t('hStart'))}</b><span class="tst"></span>`),T=tGrid(st,4,[3,1,4,9,6,8,2,16,9,12,5,7,11,13,10,2]),sr=tl.querySelector('.tst'),ch=tEl(st,'tchips');const b=tl.querySelectorAll('b');
+  tRun([[500,()=>{T.c.forEach(c=>c.className='');b.forEach(x=>x.classList.remove('on'));ch.innerHTML='';tStars(sr,3)}],
+    [700,()=>b[0].classList.add('on')],[500,()=>{b[0].classList.remove('on');T.c[3].classList.add('ht');tStars(sr,2);tChip(ch,N(9))}],
+    [1500,()=>b[1].classList.add('on')],[500,()=>{b[1].classList.remove('on');T.c[0].classList.add('hs');tStars(sr,1);tChip(ch,N(10)+' · 3 6 9 12','gold')}],[2600,()=>{}]])},
+];
+function tutShow(i){tutI=Math.max(0,Math.min(TUT.length-1,i));const st=$('tStage');tutTok++;clearTimeout(tutTm);st.innerHTML='';
+  const tx=t('tut')[tutI];$('tutT').textContent=tx[0];$('tutP').textContent=tx[1];
+  $('tDots').innerHTML=TUT.map((_,k)=>`<i class="${k<=tutI?'on':''}"></i>`).join('');
+  $('tPrev').disabled=tutI===0;const last=tutI===TUT.length-1;$('tNext').textContent=last?t('tGo'):t('tNextB')+' ›';
+  $('tSkip').style.visibility=last?'hidden':'visible';$('rules').hidden=true;st.hidden=false;
+  TUT[tutI](st)}
+function tutClose(){tutTok++;clearTimeout(tutTm);closeM('mHow');if(!S.seenHow){S.seenHow=true;save()}}
+function openTut(i){$('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');openM('mHow');tutShow(i||0)}
+$('tNext').onclick=()=>{if(tutI<TUT.length-1){tutShow(tutI+1);return}const fromHome=$('home').classList.contains('on');tutClose();if(fromHome)startGame('level',S.level)};
+$('tPrev').onclick=()=>tutShow(tutI-1);
+$('tSkip').onclick=tutClose;
+$('tAll').onclick=()=>{const r=$('rules'),st=$('tStage');const on=r.hidden;r.hidden=!on;st.hidden=on;if(!on)tutShow(tutI);else tutTok++};
+$('mHow').addEventListener('click',e=>{if(e.target.id==='mHow')tutClose()});
+(()=>{let x0=null;const st=$('tStage');st.addEventListener('pointerdown',e=>{x0=e.clientX});st.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45)tutShow(tutI+(dx<0?1:-1))})})();
+document.addEventListener('keydown',e=>{if(!$('mHow').classList.contains('on'))return;if(e.key==='ArrowRight')tutShow(tutI+1);else if(e.key==='ArrowLeft')tutShow(tutI-1);else if(e.key==='Escape')tutClose()});
 /* fons de la portada: blocs de números que suren */
 (()=>{const h=$('hbg');let o='';const R=(a,b)=>a+Math.random()*(b-a);
   for(let k=0;k<9;k++){const sz=R(34,64)|0;o+=`<span class="blk" style="--s:${sz}px;--r:${R(-25,25)|0}deg;--d:${R(7,12).toFixed(1)}s;left:${R(-4,92)|0}%;top:${R(-2,96)|0}%;background:${WORLDS[k%8][0]}">${[7,16,21,34,49,64,81,13,8][k]}</span>`}
@@ -1060,7 +1168,7 @@ $('bCont').onclick=()=>startGame('level',S.level);
 $('segMode').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.mode=v;save();home()}};
 $('segLang').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.lang=v;save();home()}};
 $('bSound').onclick=()=>{S.sound=!S.sound;save();home()};
-$('bHow').onclick=()=>$('bHow2').onclick();$('bEmb').onclick=()=>$('bAlbum').onclick();$('bSet').onclick=()=>openM('mSet');$('bHow2').onclick=()=>{$('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');openM('mHow')};
+$('bHow').onclick=()=>$('bHow2').onclick();$('bEmb').onclick=()=>$('bAlbum').onclick();$('bSet').onclick=()=>openM('mSet');$('bHow2').onclick=()=>openTut(0);
 let wv=1;
 $('bLevels').onclick=()=>{wv=E.levelParams(S.level).world;levels();openM('mLevels')};
 $('wPrev').onclick=()=>{wv=Math.max(1,wv-1);levels()};$('wNext').onclick=()=>{wv=Math.min(100,wv+1);levels()};
@@ -1110,6 +1218,8 @@ document.querySelectorAll('[data-seal]').forEach(el=>el.innerHTML=`<svg viewBox=
 /* pantalla d'inici: 2,0 s i 0,8 s de fosa; tocar-la la salta; només en obrir en fred (no en recàrregues en calent) */
 (()=>{const sp=$('splash');if(window.claude?.hot?.data?.cur!==undefined){sp.remove();return}
   sp.innerHTML=splash();const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),850)};const tm=setTimeout(go,2000);sp.onclick=()=>{clearTimeout(tm);go()}})();
+/* primera vegada: el «Com es juga» guiat s'obre sol */
+if(!S.seenHow&&window.claude?.hot?.data?.cur===undefined)setTimeout(()=>{if($('home').classList.contains('on')&&!document.querySelector('.modal.on'))openTut(0)},2900);
 
 /* recàrrega en calent sense perdre la partida */
 window.claude?.hot?.snapshot?.(()=>({cur:G&&!G.over?{kind:G.kind,level:G.level,seed:G.seed,pieces:G.pieces,order:G.order,score:G.score,hints:G.hints,lives:G.lives,el:G.el,lastFind:G.lastFind}:null}));
