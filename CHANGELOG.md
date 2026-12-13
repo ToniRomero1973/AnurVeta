@@ -2,6 +2,23 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.11.0 · 13 de desembre de 2026
+Petició d'en Toni: música i sons propis. Detalls a `04_Art_i_So/so.md`.
+- **Tres músiques originals,** totes en re dòric i obertes pel motiu de Veta (re-fa-la-do, una sèrie que puja a salts iguals):
+  - **Geoda** (portada, 76 per minut, tranquil·la);
+  - **Veta** (nivells, tauler del dia i reptes, 96 per minut);
+  - **Filó** (Sense fi: 112 per minut i 2 més a cada tauler, fins a 132).
+- Entre pantalles, la música canvia amb una fosa. A la targeta del final baixa, i quan surts de l'app s'atura.
+- **Efectes nous, de la mateixa família:**
+  - vidre que puja a cada casella;
+  - campanes en trobar una sèrie;
+  - pedra quan t'equivoques;
+  - la pedra s'esquerda quan perds una vida;
+  - tres campanes que baixen quan perds.
+
+  Tot va en la pentatònica de re menor, que sona bé a sobre de la música.
+- **Ajustos:** «Música: sí/no» i «Efectes: sí/no», per separat.
+
 ## 0.10.1 · 13 de desembre de 2026
 Decisió d'en Toni (D8): reptar és d'ANUR Plus, i acceptar és gratis. «Repta algú» i «Torna-li el repte» porten l'etiqueta PLUS. Com que al prototip no hi ha Plus, funcionen per a tothom per poder-ho provar. D9, D10 i D11, d'acord amb la proposta.
 

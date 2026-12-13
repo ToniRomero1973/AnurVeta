@@ -396,7 +396,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
   <div class="grp"><small class="k" data-t="langL">Idioma</small><div class="seg" id="segLang"><button data-v="ca">Català</button><button data-v="es">Castellano</button><button data-v="en">English</button></div></div>
   <div class="grp"><small class="k" data-t="me">La teva fitxa</small><div class="merow"><span id="setAv"></span><b id="setName"></b><button class="btn2" id="bMe" data-t="edit">Edita</button></div></div>
   <div class="grp"><small class="k" data-t="acc">El teu compte</small><p class="lab" data-t="accLocal"></p><button class="btn2 soon" disabled data-t="accApple"></button><button class="btn2 soon" disabled data-t="accGoogle"></button><small data-t="accSoon"></small></div>
-  <div class="grp"><small class="k" data-t="general">General</small><button class="btn2" id="bSound"></button></div>
+  <div class="grp"><small class="k" data-t="general">General</small><button class="btn2" id="bMusic"></button><button class="btn2" id="bSound"></button></div>
   <button class="btn2" data-close data-t="close">Tanca</button></div></div>
 <div class="modal" id="mMe"><div class="card mec"><h2 data-t="me">La teva fitxa</h2><div class="mep"><span id="meAvP"></span><p class="lab" data-t="meQ"></p></div>
   <div class="grp"><small class="k" data-t="meName"></small><input class="inp" id="meName" maxlength="16" autocomplete="nickname" enterkeyhint="done"></div>
@@ -824,7 +824,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.10.1';
+const VERSION='0.11.0';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -833,7 +833,7 @@ const T={
 ca:{me:'La teva fitxa',meQ:'Com et diuen?',meName:'El teu nom',meAv:'Avatar',avIni:'Inicial',avNum:'Número',avColH:'Els colors dels mons on has arribat',saveB:'Desa',notNow:'Ara no',edit:'Edita',player:'Jugador',acc:'El teu compte',accLocal:'El progrés es desa només en aquest mòbil.',accApple:'Continuar amb Apple',accGoogle:'Continuar amb Google',accSoon:"Apple i Google arribaran amb l'app.",rep:'Repta algú',repBack:'Torna-li el repte',repBy:'{n} et repta',repBeat:'Supera {s} punts',repBeatL:'punts per superar',repPlay:'Jugar',repLine:'Repte de {n}: supera {s}',repAhead:'Ja superes {n}!',repWin:'Has guanyat el repte de {n}!',repLose:'{n} guanya per {p} punts',repLoseT:'{n} guanya: mateixos punts, menys temps',repLoseB:'{n} guanya: mateixos punts, més taulers',repTie:'Empat exacte!',repMine:"Aquest repte és teu. Envia'l a algú.",repBad:'Aquest enllaç de repte no funciona.',repShare:'Comparteix',repSent:"Enllaç copiat. Envia'l!",repHead:'{n} et repta a AnurVeta',repTxt:'supera {s} punts',repDone:'Ja l’has jugat: {s} punts. Ara és per diversió.',repFirst:'Només compta el primer intent.',nearTie:'Has igualat el teu rècord!',comboL:"Ratxa",comboBroke:"Ratxa trencada",comboG:"Ratxa ×{c}",inf:"Sense fi",infSub:"Rècord {s}",infNone:"Taulers seguits",infK:"Tauler {n}",infNext:"Tauler {n}!",infLife:"+1 vida",infEndT:"Fi de la partida",infBoards:"taulers",infRec:"rècord",infAgain:"Torna-hi",misT:"Missions d’avui",misSub:"{a}/3 fetes · 🎁 {g}",misDone:"Missió feta! +1 pista de regal",misAll:"Totes les missions fetes! +1 pista més",misHow:"Cada missió et dona una pista de regal, que no et resta cap estrella. Si les fas totes, una més. Demà n’hi ha de noves.",giftUsed:"Pista de regal: no et resta cap estrella.",misN:{"star": "Troba una sèrie estrella", "nohint": "Acaba un tauler sense pistes", "combo3": "Fes una ratxa de ×3", "daily": "Juga el tauler del dia", "ser10": "Troba 10 sèries", "fast5": "Troba una sèrie en menys de 5 segons", "inf3": "Arriba al tauler 3 del Sense fi", "life3": "Acaba un tauler sense perdre cap vida"},revK:"Cromo nou!",revTap:"Toca per continuar",nearOne:"Només et faltava 1 sèrie!",nearN:"Et faltaven {n} sèries.",nearRec:"Rècord nou en aquest nivell!",nearPts:"Et falten {p} punts per al teu rècord ({b}).",nearLife:"T’has salvat amb l’última vida!",nearWorld:"Et falten {n} ★ per completar el món {w}.",nearInfRec:"Rècord nou! Taulers: {n}",nearInfPts:"A {p} punts del teu rècord.",nearInfB:"A {n} del teu rècord de taulers.",frzSaved:"La protecció ha salvat la teva ratxa!",frzT:"Protecció de la ratxa: si un dia no jugues, la ratxa no es perd (una vegada per setmana).",tDo:["Ara tu: arrossega el dit per una sèrie del tauler.", "Ara tu: fes el camí 5 10 15 20 25.", "Ara tu: troba les dues sèries de veritat.", "Ara tu: marca la sèrie estrella.", "Ara tu: troba una sèrie, com més ràpid millor.", "Ara tu: toca «Tipus» o «Inici»."],tWatch:"Mira com es fa…",tOk:"Molt bé! Ja pots passar al següent.",tAgain:"Gairebé! Torna-ho a provar.",tDecoy:"Això és un esquer: perds una vida!",tAgainPath:"Gairebé! Segueix 5, 10, 15, 20 i 25.",albTiers:["Per començar", "Salts", "Que creixen", "Especials"],albLocked:"Encara no l’has trobada. Surt als taulers de dificultat {n}: continua jugant i apareixerà.",albNew:"Nou",albTier:"Dificultat {n}",albOf:"{a} de {b}",albCount:"Toca un cromo per veure’l. Cada sèrie nova que trobes s’hi afegeix.",tSkip:"Salta",tAll:"Totes les regles",tNextB:"Següent",tGo:"A jugar!",tut:[["Troba les sèries amagades", "El tauler està fet de sèries de 4 números o més. Cada casella és d’una sola sèrie. Troba-les totes!"], ["Arrossega el dit", "De casella en casella: amunt, avall, als costats o en diagonal, girant quan vulguis. Es llegeix en tots dos sentits."], ["Compte amb els esquers", "Un esquer sembla una sèrie, però no és de les amagades: costa una vida, i en tens 3. Dues sèries que es toquen no en fan una de més llarga."], ["La sèrie estrella", "Creua el tauler d’una vora a l’altra i val el doble."], ["Com més ràpid, més punts", "Si trobes la sèrie següent en menys de 8 segons, puntua ×3. Després baixa a poc a poc fins a ×1."], ["Si t’encalles, pistes", "«Tipus» et diu de quina sèrie és una casella i «Inici» et mostra on en comença una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "quadrats", "primers", "de 5 en 5", "esquer", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipus: quadrats", "Inici"],tagline:'Troba les sèries amagades.',play:'Juga',albSub:'Els patrons que has trobat',pts:'punts',hintsL:'Pistes',menu:'Menú',settings:'Ajustos',general:'General',seriesL:'sèries',foundL:'trobades',patL:'patrons',newDay:'Tauler nou avui',albHow:'Troba aquesta sèrie en un tauler.',tBonus:'bonus final',tTime:'temps',tLives:'vides',tHints:'pistes',tSeries:'sèries',perfect:'Perfecte: totes les estrelles!',fewer:'Sense pistes, tindràs les tres estrelles.',lostMsg:'Una casella que no és de cap sèrie costa una vida.',winT:'Resolt!',lostT:'Sense vides',dailyK:'Tauler del dia #{n}',daily:'Tauler del dia',levels:'Nivells',album:'Àlbum',how:'Com es juga',modeL:'Mode',langL:'Idioma',hType:'Tipus',hStart:'Inici',restart:'Torna a començar',copy:'Copia el resultat',home:'Inici',close:'Tanca',
  easy:'Fàcil',normal:'Normal',expert:'Expert',
  helpEasy:'Et diem quines sèries hi ha.',helpNormal:'Et diem quantes sèries hi ha.',helpExpert:'No et diem res, ni si vas bé. Puntua el doble.',
- soundOn:'So: sí',soundOff:'So: no',
+ soundOn:'Efectes: sí',soundOff:'Efectes: no',musicOn:'Música: sí',musicOff:'Música: no',
  dailySub:'{d} · #{n} · igual per a tothom',dailyDone:'Fet avui · {s}',streak:'ratxa',
  cont:'Nivell {n}',contS:'Món {w} · {m}',level:'Nivell {n}',world:'Món {w}',dailyW:'Tauler del dia #{n}',
  seriesN:'Sèries: {a} de {b}',foundN:'Trobades: {a}',
@@ -848,7 +848,7 @@ ca:{me:'La teva fitxa',meQ:'Com et diuen?',meName:'El teu nom',meAv:'Avatar',avI
 es:{me:'Tu ficha',meQ:'¿Cómo te llamas?',meName:'Tu nombre',meAv:'Avatar',avIni:'Inicial',avNum:'Número',avColH:'Los colores de los mundos a los que has llegado',saveB:'Guardar',notNow:'Ahora no',edit:'Editar',player:'Jugador',acc:'Tu cuenta',accLocal:'El progreso se guarda solo en este móvil.',accApple:'Continuar con Apple',accGoogle:'Continuar con Google',accSoon:'Apple y Google llegarán con la app.',rep:'Reta a alguien',repBack:'Devuélvele el reto',repBy:'{n} te reta',repBeat:'Supera {s} puntos',repBeatL:'puntos que superar',repPlay:'Jugar',repLine:'Reto de {n}: supera {s}',repAhead:'¡Ya superas a {n}!',repWin:'¡Has ganado el reto de {n}!',repLose:'{n} gana por {p} puntos',repLoseT:'{n} gana: mismos puntos, menos tiempo',repLoseB:'{n} gana: mismos puntos, más tableros',repTie:'¡Empate exacto!',repMine:'Este reto es tuyo. Envíaselo a alguien.',repBad:'Este enlace de reto no funciona.',repShare:'Compartir',repSent:'Enlace copiado. ¡Envíalo!',repHead:'{n} te reta en AnurVeta',repTxt:'supera {s} puntos',repDone:'Ya lo has jugado: {s} puntos. Ahora es por diversión.',repFirst:'Solo cuenta el primer intento.',nearTie:'¡Has igualado tu récord!',comboL:"Racha",comboBroke:"Racha rota",comboG:"Racha ×{c}",inf:"Sin fin",infSub:"Récord {s}",infNone:"Tableros seguidos",infK:"Tablero {n}",infNext:"¡Tablero {n}!",infLife:"+1 vida",infEndT:"Fin de la partida",infBoards:"tableros",infRec:"récord",infAgain:"Otra vez",misT:"Misiones de hoy",misSub:"{a}/3 hechas · 🎁 {g}",misDone:"¡Misión hecha! +1 pista de regalo",misAll:"¡Todas las misiones hechas! +1 pista más",misHow:"Cada misión te da una pista de regalo, que no te resta ninguna estrella. Si las haces todas, una más. Mañana hay nuevas.",giftUsed:"Pista de regalo: no te resta ninguna estrella.",misN:{"star": "Encuentra una serie estrella", "nohint": "Acaba un tablero sin pistas", "combo3": "Haz una racha de ×3", "daily": "Juega el tablero del día", "ser10": "Encuentra 10 series", "fast5": "Encuentra una serie en menos de 5 segundos", "inf3": "Llega al tablero 3 del Sin fin", "life3": "Acaba un tablero sin perder ninguna vida"},revK:"¡Cromo nuevo!",revTap:"Toca para continuar",nearOne:"¡Solo te faltaba 1 serie!",nearN:"Te faltaban {n} series.",nearRec:"¡Récord nuevo en este nivel!",nearPts:"Te faltan {p} puntos para tu récord ({b}).",nearLife:"¡Te has salvado con la última vida!",nearWorld:"Te faltan {n} ★ para completar el mundo {w}.",nearInfRec:"¡Récord nuevo! Tableros: {n}",nearInfPts:"A {p} puntos de tu récord.",nearInfB:"A {n} de tu récord de tableros.",frzSaved:"¡La protección ha salvado tu racha!",frzT:"Protección de la racha: si un día no juegas, la racha no se pierde (una vez por semana).",tDo:["Ahora tú: arrastra el dedo por una serie del tablero.", "Ahora tú: haz el camino 5 10 15 20 25.", "Ahora tú: encuentra las dos series de verdad.", "Ahora tú: marca la serie estrella.", "Ahora tú: encuentra una serie, cuanto más rápido mejor.", "Ahora tú: toca «Tipo» o «Inicio»."],tWatch:"Mira cómo se hace…",tOk:"¡Muy bien! Ya puedes pasar al siguiente.",tAgain:"¡Casi! Vuelve a probar.",tDecoy:"Eso es un cebo: ¡pierdes una vida!",tAgainPath:"¡Casi! Sigue 5, 10, 15, 20 y 25.",albTiers:["Para empezar", "Saltos", "Que crecen", "Especiales"],albLocked:"Aún no la has encontrado. Sale en los tableros de dificultad {n}: sigue jugando y aparecerá.",albNew:"Nuevo",albTier:"Dificultad {n}",albOf:"{a} de {b}",albCount:"Toca un cromo para verlo. Cada serie nueva que encuentras se añade aquí.",tSkip:"Saltar",tAll:"Todas las reglas",tNextB:"Siguiente",tGo:"¡A jugar!",tut:[["Encuentra las series escondidas", "El tablero está hecho de series de 4 números o más. Cada casilla es de una sola serie. ¡Encuéntralas todas!"], ["Arrastra el dedo", "De casilla en casilla: arriba, abajo, a los lados o en diagonal, girando cuando quieras. Se lee en los dos sentidos."], ["Cuidado con los cebos", "Un cebo parece una serie, pero no es de las escondidas: cuesta una vida, y tienes 3. Dos series que se tocan no forman una más larga."], ["La serie estrella", "Cruza el tablero de un borde al otro y vale el doble."], ["Cuanto más rápido, más puntos", "Si encuentras la siguiente serie en menos de 8 segundos, puntúa ×3. Después baja poco a poco hasta ×1."], ["Si te atascas, pistas", "«Tipo» te dice de qué serie es una casilla e «Inicio» te muestra dónde empieza una. Cada pista resta una estrella."]],tutN:["de 3 en 3", "dobles", "cuadrados", "primos", "de 5 en 5", "cebo", "Fibonacci", "de 4 en 4", "de 7 en 7", "Tipo: cuadrados", "Inicio"],tagline:'Encuentra las series escondidas.',play:'Jugar',albSub:'Los patrones que has encontrado',pts:'puntos',hintsL:'Pistas',menu:'Menú',settings:'Ajustes',general:'General',seriesL:'series',foundL:'encontradas',patL:'patrones',newDay:'Tablero nuevo hoy',albHow:'Encuentra esta serie en un tablero.',tBonus:'bonus final',tTime:'tiempo',tLives:'vidas',tHints:'pistas',tSeries:'series',perfect:'¡Perfecto: todas las estrellas!',fewer:'Sin pistas, tendrás las tres estrellas.',lostMsg:'Una casilla que no es de ninguna serie cuesta una vida.',winT:'¡Resuelto!',lostT:'Sin vidas',dailyK:'Tablero del día #{n}',daily:'Tablero del día',levels:'Niveles',album:'Álbum',how:'Cómo se juega',modeL:'Modo',langL:'Idioma',hType:'Tipo',hStart:'Inicio',restart:'Empezar de nuevo',copy:'Copiar el resultado',home:'Inicio',close:'Cerrar',
  easy:'Fácil',normal:'Normal',expert:'Experto',
  helpEasy:'Te decimos qué series hay.',helpNormal:'Te decimos cuántas series hay.',helpExpert:'No te decimos nada, ni si vas bien. Puntúa el doble.',
- soundOn:'Sonido: sí',soundOff:'Sonido: no',
+ soundOn:'Efectos: sí',soundOff:'Efectos: no',musicOn:'Música: sí',musicOff:'Música: no',
  dailySub:'{d} · #{n} · igual para todos',dailyDone:'Hecho hoy · {s}',streak:'racha',
  cont:'Nivel {n}',contS:'Mundo {w} · {m}',level:'Nivel {n}',world:'Mundo {w}',dailyW:'Tablero del día #{n}',
  seriesN:'Series: {a} de {b}',foundN:'Encontradas: {a}',
@@ -863,7 +863,7 @@ es:{me:'Tu ficha',meQ:'¿Cómo te llamas?',meName:'Tu nombre',meAv:'Avatar',avIn
 en:{me:'Your card',meQ:'What’s your name?',meName:'Your name',meAv:'Avatar',avIni:'Initial',avNum:'Number',avColH:'Colours of the worlds you’ve reached',saveB:'Save',notNow:'Not now',edit:'Edit',player:'Player',acc:'Your account',accLocal:'Progress is saved on this phone only.',accApple:'Continue with Apple',accGoogle:'Continue with Google',accSoon:'Apple and Google are coming with the app.',rep:'Challenge someone',repBack:'Challenge them back',repBy:'{n} challenges you',repBeat:'Beat {s} points',repBeatL:'points to beat',repPlay:'Play',repLine:'{n}’s challenge: beat {s}',repAhead:'You’re ahead of {n}!',repWin:'You beat {n}’s challenge!',repLose:'{n} wins by {p} points',repLoseT:'{n} wins: same points, less time',repLoseB:'{n} wins: same points, more boards',repTie:'Dead heat!',repMine:'This challenge is yours. Send it to someone.',repBad:'This challenge link doesn’t work.',repShare:'Share',repSent:'Link copied. Send it!',repHead:'{n} challenges you on AnurVeta',repTxt:'beat {s} points',repDone:'You’ve played it: {s} points. Now it’s just for fun.',repFirst:'Only your first try counts.',nearTie:'You matched your best!',comboL:"Streak",comboBroke:"Streak broken",comboG:"Streak ×{c}",inf:"Endless",infSub:"Best {s}",infNone:"Boards in a row",infK:"Board {n}",infNext:"Board {n}!",infLife:"+1 life",infEndT:"Game over",infBoards:"boards",infRec:"best",infAgain:"Again",misT:"Today’s missions",misSub:"{a}/3 done · 🎁 {g}",misDone:"Mission done! +1 free hint",misAll:"All missions done! +1 more hint",misHow:"Each mission gives you a free hint that costs no star. Do all three for one more. New ones tomorrow.",giftUsed:"Free hint: it costs no star.",misN:{"star": "Find a star series", "nohint": "Finish a board without hints", "combo3": "Get a ×3 streak", "daily": "Play the daily board", "ser10": "Find 10 series", "fast5": "Find a series in under 5 seconds", "inf3": "Reach board 3 in Endless", "life3": "Finish a board without losing a life"},revK:"New card!",revTap:"Tap to continue",nearOne:"Just 1 series to go!",nearN:"{n} series to go.",nearRec:"New best on this level!",nearPts:"{p} points short of your best ({b}).",nearLife:"Saved by your last life!",nearWorld:"{n} ★ to complete world {w}.",nearInfRec:"New best! Boards: {n}",nearInfPts:"{p} points short of your best.",nearInfB:"{n} short of your best board count.",frzSaved:"Your streak shield saved the streak!",frzT:"Streak shield: miss a day and your streak survives (once a week).",tDo:["Your turn: drag your finger along a series on the board.", "Your turn: trace 5 10 15 20 25.", "Your turn: find the two real series.", "Your turn: mark the star series.", "Your turn: find a series, the faster the better.", "Your turn: tap “Type” or “Start”."],tWatch:"Watch how it’s done…",tOk:"Well done! On to the next one.",tAgain:"Almost! Try again.",tDecoy:"That’s a decoy: you lose a life!",tAgainPath:"Almost! Follow 5, 10, 15, 20 and 25.",albTiers:["Getting started", "Jumps", "Growing", "Special"],albLocked:"Not found yet. It shows up on difficulty {n} boards: keep playing and it will appear.",albNew:"New",albTier:"Difficulty {n}",albOf:"{a} of {b}",albCount:"Tap a card to see it. Every new series you find is added here.",tSkip:"Skip",tAll:"All the rules",tNextB:"Next",tGo:"Let’s play!",tut:[["Find the hidden series", "The board is made of number series, 4 or more long. Every cell belongs to just one. Find them all!"], ["Drag your finger", "Cell to cell: up, down, sideways or diagonally, turning whenever you like. It reads either way."], ["Watch out for decoys", "A decoy looks like a series but isn’t one of the hidden ones: it costs a life, and you have 3. Two series that touch never make a longer one."], ["The star series", "It crosses the board edge to edge and scores double."], ["Faster means more points", "Find the next series within 8 seconds and it scores ×3. Then it slowly drops to ×1."], ["Stuck? Hints", "“Type” tells you which series a cell belongs to, “Start” shows where one begins. Each hint costs a star."]],tutN:["by 3s", "doubles", "squares", "primes", "by 5s", "decoy", "Fibonacci", "by 4s", "by 7s", "Type: squares", "Start"],tagline:'Find the hidden series.',play:'Play',albSub:'The patterns you’ve found',pts:'points',hintsL:'Hints',menu:'Menu',settings:'Settings',general:'General',seriesL:'series',foundL:'found',patL:'patterns',newDay:'New board today',albHow:'Find this series on a board.',tBonus:'end bonus',tTime:'time',tLives:'lives',tHints:'hints',tSeries:'series',perfect:'Perfect: all the stars!',fewer:'Without hints you get all three stars.',lostMsg:'Marking something that isn’t a series costs a life.',winT:'Solved!',lostT:'Out of lives',dailyK:'Daily board #{n}',daily:'Daily board',levels:'Levels',album:'Album',how:'How to play',modeL:'Mode',langL:'Language',hType:'Type',hStart:'Start',restart:'Start over',copy:'Copy result',home:'Home',close:'Close',
  easy:'Easy',normal:'Normal',expert:'Expert',
  helpEasy:'We tell you which series are hidden.',helpNormal:'We tell you how many series there are.',helpExpert:'We tell you nothing, not even if you’re close. Double points.',
- soundOn:'Sound: on',soundOff:'Sound: off',
+ soundOn:'Sound effects: on',soundOff:'Sound effects: off',musicOn:'Music: on',musicOff:'Music: off',
  dailySub:'{d} · #{n} · same for everyone',dailyDone:'Done today · {s}',streak:'streak',
  cont:'Level {n}',contS:'World {w} · {m}',level:'Level {n}',world:'World {w}',dailyW:'Daily board #{n}',
  seriesN:'Series: {a} of {b}',foundN:'Found: {a}',
@@ -887,7 +887,7 @@ en:{c1:'Counting is the first pattern we learn: we count on our fingers before w
 
 /* ---------- estat desat ---------- */
 const KEY='anur.veta.v1';
-let S={lang:null,mode:'normal',sound:true,level:1,best:{},album:{},daily:{},streak:0,lastDay:null,bestSc:{},infBest:{score:0,boards:0},mis:null,gifts:0,frzWk:null,me:null,chDone:{}};
+let S={lang:null,mode:'normal',sound:true,level:1,best:{},album:{},daily:{},streak:0,lastDay:null,bestSc:{},infBest:{score:0,boards:0},mis:null,gifts:0,frzWk:null,me:null,chDone:{},music:true};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
 if(!S.lang){const l=(navigator.language||'ca').slice(0,2);S.lang=T[l]?l:(l==='es'?'es':l==='en'?'en':'ca')}
 if(!S.me)S.me={id:Math.random().toString(36).slice(2,10),name:'',av:{t:'ini',v:'',c:'#B563F0'},set:false};
@@ -909,12 +909,122 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const dayNum=k=>{const [y,m,d]=k.split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(2026,11,1))/864e5)+1};
 const prevDay=k=>{const [y,m,d]=k.split('-').map(Number);const x=new Date(y,m-1,d-1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 
-/* ---------- so (sintetitzat aquí mateix: original i sense drets) ---------- */
-let AC=null;
-function ac(){if(!S.sound)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
-const SCALE=[0,2,4,7,9];
-function note(k,when=0,dur=.18,vol=.16,type='triangle'){const a=ac();if(!a)return;const f=261.6*Math.pow(2,(SCALE[k%5]+12*Math.floor(k/5))/12);const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t0=a.currentTime+when;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.02)}
-function thud(){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,a.currentTime);o.frequency.exponentialRampToValueAtTime(55,a.currentTime+.2);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.27)}
+/* ---------- so i música (0.11): tot sintetitzat aquí mateix, compost per a Veta, original i sense drets ----------
+   Tonalitat de tot el joc: re dòric (re mi fa sol la si do). Els efectes fan servir la pentatònica de re menor
+   (re fa sol la do), que sona bé a sobre de qualsevol acord de les músiques.
+   El motiu de Veta és una «sèrie»: notes que pugen a salts iguals, re-fa-la-do (de terça en terça), com les sèries del tauler.
+   Timbres: vidre (els cristalls de la veta), campana, coixí d'acords, baix, i percussió de pedra. Una sola sala (reverb de cova). */
+let AC=null,AU=null;
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function audioGraph(ctx){
+  const g={ctx};
+  g.out=ctx.createDynamicsCompressor();g.out.threshold.value=-14;g.out.knee.value=10;g.out.ratio.value=4;g.out.attack.value=.004;g.out.release.value=.2;
+  g.master=ctx.createGain();g.master.gain.value=.9;g.out.connect(g.master).connect(ctx.destination);
+  // sala: una cova curta (soroll que s'apaga, en estèreo)
+  const len=Math.floor(ctx.sampleRate*2.4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);let s=7+c*13;for(let i=0;i<len;i++){s=(s*16807)%2147483647;d[i]=(s/1073741823.5-1)*Math.pow(1-i/len,3.2)}}
+  g.rev=ctx.createConvolver();g.rev.buffer=ir;g.revG=ctx.createGain();g.revG.gain.value=.55;g.rev.connect(g.revG).connect(g.out);
+  g.mus=ctx.createGain();g.mus.gain.value=0;g.musLP=ctx.createBiquadFilter();g.musLP.type='lowpass';g.musLP.frequency.value=9000;
+  g.mus.connect(g.musLP).connect(g.out);const ms=ctx.createGain();ms.gain.value=.22;g.musLP.connect(ms).connect(g.rev);
+  g.sfx=ctx.createGain();g.sfx.gain.value=1;g.sfx.connect(g.out);const ss=ctx.createGain();ss.gain.value=.16;g.sfx.connect(ss).connect(g.rev);
+  const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),nd=nb.getChannelData(0);let s=12345;for(let i=0;i<nd.length;i++){s=(s*16807)%2147483647;nd[i]=s/1073741823.5-1}g.noise=nb;
+  return g}
+/* ---- veus ---- */
+function env(ctx,p,t,a,peak,dec,end){p.setValueAtTime(0,t);p.linearRampToValueAtTime(peak,t+a);p.exponentialRampToValueAtTime(Math.max(.0001,peak*.0006),t+a+dec);if(end)p.setValueAtTime(0,end)}
+function vGlass(g,bus,t,m,dur,vol){const c=g.ctx,f=mtof(m);
+  [[1,1,1],[2.76,.32,.55],[5.4,.14,.32],[8.93,.06,.2]].forEach(([r,a,d])=>{if(f*r>16000)return;const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.value=f*r;
+    env(c,e.gain,t,.003,vol*a,dur*d+.05);o.connect(e).connect(bus);o.start(t);o.stop(t+dur*d+.1)})}
+function vBell(g,bus,t,m,dur,vol){const c=g.ctx,f=mtof(m),o=c.createOscillator(),mo=c.createOscillator(),mi=c.createGain(),e=c.createGain();
+  o.type='sine';o.frequency.value=f;mo.type='sine';mo.frequency.value=f*3.5;mi.gain.setValueAtTime(f*2.2,t);mi.gain.exponentialRampToValueAtTime(f*.05,t+dur*.8);
+  mo.connect(mi).connect(o.frequency);env(c,e.gain,t,.004,vol,dur);o.connect(e).connect(bus);o.start(t);mo.start(t);o.stop(t+dur+.1);mo.stop(t+dur+.1)}
+function vPad(g,bus,t,notes,dur,vol){const c=g.ctx,lp=c.createBiquadFilter(),e=c.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(1300,t+dur*.5);lp.frequency.linearRampToValueAtTime(700,t+dur);lp.Q.value=.4;
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+Math.min(1.2,dur*.35));e.gain.setValueAtTime(vol,t+dur*.75);e.gain.linearRampToValueAtTime(0,t+dur+.6);
+  lp.connect(e).connect(bus);
+  notes.forEach(m=>[-6,6].forEach(dt=>{const o=c.createOscillator();o.type='triangle';o.frequency.value=mtof(m);o.detune.value=dt;const v=c.createGain();v.gain.value=1/notes.length;o.connect(v).connect(lp);o.start(t);o.stop(t+dur+.7)}))}
+function vBass(g,bus,t,m,dur,vol){const c=g.ctx,o=c.createOscillator(),o2=c.createOscillator(),lp=c.createBiquadFilter(),e=c.createGain();
+  o.type='sine';o2.type='triangle';o.frequency.value=o2.frequency.value=mtof(m);lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(220,t+dur);
+  const v2=c.createGain();v2.gain.value=.35;o2.connect(v2).connect(lp);o.connect(lp);lp.connect(e).connect(bus);
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.008);e.gain.exponentialRampToValueAtTime(vol*.4,t+dur*.6);e.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  [o,o2].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+function vKick(g,bus,t,vol){const c=g.ctx,o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);
+  e.gain.setValueAtTime(vol,t);e.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(e).connect(bus);o.start(t);o.stop(t+.32)}
+function vNoise(g,bus,t,vol,dur,type,freq,q){const c=g.ctx,n=c.createBufferSource(),f=c.createBiquadFilter(),e=c.createGain();n.buffer=g.noise;n.loopStart=Math.random()*.8;
+  f.type=type;f.frequency.value=freq;f.Q.value=q||.8;e.gain.setValueAtTime(vol,t);e.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f).connect(e).connect(bus);n.start(t,Math.random()*.8);n.stop(t+dur+.02)}
+const vHat=(g,b,t,v)=>vNoise(g,b,t,v,.045,'highpass',7500,.7);
+const vShaker=(g,b,t,v)=>vNoise(g,b,t,v,.07,'bandpass',5200,1.2);
+const vClap=(g,b,t,v)=>{[0,.011,.024].forEach((d,k)=>vNoise(g,b,t+d,v*(k===2?1:.6),k===2?.16:.02,'bandpass',1400,1.4))};
+const vRim=(g,b,t,v)=>{vNoise(g,b,t,v,.03,'bandpass',2400,4);vGlass(g,b,t,86,.08,v*.25)};
+
+/* ---- les tres músiques ---- */
+const CH={Dm9:[50,57,60,64,65],G69:[43,59,62,64,69],F9:[41,57,60,64,67],C9:[48,55,62,64,67],Am7:[45,55,60,64,67],
+  Dm7:[50,57,60,65,69],G9:[43,59,62,65,69],F7:[41,57,60,64,69],G6:[43,59,62,64,67],Em7:[40,59,62,67,71],A4:[45,57,62,64,69],A7:[45,57,61,64,67],Bb:[46,58,62,65,70],C:[48,55,64,67,72],Dm:[50,57,62,65,69]};
+const MEL={
+  geoda:[[[0,74,4],[4,77,4],[8,81,4],[12,84,8]],[[4,83,4],[8,81,4],[12,79,8]],[[0,77,4],[4,79,4],[8,81,4],[12,84,4]],[[0,79,12],[12,76,4]],
+         [[0,74,4],[4,77,4],[8,81,4],[12,86,8]],[[4,88,4],[8,86,4],[12,83,8]],[[0,84,8],[8,81,8]],[[0,79,4],[4,76,4],[8,74,8]]],
+  veta:[[[0,74,2],[2,77,2],[4,81,2],[6,84,6],[12,81,4]],[[0,83,2],[2,81,2],[4,79,4],[8,77,8]],[[0,74,2],[2,77,2],[4,81,2],[6,86,6],[12,84,4]],[[0,83,4],[4,81,4],[8,83,8]],
+        [[0,81,2],[2,79,2],[4,77,2],[6,76,6],[12,77,4]],[[0,79,4],[4,76,4],[8,72,8]],[[0,76,2],[2,79,2],[4,81,4],[8,84,8]],[[0,81,16]],
+        [[0,84,8],[8,81,8]],[[0,83,8],[8,79,8]],[[0,79,4],[4,83,4],[8,86,8]],[[0,84,12],[12,81,4]],
+        [[0,81,4],[4,84,4],[8,88,8]],[[0,86,8],[8,83,8]],[[0,81,8],[8,79,4],[12,76,4]],[[0,73,4],[4,76,4],[8,79,4],[12,81,4]]],
+  filo:[[[0,74,1],[2,77,1],[4,81,1],[6,84,2],[10,81,2]],[[0,86,3],[4,84,2],[8,81,4]],[[0,82,2],[2,81,2],[4,77,4],[8,74,4]],[[0,76,2],[2,79,2],[4,84,8]],
+        [[0,74,1],[2,77,1],[4,81,1],[6,84,2],[10,81,2]],[[0,86,2],[2,89,2],[4,88,4],[8,86,4]],[[0,82,4],[4,81,4],[8,77,8]],[[0,73,4],[4,76,4],[8,79,4],[12,81,4]]]};
+const SONGS={
+  /* «Geoda» · portada: 76 per minut, només coixí, vidre i campana. La sèrie re-fa-la-do obre el tema. */
+  geoda:{bpm:76,ch:['Dm9','G69','F9','C9','Dm9','G69','Am7','C9'],step(g,b,t,i,sp){const L=this.ch.length,bar=Math.floor(i/16)%L,s=i%16,c=CH[this.ch[bar]],loop=Math.floor(i/16/L);
+    if(s===0){vPad(g,b,t,c.slice(1),sp*16,.11);vBass(g,b,t,c[0],sp*14,.16)}
+    if(s%2===0){const k=[1,2,3,4,3,2,4,3][s/2];vGlass(g,b,t+.004,c[k]+12,.9,.028+(s===0?.01:0))}
+    MEL.geoda[bar].forEach(([st,m,d])=>{if(st===s)vBell(g,b,t,m,Math.min(2.4,d*sp*1.4),.06)})}},
+  /* «Veta» · nivells i tauler del dia: 96 per minut, A i B de 8 compassos, ritme suau perquè no distregui. */
+  veta:{bpm:96,ch:['Dm7','G9','Dm7','G9','F7','C9','Am7','Am7','F7','G6','Em7','Am7','F7','G6','A4','A7'],step(g,b,t,i,sp){const L=this.ch.length,bar=Math.floor(i/16)%L,s=i%16,c=CH[this.ch[bar]],B=bar>=8,loop=Math.floor(i/16/L);
+    if(s===0)vPad(g,b,t,c.slice(1),sp*16,.075);
+    if(s===0||s===10||(B&&s===8))vKick(g,b,t,s===0?.32:.22);
+    if(s%2===0)vShaker(g,b,t,s%4===2?.05:.025);
+    if(B&&(s===4||s===12))vClap(g,b,t,.07);
+    const bl={0:0,6:12,8:7,14:0}[s];if(bl!==undefined)vBass(g,b,t,c[0]-12+bl+(c[0]<45?12:0),sp*(s===14?2:5),.2);
+    vGlass(g,b,t+.003,c[[1,2,3,4,2,3,4,3][s%8]]+12,.35,s%4===0?.024:.014);
+    if(loop%2===0||B)MEL.veta[bar].forEach(([st,m,d])=>{if(st===s)vBell(g,b,t,m,Math.min(1.8,d*sp*1.3),.055)})}},
+  /* «Filó» · Sense fi: 112 per minut i 2 més a cada tauler (fins a 132). Re menor, amb el si bemoll i el la major que empenyen. */
+  filo:{bpm:112,ch:['Dm','Dm','Bb','C','Dm','Dm','Bb','A7'],step(g,b,t,i,sp){const L=this.ch.length,bar=Math.floor(i/16)%L,s=i%16,c=CH[this.ch[bar]],loop=Math.floor(i/16/L);
+    if(s===0)vPad(g,b,t,c.slice(1,4),sp*16,.05);
+    if(s%4===0)vKick(g,b,t,.34);
+    vHat(g,b,t,s%4===2?.06:.022);
+    if(s===4||s===12)vClap(g,b,t,.08);
+    if(s%2===0)vBass(g,b,t,c[0]-12+(s%4===2?12:0)+(c[0]<45?12:0),sp*1.6,.17);
+    const ar=c.slice(1,5),k=s%4,oc=s>=8?12:0;vGlass(g,b,t+.003,ar[k]+oc+12,.22,k===0?.026:.016);
+    if(loop%2===1)MEL.filo[bar].forEach(([st,m,d])=>{if(st===s)vBell(g,b,t,m,Math.min(1.2,d*sp*1.4),.06)})}}};
+/* seqüenciador: mira 0,15 s endavant cada 25 ms; canvia de música amb una fosa */
+function audioInit(){if(AU)return AU;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
+  if(window.__vetaAU)try{window.__vetaAU.stop()}catch(e){}
+  const g=audioGraph(AC);AU={g,song:null,i:0,next:0,bpm:0,want:null,tm:0,level:.28};
+  AU.stop=()=>{clearInterval(AU.tm);try{AC.close()}catch(e){}};window.__vetaAU=AU;
+  AU.tm=setInterval(()=>{if(!AU.song||AC.state!=='running')return;const sp=60/AU.bpm/4;
+    if(AU.next<AC.currentTime)AU.next=AC.currentTime+.05;
+    while(AU.next<AC.currentTime+.15){try{AU.song.step(g,g.mus,AU.next,AU.i,sp)}catch(e){}AU.i++;AU.next+=sp}},25);
+  return AU}
+function ac(){const a=audioInit();if(!a)return null;if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function music(name,bpm){const a=AU;if(!a){if(name)ac();if(!AU)return}const A=AU,c=AC,now=c.currentTime,mg=A.g.mus.gain;
+  if(!S.music)name=null;
+  if(name&&A.song===SONGS[name]){if(bpm)A.bpm=bpm;mg.cancelScheduledValues(now);mg.setTargetAtTime(A.level,now,.3);return}
+  mg.cancelScheduledValues(now);mg.setValueAtTime(mg.value,now);mg.linearRampToValueAtTime(0,now+.6);
+  clearTimeout(A.sw);A.sw=setTimeout(()=>{A.song=name?SONGS[name]:null;A.i=0;A.bpm=bpm||(A.song&&A.song.bpm)||90;A.next=AC.currentTime+.08;
+    if(A.song){const n=AC.currentTime;mg.cancelScheduledValues(n);mg.setValueAtTime(0,n);mg.linearRampToValueAtTime(A.level,n+1.2)}},650)}
+function musicDuck(on){if(!AU)return;const n=AC.currentTime,mg=AU.g.mus.gain;mg.cancelScheduledValues(n);mg.setTargetAtTime(AU.song&&S.music?AU.level*(on?.35:1):0,n,.25)}
+let musWant=null,musBpm=0;
+function musicFor(id){musWant=id==='game'?(G&&G.kind==='inf'?'filo':'veta'):'geoda';musBpm=G&&G.kind==='inf'?Math.min(132,112+(G.level-1)*2):0;if(AU)music(musWant,musBpm)}
+/* el primer toc a la pantalla engega el so (els navegadors no deixen sonar res abans) */
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const had=!!AU;if(!S.sound&&!S.music)return;ac();if(!had&&AU&&musWant)music(musWant,musBpm)},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})});
+/* ---- efectes ---- */
+const SCALE=[0,3,5,7,10];
+const sfxOn=()=>S.sound&&ac();
+/* note(k): el k-è graó de la pentatònica de re menor des del re central. 'sine' = campana; la resta = vidre */
+function note(k,when=0,dur=.18,vol=.16,type='triangle'){if(!sfxOn())return;const m=62+SCALE[((k%5)+5)%5]+12*Math.floor(k/5),t=AC.currentTime+when+.005;
+  if(type==='sine')vBell(AU.g,AU.g.sfx,t,m,Math.max(.4,dur*1.6),vol*.75);else vGlass(AU.g,AU.g.sfx,t,m+12>93?m:m+12,Math.max(.25,dur*2.2),vol*.9)}
+/* thud: un cop de pedra (errada, final perdut) */
+function thud(){if(!sfxOn())return;const g=AU.g,t=AC.currentTime+.005;vKick(g,g.sfx,t,.5);vNoise(g,g.sfx,t,.22,.12,'bandpass',380,1.2);vGlass(g,g.sfx,t+.01,49,.25,.05)}
+/* crack: perdre una vida (la pedra s'esquerda) */
+function crack(){if(!sfxOn())return;const g=AU.g,t=AC.currentTime+.005;vNoise(g,g.sfx,t,.3,.09,'highpass',2600,.8);vNoise(g,g.sfx,t+.05,.18,.2,'bandpass',700,1);vBell(g,g.sfx,t+.04,51,.6,.07);vBell(g,g.sfx,t+.04,57,.6,.05)}
+/* lost: tres notes que baixen, sobre la pedra */
+function lostSnd(){thud();[0,1,2].forEach(j=>note(4-j*2,.18+j*.22,.5,.12,'sine'))}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---------- partida ---------- */
@@ -1100,7 +1210,7 @@ let lastTick=performance.now();
 setInterval(()=>{const now=performance.now(),dt=now-lastTick;lastTick=now;if(!G||G.over||G.paused||document.hidden||!$('game').classList.contains('on'))return;G.el+=dt;$('clock').textContent=clock(G.el);if(G.combo>=2&&G.el-G.lastFind>COMBOW)breakCombo(true);drawCombo()},250);
 function loseLife(){
   G.lives=Math.max(0,G.lives-1);refresh();
-  const l=$('lives'),w=$('wrap');[l,w].forEach(e=>{e.classList.remove('hurt');void e.offsetWidth;e.classList.add('hurt')});buzz([60,40,60]);
+  const l=$('lives'),w=$('wrap');[l,w].forEach(e=>{e.classList.remove('hurt');void e.offsetWidth;e.classList.add('hurt')});buzz([60,40,60]);crack();
   if(!G.lives){G.over=true;G.failed=true;setTimeout(lost,900)}
 }
 function lost(){
@@ -1111,7 +1221,7 @@ function lost(){
   endCard({near:true,title:t('lostT'),stars:0,tiles:[[nf+'/'+b.series.length,t('tSeries'),'#B563F0'],[clock(G.el),t('tTime'),'#3FB6E0'],[G.hints,t('tHints'),'#F2B92C']],
     msg:nearMsg(false),main:G.ch?t('repBack'):G.kind==='daily'?null:t('retry'),share:G.kind==='daily'&&!G.ch?shareText(0,G.el):null,again:false});
   $('endSc').textContent=fmt(G.score);
-  openM('mEnd');thud();
+  openM('mEnd');lostSnd();
 }
 function endCard(o){
   $('endK').textContent=G.kind==='daily'?t('dailyK',{n:dayNum(G.day)}):G.kind==='inf'?t('inf'):t('level',{n:G.level})+' · '+t('world',{w:G.p.world})+' · '+wName(G.p.world);
@@ -1125,7 +1235,7 @@ function endCard(o){
   $('endAgain').hidden=!o.again;$('endHome').textContent=t('menu');
   const rp=$('endRep');rp.hidden=!G.ch;if(G.ch){const r=chResult();rp.textContent=r.msg;rp.classList.toggle('lose',r.w<0)}
   const rb=$('endRepB');rb.hidden=!!G.ch;rb.innerHTML='⚔ '+esc(t('rep'))+'<span class="plus">PLUS</span>';
-  openM('mEnd');
+  openM('mEnd');musicDuck(true);
 }
 let giantT=0;
 function giant(l,n,c){const g=$('giant');clearTimeout(giantT);giantT=setTimeout(()=>{g.innerHTML=''},1400);g.innerHTML=`<div><div class="gl">${esc(l)}</div><div class="gn">${esc(n)}</div><div class="gc">${esc(c)}</div></div>`}
@@ -1153,7 +1263,7 @@ $('hStart').onclick=()=>{
   const p=open[Math.floor(Math.random()*open.length)];G.startCells[p.cells[0]]=1;const gf=useHint();G.usedOn[p.orig]=1;refresh();toast(gf?t('giftUsed'):t('startIs'),'good');
 };
 $('bRestart').onclick=()=>{if(G.kind!=='daily')startGame(G.kind,G.level)};
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.body.classList.toggle('ing',id==='game');if(id==='game')requestAnimationFrame(fit)}
+function show(id){musicFor(id);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.body.classList.toggle('ing',id==='game');if(id==='game')requestAnimationFrame(fit)}
 
 /* final */
 const clock=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1260,7 +1370,7 @@ function lostInf(){const n=G.level-1,B=S.infBest,rec=G.score>B.score;
   G.res={s:G.score,e:G.el,b:n,st:0};
   if(rec)S.infBest={score:G.score,boards:Math.max(B.boards,n)};else if(n>B.boards)B.boards=n;save();
   endCard({title:t('infEndT'),stars:-1,tiles:[[String(n),t('infBoards'),'#B563F0'],[clock(G.el),t('tTime'),'#3FB6E0'],[fmt(S.infBest.score),t('infRec'),'#F2B92C']],msg,near:true,main:G.ch?t('repBack'):t('infAgain'),share:null,again:false});
-  $('endSc').textContent=fmt(G.score);openM('mEnd');thud()}
+  $('endSc').textContent=fmt(G.score);openM('mEnd');lostSnd()}
 
 /* ---------- 0.10: la teva fitxa i els reptes per enllaç (fase A: sense servidor, el repte va dins l'enllaç) ---------- */
 const myName=()=>S.me.name||t('player');
@@ -1346,7 +1456,7 @@ function home(){
   $('segLang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.lang===b.dataset.v));
   document.body.classList.remove('ing');
   $('modeHelp').textContent=t({easy:'helpEasy',normal:'helpNormal',expert:'helpExpert'}[S.mode]);
-  $('bSound').textContent=S.sound?t('soundOn'):t('soundOff');
+  $('bSound').textContent=S.sound?t('soundOn'):t('soundOff');$('bMusic').textContent=S.music?t('musicOn'):t('musicOff');
   const d=today(),dn=dayNum(d),done=S.daily[d],now=new Date(),loc={ca:'ca-ES',es:'es-ES',en:'en-GB'}[S.lang];
   $('calM').textContent=now.toLocaleDateString(loc,{month:'short'}).replace('.','').slice(0,3);$('calD').textContent=now.getDate();
   $('bDaily').classList.toggle('done',!!done);
@@ -1519,6 +1629,7 @@ $('bCont').onclick=()=>startGame('level',S.level);
 $('segMode').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.mode=v;save();home()}};
 $('segLang').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.lang=v;save();home()}};
 $('bSound').onclick=()=>{S.sound=!S.sound;save();home()};
+$('bMusic').onclick=()=>{S.music=!S.music;save();if(S.music)ac();home()};
 $('bHow').onclick=()=>$('bHow2').onclick();$('bEmb').onclick=()=>$('bAlbum').onclick();$('bSet').onclick=()=>openM('mSet');$('bHow2').onclick=()=>openTut(0);
 let wv=1;
 $('bLevels').onclick=()=>{wv=E.levelParams(S.level).world;levels();openM('mLevels')};
@@ -1595,7 +1706,7 @@ window.claude?.hot?.snapshot?.(()=>({cur:G&&!G.over?{kind:G.kind,level:G.level,s
 function start(data){home();if(data&&data.cur&&data.cur.kind!=='inf')startGame(data.cur.kind,data.cur.level,data.cur);
   const r=new URLSearchParams(location.search).get('r');if(r){try{history.replaceState(null,'',location.href.split(/[?#]/)[0])}catch(e){}chOpen(r)}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__veta={get G(){return G},S,E,chOpen,b64e};
+window.__veta={get G(){return G},S,E,chOpen,b64e,get AU(){return AU},SONGS,audioGraph};
 }
 </script>
 </body>
