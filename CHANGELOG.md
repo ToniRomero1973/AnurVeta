@@ -2,6 +2,37 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.15.1 · 13 de desembre de 2026
+Petició d'en Toni: «segueix revisant el disseny». Hem fet els 9 retocs de la segona revisió.
+
+**Retocs**
+1. **Clip:** «Desa el clip» i «Tanca» ara ocupen tota l'amplada.
+2. **Repte rebut:**
+   - «Ara no» també ocupa tota l'amplada.
+   - Ara surt el temps de qui et repta («Punts per superar · en 1:35»).
+3. **Si perds, no surt «Repta algú»:** no té sentit reptar amb una partida perduda o amb 0 punts. Al Sense fi, sí que surt.
+4. **Sense fi:** sense rècord, la capçalera ja no diu «0 rècord».
+5. **«Totes les regles»** té tres regles noves, en tots tres idiomes:
+   - el rècord i la segona oportunitat;
+   - els temes i el marc daurat de la ratxa;
+   - les lligues i el clip.
+6. **Mòbil petit (pantalles de menys de 720 px d'alçada):**
+   - L'aparador de la portada és més baix i ja es veu el tauler del dia.
+   - El final de partida i el «Com es juga» hi caben sencers; abans, «Menú» i «Totes les regles» quedaven tallats.
+7. **«Què t'ha semblat?»:** l'etiqueta llarga ja no va en majúscules.
+8. **Lligues:** el «−» es veu igual, però ara és més fàcil de tocar amb el dit (44 px).
+
+**Canvi gran**
+9. **«Què hi ha de nou»:** qui ja havia jugat veu les novetats de la 0.14 la primera vegada que torna. Són sis, cadascuna amb el seu dibuix:
+   - elogis;
+   - NOU RÈCORD;
+   - temes i premis;
+   - lligues;
+   - clip;
+   - segona oportunitat.
+
+   Qui juga per primera vegada no la veu, perquè ja té el «Com es juga». També s'obre des d'Ajustos.
+
 ## 0.15.0 · 13 de desembre de 2026
 
 La dificultat puja poc a poc, amb les propostes A, B i C de `01_Disseny/dificultat.md`. Els taulers dels nivells canvien; les estrelles guanyades es conserven.

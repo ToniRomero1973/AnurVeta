@@ -251,7 +251,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 .tskip{color:#9AA0AB;font-weight:800;font-size:14px;padding:8px 4px;min-height:40px}
 .tstage{height:272px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;touch-action:pan-y}
 .tg{position:relative;display:grid;gap:5px;padding:6px;border-radius:16px;background:#161B24;border:1px solid color-mix(in srgb,var(--wc) 50%,transparent)}
-.tg span{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#262C38;color:#E9E6EF;font:900 18px/1 var(--num);font-variant-numeric:tabular-nums;box-shadow:inset 0 2px 0 rgba(255,255,255,.07),inset 0 -4px 0 rgba(0,0,0,.35);transition:background .3s,color .3s,transform .15s,opacity .3s}
+.tg span{position:relative;width:var(--tgs,44px);height:var(--tgs,44px);display:grid;place-items:center;border-radius:10px;background:#262C38;color:#E9E6EF;font:900 18px/1 var(--num);font-variant-numeric:tabular-nums;box-shadow:inset 0 2px 0 rgba(255,255,255,.07),inset 0 -4px 0 rgba(0,0,0,.35);transition:background .3s,color .3s,transform .15s,opacity .3s}
 .tg span.sel{background:var(--wc);color:#fff;transform:scale(1.06)}
 .tg span.f{color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.25);animation:lit .5s ease-out}
 .tg span.bad{background:#E5484D;color:#fff;animation:shake .4s}
@@ -324,7 +324,7 @@ pre.share{margin:0;width:100%;padding:12px;border-radius:12px;background:rgba(25
 .soon{opacity:.5}
 .chl{display:flex;align-items:center;gap:8px;min-height:30px;padding:3px 12px 3px 4px;border-radius:99px;background:rgba(242,185,44,.12);box-shadow:inset 0 0 0 1.5px rgba(242,185,44,.45);color:#F3D48A;font-weight:800;font-size:13.5px;align-self:start;justify-self:start}
 .chl.ok{background:rgba(25,195,166,.16);box-shadow:inset 0 0 0 1.5px rgba(25,195,166,.6);color:#7FE3CF}
-.repc{gap:8px}.repc .av{margin-top:6px}.repc h2{font-size:26px}
+.repc{gap:8px}.repc>.btn2{width:100%}.repc .av{margin-top:6px}.repc h2{font-size:26px}
 .endc .er.rep{font-size:17px;font-weight:900;padding:8px 16px;border-radius:99px;background:rgba(25,195,166,.16);box-shadow:inset 0 0 0 1.5px rgba(25,195,166,.6);color:#9AF0DD}
 .endc .er.rep.lose{background:rgba(255,107,90,.14);box-shadow:inset 0 0 0 1.5px rgba(255,107,90,.55);color:#FFB0A5}
 .plus{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:99px;background:linear-gradient(135deg,#f0c14b,#c98a1c);color:#1a1206;font-size:10.5px;font-weight:900;letter-spacing:.06em;vertical-align:2px}
@@ -405,7 +405,7 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
 .pz14 .pzi{font-size:26px}.pz14 b{font-size:15px;color:#F3D48A}.pz14 .btn2{grid-column:1/-1;background:#F2B92C;color:#2a1d00}
 /* 13. clip */
 .clipb{width:100%}
-.clipv{display:grid;justify-items:center;gap:12px}
+.clipv{display:grid;justify-items:center;gap:12px;width:100%}
 .clipv canvas,.clipv video{width:min(62vw,250px);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .clipv .row{display:grid;gap:8px;width:100%;justify-items:stretch}
 /* 14. lligues (disseny de Fibonacci, gestos de Mahjong) */
@@ -432,6 +432,29 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
 .lgtoast{min-height:20px;margin:0;text-align:center;font-weight:700;font-size:14px;color:#F3D48A}
 .lgc h3{margin:0;font:900 20px/1.15 var(--num)}
 @media (prefers-reduced-motion:reduce){.giant .g14,.giant .g14 .gp,.recb{animation:none}.lgchip{transition:none}}
+/* ---------- 0.15.1: segona revisió ---------- */
+/* 8. el «−» de les lligues: 44 px per tocar, el mateix dibuix */
+.lgchip .lgx::before{content:"";position:absolute;inset:-10px;border-radius:50%}
+/* 9. què hi ha de nou */
+.newc{gap:12px}.newc .ek{color:color-mix(in srgb,var(--wc) 60%,#fff)}.newc h2{font-size:26px}
+.newl{display:grid;gap:8px}.newc #newGo{position:sticky;bottom:0;z-index:2}
+.newi{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06)}
+.newi .nv{display:grid;place-items:center;height:48px;border-radius:12px;background:#161B24;overflow:hidden}
+.newi b{display:block;font:900 16.5px/1.2 var(--num)}.newi span{display:block;font-size:13.5px;line-height:1.35;color:#C9CDD6}
+.nv .w{font:900 13px/1 var(--num);white-space:nowrap;color:#FF8A3D;transform:rotate(-8deg)}
+.nv .r{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#F7D774,#E3A72F);color:#2a1d00;font:900 16px/1 var(--num);box-shadow:0 0 12px rgba(242,185,44,.6)}
+.nv .sks{display:grid;grid-template-columns:repeat(2,14px);gap:3px}.nv .sks i{width:14px;height:14px;border-radius:4px}
+.nv .lc{display:flex;gap:3px}.nv .lc i{width:16px;height:10px;border-radius:99px;background:rgba(255,255,255,.25)}.nv .lc i:first-child{background:#E8C35A}
+.nv .cl{width:22px;height:36px;border-radius:5px;background:linear-gradient(#B563F0,#3FB6E0);box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.nv .h{font-size:26px;color:#FF6B5A;text-shadow:0 0 10px rgba(255,107,90,.6)}
+/* 6. mòbil petit (pantalles baixes): l'aparador i les finestres, més compactes */
+@media (max-height:720px){
+  .mini{width:min(100%,176px)}.hero{padding:12px 12px 6px;gap:4px}
+  .endc{gap:7px;padding:16px 14px 12px}.endc .st{font-size:36px}.endc .sc{font-size:clamp(50px,15vw,66px)}.endc h2{font-size:26px}
+  .tiles div{padding:8px 4px 7px}.tiles b{font-size:19px}.play1{min-height:50px}
+  .tutc{--tgs:36px;gap:8px;padding:12px 14px 14px}.tstage{height:214px;gap:8px}.ttxt h2{font-size:22px}
+  .newi{padding:8px 10px}.newi .nv{height:40px}
+}
 </style>
 </head>
 <body>
@@ -488,13 +511,14 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
   <div class="grp"><small class="k" data-t="skinL">Aparença del tauler</small><div class="skins" id="skins"></div><button class="btn2" id="bFrame" hidden></button><small data-t="skinH"></small></div>
   <div class="grp"><small class="k" data-t="styleL">Música</small><div class="seg" id="segStyle"><button data-v="pop">Pop</button><button data-v="rock">Rock</button><button data-v="jazz">Jazz</button></div><button class="btn2" id="bMusic"></button><button class="btn2" id="bSound"></button></div>
   <div class="grp" id="gInst" hidden><small class="k" data-t="instL">L’app</small><button class="btn2" id="bInst" data-t="instB">Instal·la Anur Veta</button><p class="lab" id="instH"></p></div>
+  <button class="btn2" id="bNew" data-t="newT">Què hi ha de nou</button>
   <button class="btn2" id="bFb2" data-t="fbT">Què t’ha semblat?</button>
   <button class="btn2" data-close data-t="close">Tanca</button></div></div>
 <div class="modal" id="mFb"><div class="card fbc"><h2 data-t="fbT">Què t’ha semblat?</h2><p class="lab" data-t="fbIntro"></p>
   <div class="grp"><small class="k" data-t="fbQ1"></small><div class="seg" id="fbHook"><button data-v="3">😍</button><button data-v="2">🙂</button><button data-v="1">😐</button></div><small class="fbh" id="fbHookL"></small></div>
   <div class="grp"><small class="k" data-t="fbQ2"></small><div class="chips" id="fbLike"></div></div>
   <div class="grp"><small class="k" data-t="fbQ3"></small><textarea class="inp" id="fbTxt" rows="3" maxlength="400"></textarea></div>
-  <div class="grp"><small class="k" data-t="fbSum"></small><pre class="fbs" id="fbSumT"></pre></div>
+  <div class="grp"><small class="lab" data-t="fbSum"></small><pre class="fbs" id="fbSumT"></pre></div>
   <button class="play1" id="fbSend" data-t="fbSend">Envia-ho</button><button class="btn2" data-close data-t="notNow">Ara no</button></div></div>
 <div class="modal" id="mMe"><div class="card mec"><h2 data-t="me">La teva fitxa</h2><div class="mep"><span id="meAvP"></span><p class="lab" data-t="meQ"></p></div>
   <div class="grp"><small class="k" data-t="meName"></small><input class="inp" id="meName" maxlength="16" autocomplete="nickname" enterkeyhint="done"></div>
@@ -502,6 +526,7 @@ body[data-skin=caramel] .c.f{box-shadow:inset 0 7px 0 rgba(255,255,255,.45),inse
   <button class="play1" id="meSave" data-t="saveB">Desa</button><button class="btn2" id="meNo" data-t="notNow">Ara no</button></div></div>
 <div class="modal" id="mRep"><div class="card endc repc"><span id="repAv"></span><small class="k ek" id="repK"></small><h2 id="repT"></h2><div class="sc num" id="repS"></div><small class="k scl" id="repL"></small><p class="er" id="repMsg" hidden></p><button class="play1" id="repGo"></button><button class="btn2" id="repNo" data-close data-t="notNow">Ara no</button></div></div>
 
+<div class="modal" id="mNew"><div class="card tutc newc" role="dialog" aria-modal="true" aria-labelledby="newT"><small class="k ek" id="newK"></small><h2 id="newT" data-t="newT">Què hi ha de nou</h2><div class="newl" id="newL"></div><button class="play1" id="newGo" data-t="newGo">A jugar!</button></div></div>
 <div class="modal" id="mSec"><div class="card endc" role="dialog" aria-modal="true" aria-labelledby="secT" style="--wc:#FF6B5A"><div class="st" aria-hidden="true" style="color:#FF6B5A;text-shadow:0 0 18px rgba(255,107,90,.6)">♥</div><h2 id="secT" data-t="secT">Segona oportunitat</h2><p class="er" data-t="secP"></p><button class="play1" id="secYes" data-t="secYes"></button><p class="lab" data-t="secAd" style="text-align:center"></p><div class="sec"><button class="btn2" id="secNo" data-t="secNo"></button></div></div></div>
 <div class="modal" id="mLg"><div class="card lgc" role="dialog" aria-modal="true" aria-labelledby="lgT" style="--wc:#E8C35A"><h2 id="lgT" data-t="lgT">Lligues</h2><div class="lgchips" id="lgChips"></div><p class="lgtoast" id="lgToast" role="status" aria-live="polite"></p><div id="lgBody" style="display:grid;gap:12px"></div><button class="btn2" data-close data-t="close">Tanca</button></div></div>
 <div class="modal" id="mClip"><div class="card endc" role="dialog" aria-modal="true" aria-labelledby="clipT"><h2 id="clipT" data-t="clipT">Clip</h2><div class="clipv" id="clipV"></div><p class="er" id="clipMsg" aria-live="polite"></p><div class="clipv"><div class="row" id="clipBtns"></div></div></div></div>
@@ -952,7 +977,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.15.0';
+const VERSION='0.15.1';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -1244,7 +1269,7 @@ function refresh(){
   });
   drawLines();
   $('whereT').textContent=G.kind==='sun'?t('sunS'):G.kind==='daily'?t('daily'):G.kind==='inf'?t('inf'):t('level',{n:G.level});
-  $('modeTag').textContent=G.kind==='sun'?t('sunTag'):G.kind==='daily'?'#'+dayNum(G.day):G.kind==='inf'?t('infK',{n:G.level})+' · '+fmt(S.infBest.score)+' '+t('infRec'):t('world',{w:G.p.world})+' · '+wName(G.p.world);
+  $('modeTag').textContent=G.kind==='sun'?t('sunTag'):G.kind==='daily'?'#'+dayNum(G.day):G.kind==='inf'?t('infK',{n:G.level})+(S.infBest.score?' · '+fmt(S.infBest.score)+' '+t('infRec'):''):t('world',{w:G.p.world})+' · '+wName(G.p.world);
   $('mTag').textContent=t(G.mode);
   $('score').textContent=fmt(G.shown);
   $('lives').innerHTML='♥'.repeat(G.lives)+`<span class="off">${'♥'.repeat(3-G.lives)}</span>`;$('clock').textContent=clock(G.el);
@@ -1388,7 +1413,7 @@ function endCard(o){
   const sh=$('share'),cp=$('endCopy');sh.hidden=!o.share;cp.hidden=!o.share;cp.textContent=t('copy');if(o.share)sh.textContent=o.share;
   $('endAgain').hidden=!o.again;$('endHome').textContent=t('menu');
   const rp=$('endRep');rp.hidden=!G.ch;if(G.ch){const r=chResult();rp.textContent=r.msg;rp.classList.toggle('lose',r.w<0)}
-  const rb=$('endRepB');rb.hidden=!!G.ch;rb.innerHTML='⚔ '+esc(t('rep'))+'<span class="plus">PLUS</span>';
+  const rb=$('endRepB');rb.hidden=!!G.ch||(G.failed&&G.kind!=='inf')||!G.score;rb.innerHTML='⚔ '+esc(t('rep'))+'<span class="plus">PLUS</span>';
   end14();openM('mEnd');musicDuck(true);
 }
 let giantT=0;
@@ -1594,7 +1619,7 @@ function chOpen(raw){const p=chOk(b64d(raw));
   $('repAv').innerHTML=p?avH(chName(p),p.a,64):'';$('repS').hidden=$('repL').hidden=!p;$('repMsg').hidden=true;$('repMsg').classList.remove('near');
   const go=$('repGo');
   if(!p){$('repK').textContent='';$('repT').textContent=t('repBad');go.textContent=t('close');go.onclick=()=>closeM('mRep');$('repNo').hidden=true;openM('mRep');return}
-  $('repNo').hidden=false;$('repK').textContent=chWhat(p);$('repS').textContent=fmt(p.s);$('repL').textContent=t('repBeatL');
+  $('repNo').hidden=false;$('repK').textContent=chWhat(p);$('repS').textContent=fmt(p.s);$('repL').textContent=t('repBeatL')+(p.e>0?' · '+t('repIn',{t:clock(p.e)}):'');
   if(p.u===S.me.id){$('repT').textContent=t('repMine');go.textContent=t('repShare');go.onclick=()=>chShare(p,`${t('repHead',{n:chName(p)})}\n${chWhat(p)}: ${t('repTxt',{s:fmt(p.s)})}.`,go)}
   else{$('repT').textContent=t('repBy',{n:chName(p)});go.textContent=t('repPlay')+' ›';go.onclick=()=>chStart(p);
     const m=S.chDone[chId(p)];if(m){$('repMsg').hidden=false;$('repMsg').classList.add('near');$('repMsg').textContent=t('repDone',{s:fmt(m.s)})}}
@@ -1886,6 +1911,41 @@ function makeClip(){if(!G||!clipOK()){toast(t('clipNo'),'bad');return}
   const loop=now=>{const tm=(now-t0)/1000;while(ei<ev.length&&ev[ei][0]<=tm){try{ev[ei][1]()}catch(e){}ei++}frame(tm);if(tm<TOT)requestAnimationFrame(loop);else setTimeout(()=>rec.state!=='inactive'&&rec.stop(),120)};
   requestAnimationFrame(loop)}
 
+/* ---------- 0.15.1: «Què hi ha de nou», regles de les novetats i textos ---------- */
+const NEWV='0.14';
+Object.assign(T.ca,{repIn:'en {t}',newT:'Què hi ha de nou',newK:'Anur Veta {v}',newGo:'A jugar!',newI:[
+  ['Elogis i esclats','Cada sèrie té la seva paraula, de «Molt bé!» a «Llegendari!», i un esclat que creix amb la jugada.'],
+  ['NOU RÈCORD!','Quan superes el teu rècord, t’ho diem en directe i el marcador es posa daurat.'],
+  ['Temes i premis','La ratxa del tauler del dia obre Vidre, Neó i Caramel, i als 30 dies un marc daurat. A Ajustos.'],
+  ['Lligues','Crea una lliga per a la teva gent i ordena-les amb el dit. A la portada, al costat del Sense fi.'],
+  ['Clip','Al final de la partida, «Fes un clip»: un vídeo curt amb les teves millors sèries.'],
+  ['Segona oportunitat','Al Sense fi, quan et quedes sense vides, pots continuar amb una vida més, un cop per partida.']]});
+Object.assign(T.es,{repIn:'en {t}',newT:'Qué hay de nuevo',newK:'Anur Veta {v}',newGo:'¡A jugar!',newI:[
+  ['Elogios y estallidos','Cada serie tiene su palabra, de «¡Muy bien!» a «¡Legendario!», y un estallido que crece con la jugada.'],
+  ['¡NUEVO RÉCORD!','Cuando superas tu récord, te lo decimos en directo y el marcador se pone dorado.'],
+  ['Temas y premios','La racha del tablero del día abre Vidrio, Neón y Caramelo, y a los 30 días un marco dorado. En Ajustes.'],
+  ['Ligas','Crea una liga para tu gente y ordénalas con el dedo. En la portada, al lado de Sin fin.'],
+  ['Clip','Al final de la partida, «Haz un clip»: un vídeo corto con tus mejores series.'],
+  ['Segunda oportunidad','En Sin fin, cuando te quedas sin vidas, puedes seguir con una vida más, una vez por partida.']]});
+Object.assign(T.en,{repIn:'in {t}',newT:'What’s new',newK:'Anur Veta {v}',newGo:'Let’s play!',newI:[
+  ['Praise and bursts','Every series gets its word, from “Nice!” to “Legendary!”, and a burst that grows with the move.'],
+  ['NEW RECORD!','When you beat your record, we tell you live and the score turns gold.'],
+  ['Looks and prizes','Your daily-board streak unlocks Glass, Neon and Candy, and a gold frame at 30 days. In Settings.'],
+  ['Leagues','Create a league for your people and reorder them with your finger. On the home screen, next to Endless.'],
+  ['Clip','At the end of a game, “Make a clip”: a short video of your best series.'],
+  ['Second chance','In Endless, when you run out of lives, you can keep going with one more, once per run.']]});
+/* 5. «Totes les regles» explica també les novetats de la 0.14 */
+T.ca.rules.push('Si superes el teu rècord, surt «NOU RÈCORD!». Al Sense fi, quan et quedes sense vides, pots continuar amb una vida més, un cop per partida.','La ratxa del tauler del dia obre temes per al tauler (Vidre als 3 dies, Neó als 7, Caramel als 14) i, als 30, un marc daurat per a la teva fitxa. No es perden si trenques la ratxa.','A Lligues pots crear lligues per a la teva gent. Al final de cada partida pots fer un clip amb les teves millors sèries.');
+T.es.rules.push('Si superas tu récord, sale «¡NUEVO RÉCORD!». En Sin fin, cuando te quedas sin vidas, puedes seguir con una vida más, una vez por partida.','La racha del tablero del día abre temas para el tablero (Vidrio a los 3 días, Neón a los 7, Caramelo a los 14) y, a los 30, un marco dorado para tu ficha. No se pierden si rompes la racha.','En Ligas puedes crear ligas para tu gente. Al final de cada partida puedes hacer un clip con tus mejores series.');
+T.en.rules.push('Beat your record and you’ll see “NEW RECORD!”. In Endless, when you run out of lives, you can keep going with one more, once per run.','Your daily-board streak unlocks board looks (Glass at 3 days, Neon at 7, Candy at 14) and, at 30, a gold frame for your profile. You keep them if the streak breaks.','In Leagues you can create leagues for your people. At the end of every game you can make a clip of your best series.');
+function newIcon(i){return ['<span class="w">'+esc(t('praise')[1])+'</span>','<span class="r">★</span>','<span class="sks"><i style="background:#262C38"></i><i style="background:linear-gradient(160deg,#c9a7ff,#B563F0)"></i><i style="background:#0C0E15;box-shadow:inset 0 0 0 1.5px #3FB6E0"></i><i style="background:linear-gradient(#FF9BC8,#EC5FA8);border-radius:40%"></i></span>','<span class="lc"><i></i><i></i><i></i></span>','<span class="cl"></span>','<span class="h">♥</span>'][i]}
+function openNew(){$('newK').textContent=t('newK',{v:VERSION});
+  $('newL').innerHTML=t('newI').map(([b,s],i)=>'<div class="newi"><span class="nv" aria-hidden="true">'+newIcon(i)+'</span><div><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div></div>').join('');
+  openM('mNew');if(!RM())setTimeout(()=>{fxInit();const r=$('newT').getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2,18,220,['#F7D774','#B58CF0','#FFF1DC'])},250)}
+function closeNew(){closeM('mNew');S.seenNew=NEWV;save()}
+$('newGo').onclick=closeNew;$('mNew').addEventListener('click',e=>{if(e.target===$('mNew'))closeNew()});
+$('bNew').onclick=()=>{closeM('mSet');openNew()};
+
 /* ---------- pantalles ---------- */
 function openM(id){$(id).classList.add('on')}function closeM(id){$(id).classList.remove('on')}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
@@ -1937,7 +1997,7 @@ function mini(){
 let tutI=0,tutTok=0,tutTm=0,tutIv=0,tutClk=0,demoTok=0;const tutOk=new Set();
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TC=['#19C3A6','#4C86FF','#EC5FA8','#E3A72F','#3FB6E0','#7A6FE0'];
-function tGrid(st,cols,nums){const g=document.createElement('div');g.className='tg';g.style.gridTemplateColumns=`repeat(${cols},44px)`;
+function tGrid(st,cols,nums){const g=document.createElement('div');g.className='tg';g.style.gridTemplateColumns=`repeat(${cols},var(--tgs,44px))`;
   g.innerHTML=nums.map(v=>`<span>${v}</span>`).join('')+`<b class="hnum">${tutI+1}</b><i class="tf"></i>`;st.appendChild(g);return {g,cols,c:[...g.querySelectorAll('span')],f:g.querySelector('.tf'),idle:0}}
 function tAt(T,i){const c=T.c[i];T.f.style.left=(c.offsetLeft+c.offsetWidth/2)+'px';T.f.style.top=(c.offsetTop+c.offsetHeight/2)+'px'}
 function tEl(st,cls,html){const e=document.createElement('div');e.className=cls;e.innerHTML=html||'';st.appendChild(e);return e}
@@ -2053,7 +2113,7 @@ function tutShow(i){tutI=Math.max(0,Math.min(TUT.length-1,i));const st=$('tStage
   $('tSkip').style.visibility=last?'hidden':'visible';$('rules').hidden=true;st.hidden=false;$('tDo').hidden=false;
   TUT[tutI](st)}
 function tutStop(){tutTok++;demoTok++;clearTimeout(tutTm);clearInterval(tutIv);clearInterval(tutClk)}
-function tutClose(){tutStop();closeM('mHow');if(!S.seenHow){S.seenHow=true;save()}}
+function tutClose(){tutStop();closeM('mHow');if(!S.seenHow){S.seenHow=true;S.seenNew=NEWV;save()}}
 function openTut(i){$('rules').innerHTML=t('rules').map(r=>`<li>${esc(r)}</li>`).join('');openM('mHow');tutShow(i||0)}
 $('tNext').onclick=()=>{if(tutI<TUT.length-1){tutShow(tutI+1);return}const fromHome=$('home').classList.contains('on');tutClose();if(fromHome)startGame('level',S.level)};
 $('tPrev').onclick=()=>tutShow(tutI-1);
@@ -2145,6 +2205,7 @@ document.querySelectorAll('[data-seal]').forEach(el=>el.innerHTML=`<svg viewBox=
 (()=>{const sp=$('splash');if(window.claude?.hot?.data?.cur!==undefined){sp.remove();return}
   sp.innerHTML=splash();const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),850)};const tm=setTimeout(go,2000);sp.onclick=()=>{clearTimeout(tm);jingle14();go()}})();
 /* primera vegada: el «Com es juga» guiat s'obre sol */
+if(S.seenHow&&S.seenNew!==NEWV&&window.claude?.hot?.data?.cur===undefined)setTimeout(()=>{if($('home').classList.contains('on')&&!document.querySelector('.modal.on'))openNew()},2900);
 if(!S.seenHow&&window.claude?.hot?.data?.cur===undefined)setTimeout(()=>{if($('home').classList.contains('on')&&!document.querySelector('.modal.on'))openTut(0)},2900);
 
 /* recàrrega en calent sense perdre la partida */
