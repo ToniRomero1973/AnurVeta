@@ -2,6 +2,16 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.9.0 · 13 de desembre de 2026
+Petició d'en Toni: fer el joc més addictiu, amb les sis idees en l'ordre proposat.
+1. **Ratxa:** si trobes sèries seguides (menys de 15 s entre una i l'altra), surt la pastilla «Ratxa ×N» amb una barra que es buida, i el tauler brilla més a cada pas. Cada sèrie de la ratxa puntua un 10% més, fins a un 50%. L'acord final puja de to amb la ratxa. Una errada la trenca, i si passen els 15 s surt «Ratxa trencada».
+2. **Sense fi:** botó nou a la portada, al costat de «Nivells», amb el rècord. Són taulers seguits amb les mateixes 3 vides, cada vegada una mica més difícils; cada 3 taulers recuperes una vida. Al final hi ha el nombre de taulers, el temps i el rècord, i «Torna-hi».
+3. **Missions d'avui:** tres missions cada dia, triades per la data (per exemple: troba 10 sèries, fes una ratxa de ×3, acaba un tauler sense perdre cap vida). Cada missió feta dona una **pista de regal**, que no resta cap estrella, i fer-les totes en dona una més. Hi ha una targeta a la portada amb el progrés i una finestra amb la llista.
+4. **Cromo nou:** la primera vegada que trobes un patró, la partida s'atura (el crono també), el cromo es gira amb un so propi i en mostra els números i el nom. Es tanca tocant-lo o sol als 4 s. Si n'hi ha més d'un, surten un darrere l'altre.
+5. **«Gairebé»:** el final et diu què et faltava. Per exemple: «Només et faltava 1 sèrie!», «Et falten 120 punts per al teu rècord», «Rècord nou en aquest nivell!», «Has igualat el teu rècord!», «T'has salvat amb l'última vida!», «Et falten 2 ★ per completar el món 1». Al Sense fi diu els punts o els taulers que et falten per al rècord.
+6. **Protecció de la ratxa del dia:** un cop per setmana, si un dia no jugues el tauler del dia, la ratxa no es perd. A la targeta del tauler del dia surt un 🛡 quan la tens disponible.
+- «Totes les regles» explica la ratxa, les missions i la protecció.
+
 ## 0.8.0 · 13 de desembre de 2026
 Petició d'en Toni: el botó «Com es juga» igual que a Blocks, i el «Com es juga» interactiu.
 - **Botó «Com es juga» de la portada com el de Blocks:** una pastilla amb un cercle de «play» del color del món.
