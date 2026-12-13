@@ -2,6 +2,17 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.15.0 · 13 de desembre de 2026
+
+La dificultat puja poc a poc, amb les propostes A, B i C de `01_Disseny/dificultat.md`. Els taulers dels nivells canvien; les estrelles guanyades es conserven.
+- **Rampa d'entrada (A):** els nivells 4–6 només tenen patrons fàcils i com a molt un esquer. L'índex passa de 15 a 20 i a 24, i no de 15 a 24 de cop.
+- **Pujada a poc a poc (B):** del nivell 21 al 300, l'índex puja de 30 a 36,5 en lloc de quedar-se pla.
+  - Cada 30 nivells hi ha més patrons difícils i menys de fàcils.
+  - El 7×7 entra a poc a poc a partir del món 16.
+  - Del 301 al 1000 la pujada continua cada 100 nivells, però ja és molt suau (38–39).
+- **Cap del món (C):** el nivell 10 de cada món, des del 2n, és 7×7 i sempre té el patró estrella del mineral.
+- `analisi-dificultat.js` mesura els 1000 nivells i, si se li passa un altre motor, el compara.
+
 ## 0.14.1 · 13 de desembre de 2026
 Petició d'en Toni: que el clip també es pugui desar a l'artifact.
 - **«Desa el clip» funciona a l'artifact:** el visor de Claude no deixa baixar fitxers. Ara el joc demana permís per desar-lo i el mòbil o l'ordinador et pregunta si el vols desar. A GitHub Pages es desa com abans.

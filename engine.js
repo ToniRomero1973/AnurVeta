@@ -328,26 +328,38 @@ var VetaEngine = (function () {
   /* ---------- corba de dificultat ---------- */
   /* 0.3 (decisions d'en Toni): mínim 4 per sèrie, camins en serp amb diagonals a tot arreu,
      i un començament que ja és interessant. Palanques: mida, patrons, girs, camuflatge i esquers. */
+  /* 0.15: la dificultat puja poc a poc (01_Disseny/dificultat.md, propostes A, B i C):
+     A. rampa d'entrada: nivells 4–6 amb patrons de nivell 2 i com a molt un esquer; del 7 entren els de nivell 3.
+     B. del món 3 al 30, cada 30 nivells un graó més (esquers, patrons difícils, estrella); el 7×7 entra a poc a poc
+        des del món 16; i del 301 al 1000 es continua pujant cada 100 nivells.
+     C. «cap del món»: el nivell 10 de cada món (des del 2n) és 7×7, amb l'estrella del mineral assegurada. */
   function levelParams(level) {
     var w = Math.floor((level - 1) / 10) + 1, k = (level - 1) % 10 + 1;
     var tut = level <= 3;                                   // 3 nivells per aprendre el gest
-    var size = tut ? 5 : w <= 30 ? 6 : 7;
-    var tier = tut ? 2 : w <= 2 ? 3 : 4;
+    var ramp = !tut && level <= 6;                          // A
+    var boss = k === 10 && w >= 2;                          // C
+    var s = w <= 2 ? 0 : Math.min(9, Math.floor((level - 21) / 30));        // B: graó 0–9 entre el 21 i el 300
+    var s2 = w <= 30 ? 0 : Math.min(7, Math.floor((level - 301) / 100));    // B: graó 0–7 entre el 301 i el 1000
+    var big = w > 30 || boss || (w >= 16 && k >= (w <= 20 ? 9 : w <= 25 ? 7 : 4));
+    var size = tut ? 5 : big ? 7 : 6;
+    var tier = tut || ramp ? 2 : w <= 2 ? 3 : 4;
     var p = {
       level: level, world: w, inWorld: k, W: size, H: size, tier: tier,
       minLen: 4, maxLen: size === 5 ? 6 : size === 6 ? 7 : 8,
       starMin: size + 1, starMax: size + 2 + Math.min(3, Math.floor(w / 10)),
       straight: 0,
-      twist: tut ? 0.4 : w <= 2 ? 0.7 : 1,
-      maxStraight: tut ? 0.4 : w <= 10 ? 0.2 : 0.12,         // part de camins rectes permesa
-      camo: tut ? 0.5 : w <= 2 ? 0.8 : 1,
+      twist: tut ? 0.4 : ramp ? 0.55 : w <= 2 ? 0.7 : 1,
+      maxStraight: tut ? 0.4 : ramp ? 0.3 : w <= 10 ? 0.2 : 0.12,           // part de camins rectes permesa
+      camo: tut ? 0.5 : ramp ? 0.65 : w <= 2 ? 0.8 : 1,
       diag: true,
-      decoyMin: tut ? 0 : w <= 2 ? 1 : w <= 30 ? 2 : 3,
-      decoyMax: tut ? 1 : w <= 2 ? 3 : w <= 30 ? 4 : 6,
-      lowTierShare: w <= 10 ? 0.4 : 0.3
+      decoyMin: tut || ramp ? 0 : w <= 2 ? 1 : w <= 30 ? 2 + (s >> 1) : 4 + (s2 >> 1),
+      decoyMax: tut || ramp ? 1 : w <= 2 ? 3 : w <= 30 ? 4 + (s >> 1) : 7 + (s2 >> 1),
+      lowTierShare: w <= 2 ? 0.4 : w <= 30 ? 0.4 - 0.025 * s : 0.15,         // menys patrons fàcils
+      topShare: w <= 2 ? 0.6 : w <= 30 ? 0.6 + 0.03 * s : Math.min(0.95, 0.87 + 0.01 * s2) // més patrons difícils
     };
     if (k === 10) { p.starMax += 2; p.decoyMin += 1; p.decoyMax += 1; } // final de món
     if (!tut) p.starFam = WSTAR[(w - 1) % WSTAR.length];       // 0.13: cada món té el seu patró estrella
+    if (k === 10) p.starSure = true;                           // C: l'estrella del mineral, assegurada
     return p;
   }
   /* 0.13: el patró estrella de cada mineral (Ametista, Turquesa, Or, Maragda, Rodocrosita, Lapislàtzuli, Jaspi, Fluorita) */
@@ -380,8 +392,8 @@ var VetaEngine = (function () {
       for (var pi = 0; pi < part.paths.length && !bad; pi++) {
         var p = part.paths[pi], got = null;
         for (var t = 0; t < 40 && !got; t++) {
-          var sf = pi === 0 && o.starFam && FAMBY[o.starFam] && FAMBY[o.starFam].tier <= o.tier && t < 20 && r() < 0.75 ? [FAMBY[o.starFam]] : null;
-          var pool = sf ? sf : (pi === 0) ? fams : (low.length && r() < o.lowTierShare ? low : top.length ? (r() < 0.6 ? top : fams) : fams);
+          var sf = pi === 0 && o.starFam && FAMBY[o.starFam] && FAMBY[o.starFam].tier <= o.tier && t < 20 && (o.starSure || r() < 0.75) ? [FAMBY[o.starFam]] : null;
+          var pool = sf ? sf : (pi === 0) ? fams : (low.length && r() < o.lowTierShare ? low : top.length ? (r() < (o.topShare || 0.6) ? top : fams) : fams);
           var f = r.pick(pool);
           if (famUsed[f.id] && t < 25) continue;
           var vals = f.gen(p.length, r); if (!vals) continue;
