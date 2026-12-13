@@ -2,6 +2,9 @@
 
 Versions 0.X.Y, com la resta de la família ANUR. Cada versió té la seva etiqueta a git (`v0.X.Y`).
 
+## 0.12.1 · 13 de desembre de 2026
+Petició d'en Toni: el jazz, per defecte. Qui no havia triat cap estil també passa al jazz; qui n'havia triat un el conserva.
+
 ## 0.12.0 · 13 de desembre de 2026
 Petició d'en Toni: «La música és massa tranquil·la, fes-la més alegre», i després «o millor fes tres tipus: pop, rock i jazz».
 - **Tres estils per triar a Ajustos › Música i so,** tots alegres i en re major, i oberts pel motiu de Veta (re-fa#-la-re):

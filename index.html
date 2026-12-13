@@ -824,7 +824,7 @@ if (typeof module !== 'undefined') module.exports = VetaEngine;
 /*FI MOTOR*/</script>
 <script>
 {
-const VERSION='0.12.0';
+const VERSION='0.12.1';
 const E=VetaEngine;
 const $=id=>document.getElementById(id);
 
@@ -887,9 +887,10 @@ en:{c1:'Counting is the first pattern we learn: we count on our fingers before w
 
 /* ---------- estat desat ---------- */
 const KEY='anur.veta.v1';
-let S={lang:null,mode:'normal',sound:true,level:1,best:{},album:{},daily:{},streak:0,lastDay:null,bestSc:{},infBest:{score:0,boards:0},mis:null,gifts:0,frzWk:null,me:null,chDone:{},music:true,style:'pop'};
+let S={lang:null,mode:'normal',sound:true,level:1,best:{},album:{},daily:{},streak:0,lastDay:null,bestSc:{},infBest:{score:0,boards:0},mis:null,gifts:0,frzWk:null,me:null,chDone:{},music:true,style:'jazz'};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
 if(!S.lang){const l=(navigator.language||'ca').slice(0,2);S.lang=T[l]?l:(l==='es'?'es':l==='en'?'en':'ca')}
+if(!S.styleSet)S.style='jazz';
 if(!S.me)S.me={id:Math.random().toString(36).slice(2,10),name:'',av:{t:'ini',v:'',c:'#B563F0'},set:false};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const t=(k,v)=>{let s=(T[S.lang][k]??T.ca[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
@@ -1032,7 +1033,7 @@ function music(name,bpm){const a=AU;if(!a){if(name)ac();if(!AU)return}const A=AU
     if(A.song){const n=AC.currentTime;mg.cancelScheduledValues(n);mg.setValueAtTime(0,n);mg.linearRampToValueAtTime(A.level*musMul,n+1.2)}},650)}
 function musicDuck(on){if(!AU)return;const n=AC.currentTime,mg=AU.g.mus.gain;mg.cancelScheduledValues(n);mg.setTargetAtTime(AU.song&&S.music?AU.level*musMul*(on?.35:1):0,n,.25)}
 let musWant=null,musBpm=0,musMul=1;
-function musicFor(id){const st=SONGS[S.style]?S.style:'pop',inf=id==='game'&&G&&G.kind==='inf';musWant=st;musBpm=inf?SONGS[st].bpm+Math.min(20,(G.level-1)*2):SONGS[st].bpm;musMul=id==='game'?1:.7;if(AU)music(musWant,musBpm)}
+function musicFor(id){const st=SONGS[S.style]?S.style:'jazz',inf=id==='game'&&G&&G.kind==='inf';musWant=st;musBpm=inf?SONGS[st].bpm+Math.min(20,(G.level-1)*2):SONGS[st].bpm;musMul=id==='game'?1:.7;if(AU)music(musWant,musBpm)}
 /* el primer toc a la pantalla engega el so (els navegadors no deixen sonar res abans) */
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const had=!!AU;if(!S.sound&&!S.music)return;ac();if(!had&&AU&&musWant)music(musWant,musBpm)},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})});
@@ -1652,7 +1653,7 @@ $('bCont').onclick=()=>startGame('level',S.level);
 $('segMode').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.mode=v;save();home()}};
 $('segLang').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){S.lang=v;save();home()}};
 $('bSound').onclick=()=>{S.sound=!S.sound;save();home()};
-$('segStyle').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.style=b.dataset.v;S.music=true;save();ac();home()};
+$('segStyle').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.style=b.dataset.v;S.styleSet=true;S.music=true;save();ac();home()};
 $('bMusic').onclick=()=>{S.music=!S.music;save();if(S.music)ac();home()};
 $('bHow').onclick=()=>$('bHow2').onclick();$('bEmb').onclick=()=>$('bAlbum').onclick();$('bSet').onclick=()=>openM('mSet');$('bHow2').onclick=()=>openTut(0);
 let wv=1;
